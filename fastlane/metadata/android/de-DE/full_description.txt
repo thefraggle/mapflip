@@ -2,7 +2,7 @@ Deine Freunde schicken dir Apple Maps Links – aber du nutzt Google Maps oder e
 
 MapFlip ist der zuverlässige Apple Maps Konverter, smarte Apple Karten Konverter und die schnelle Kartenweiterleitung für Android. Jeder Apple Karten Link, jede URL und jeder Standort öffnet sich blitzschnell in deiner bevorzugten Navigations-App. Kein manuelles Suchen, kein Abtippen von Adressen, kein Umweg über den Browser.
 
-Egal ob Apple to Google Maps, Apple Karten zu Google Maps, Apple Karten konvertieren, Apple Karten umleiten, Apple Karten weiterleiten, Apple Karten teilen, Apple Karten öffnen, Apple Karten Link öffnen oder Apple Karten in Google Maps öffnen: MapFlip erledigt die Weiterleitung nahtlos im Hintergrund. Starte sofort deine Navigation, jede Route und alternative Routenführung – auch für Apple Karten GPS und Apple Karten offline in unterstützten Ziel-Apps.
+Egal ob Apple to Google Maps, Apple Karten zu Google Maps konvertieren, umleiten oder direkt öffnen: MapFlip übernimmt die schnelle Weiterleitung jeder Route und jedes Standorts nahtlos im Hintergrund. Starte sofort deine Navigation – auch als Offline Navigation mit GPS in unterstützten Ziel-Apps.
 
 ⚡ 3 einfache Wege zum Ziel:
 1. 🚀 Vollautomatisch: Tippe auf einen Apple Karten Link – MapFlip fängt ihn direkt ab und startet deine Navigation.
@@ -23,7 +23,7 @@ Egal ob Apple to Google Maps, Apple Karten zu Google Maps, Apple Karten konverti
 • Ortsmarkierungen, Adressen, Suchanfragen & Turn-by-Turn Navigationsrouten
 
 ✨ Highlights & Datenschutz:
-• 🚗 Turn-by-Turn Navigation & Android Auto – Native Routenführung und nahtlose Android Auto Integration
+• 🚗 Turn-by-Turn Navigation & Android Auto – Native Routenführung, Offline Navigation und nahtlose Android Auto Integration
 • 🔒 100% Offline & Datenschutz – Keine Internet-Berechtigung (0 Permissions), kein Tracking, keine Werbung
 • 🛡️ Smart Fallback – Ist eine Ziel-App nicht installiert, öffnet MapFlip sicher Google oder die Systemauswahl
 • ⏸️ Pausen-Modus & Schnelleinstellungs-Kachel – Umleitung jederzeit im Kontrollzentrum pausieren (1 Std., 8 Std., bis morgen früh)

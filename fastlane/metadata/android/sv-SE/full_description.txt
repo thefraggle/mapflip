@@ -2,7 +2,7 @@ Skickar dina vänner Apple Maps-länkar till dig – men du använder Google Map
 
 MapFlip är den ultimata Apple Maps till Google Maps konverterare, snabba länk-öppnare och automatiska omdirigering för Android. Varje Apple Maps-länk, URL, adress eller plats öppnas omedelbart i din favoritnavigeringsapp. Öppna Apple Maps-länkar direkt utan kopierande, klistrande eller omvägar via webbläsaren.
 
-Oavsett om du vill öppna Apple Maps-länkar på Android, söker en Apple Maps till Google Maps app, vill konvertera Apple Maps eller omdirigera destinationer blixtsnabbt, sköter MapFlip allt i bakgrunden.
+Oavsett om du behöver Apple Maps på Android, en konverterare till Google Maps eller automatisk omdirigering av kartlänkar, hanterar MapFlip varje destination i bakgrunden. Planera valfri rutt, få sväng-för-sväng vägbeskrivning och navigera smidigt offline.
 
 ⚡ 3 enkla sätt att öppna länkar:
 1. 🚀 Helautomatiskt: Tryck på en Apple Maps-länk – MapFlip fångar upp den direkt och startar din navigation.
@@ -23,7 +23,7 @@ Oavsett om du vill öppna Apple Maps-länkar på Android, söker en Apple Maps t
 • Platsmarkörer, adresser och sväng-för-sväng navigeringsrutter
 
 ✨ Höjdpunkter & Integritet:
-• 🚗 Sväng-för-sväng navigation & Android Auto – Sväng-för-sväng ruttvägledning og full Android Auto-integration och realtidsnavigering
+• 🚗 Sväng-för-sväng navigation & Android Auto – Ruttvägledning, offline-navigation och full Android Auto-integration
 • 🔒 100% Offline & Privat – Inga internetbehörigheter (0 behörigheter), ingen spårning, ingen reklam
 • 🛡️ Smart Fallback – Om din valda app avinstalleras öppnar MapFlip tryggt Google eller systemväljaren
 • ⏸️ Pausläge & Snabbinställnings-bricka – Pausa omdirigeringen från aviseringsfältet (1 timme, 8 timmar, till imorgon)
