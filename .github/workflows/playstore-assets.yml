@@ -1,0 +1,173 @@
+name: Sync Play Store Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      sync_scope:
+        description: 'Which Play Store assets to synchronize from fastlane/metadata/android'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - icon-only
+          - texts-only
+          - graphics-only
+      locales:
+        description: 'Comma-separated locales (e.g. de-DE,en-US) or "all"'
+        required: true
+        default: 'all'
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sync-playstore-assets:
+    name: Sync (${{ inputs.sync_scope || 'all' }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Google Play API Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-api-python-client google-auth
+
+      - name: Sync Play Store Listings & Graphics
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.SERVICE_ACCOUNT_JSON }}
+          SYNC_SCOPE: ${{ inputs.sync_scope || 'all' }}
+          TARGET_LOCALES: ${{ inputs.locales || 'all' }}
+        run: |
+          python - <<'EOF'
+          import glob
+          import json
+          import os
+          import sys
+          from google.oauth2 import service_account
+          from googleapiclient.discovery import build
+          from googleapiclient.errors import HttpError
+          from googleapiclient.http import MediaFileUpload
+
+          sa_raw = os.environ.get('SERVICE_ACCOUNT_JSON', '').strip()
+          if not sa_raw:
+              print('::error::Missing SERVICE_ACCOUNT_JSON secret.')
+              sys.exit(1)
+
+          scope = os.environ.get('SYNC_SCOPE', 'all')
+          locales_raw = os.environ.get('TARGET_LOCALES', 'all').strip()
+          package_name = 'de.goork.mapflip'
+          fastlane_base = os.path.join('fastlane', 'metadata', 'android')
+
+          available_locales = sorted(
+              d for d in os.listdir(fastlane_base)
+              if os.path.isdir(os.path.join(fastlane_base, d))
+              and os.path.exists(os.path.join(fastlane_base, d, 'title.txt'))
+          )
+
+          if locales_raw.lower() == 'all':
+              locales = available_locales
+          else:
+              locales = [loc.strip() for loc in locales_raw.split(',') if loc.strip()]
+              invalid = [loc for loc in locales if loc not in available_locales]
+              if invalid:
+                  print(f'::error::Unknown locales: {invalid}')
+                  sys.exit(1)
+
+          do_texts = scope in ('all', 'texts-only')
+          do_icon = scope in ('all', 'icon-only')
+          do_graphics = scope in ('all', 'graphics-only')
+
+          credentials = service_account.Credentials.from_service_account_info(
+              json.loads(sa_raw),
+              scopes=['https://www.googleapis.com/auth/androidpublisher'],
+          )
+          service = build('androidpublisher', 'v3', credentials=credentials)
+
+          def upload_group(edit_id, locale, image_type, paths):
+              try:
+                  service.edits().images().deleteall(
+                      packageName=package_name,
+                      editId=edit_id,
+                      language=locale,
+                      imageType=image_type,
+                  ).execute()
+              except HttpError as err:
+                  if err.resp.status != 404:
+                      print(f'Notice clearing {locale}/{image_type}: {err}')
+              for file_path in paths:
+                  media = MediaFileUpload(file_path, mimetype='image/png', resumable=False)
+                  service.edits().images().upload(
+                      packageName=package_name,
+                      editId=edit_id,
+                      language=locale,
+                      imageType=image_type,
+                      media_body=media,
+                  ).execute()
+                  print(f'Uploaded {locale} {image_type}: {os.path.basename(file_path)}')
+
+          edit = service.edits().insert(packageName=package_name, body={}).execute()
+          edit_id = edit['id']
+          print(f'Opened Google Play edit {edit_id} for {package_name} ({len(locales)} locales)')
+
+          for locale in locales:
+              loc_dir = os.path.join(fastlane_base, locale)
+              if do_texts:
+                  title = open(os.path.join(loc_dir, 'title.txt'), encoding='utf-8').read().strip()
+                  short_desc = open(os.path.join(loc_dir, 'short_description.txt'), encoding='utf-8').read().strip()
+                  full_desc = open(os.path.join(loc_dir, 'full_description.txt'), encoding='utf-8').read().strip()
+                  service.edits().listings().update(
+                      packageName=package_name,
+                      editId=edit_id,
+                      language=locale,
+                      body={
+                          'language': locale,
+                          'title': title,
+                          'shortDescription': short_desc,
+                          'fullDescription': full_desc,
+                      },
+                  ).execute()
+                  print(f'Updated listing texts for {locale}')
+
+              img_dir = os.path.join(loc_dir, 'images')
+              if do_icon:
+                  icon_path = os.path.join(img_dir, 'icon.png')
+                  if os.path.exists(icon_path):
+                      upload_group(edit_id, locale, 'icon', [icon_path])
+
+              if do_graphics:
+                  fg_path = os.path.join(img_dir, 'featureGraphic.png')
+                  if os.path.exists(fg_path):
+                      upload_group(edit_id, locale, 'featureGraphic', [fg_path])
+                  shots = sorted(glob.glob(os.path.join(img_dir, 'phoneScreenshots', 'screen_*.png')))
+                  if shots:
+                      upload_group(edit_id, locale, 'phoneScreenshots', shots)
+
+          try:
+              service.edits().commit(packageName=package_name, editId=edit_id).execute()
+              print(f'Committed Play Store edit {edit_id} cleanly!')
+          except HttpError as err:
+              if err.resp.status == 400 and b'changesNotSentForReview' in getattr(err, 'content', b''):
+                  service.edits().commit(
+                      packageName=package_name,
+                      editId=edit_id,
+                      changesNotSentForReview=True,
+                  ).execute()
+                  print(f'Committed Play Store edit {edit_id} (changesNotSentForReview=True)!')
+              else:
+                  raise
+          EOF
