@@ -1,6 +1,15 @@
 name: Sync Play Store Assets
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'fastlane/metadata/android/*/title.txt'
+      - 'fastlane/metadata/android/*/short_description.txt'
+      - 'fastlane/metadata/android/*/full_description.txt'
+      - 'fastlane/metadata/android/*/images/**'
+      - '.github/workflows/playstore-assets.yml'
   workflow_dispatch:
     inputs:
       sync_scope:
@@ -28,7 +37,7 @@ permissions:
 
 jobs:
   sync-playstore-assets:
-    name: Sync (${{ inputs.sync_scope || 'all' }})
+    name: Sync (${{ inputs.sync_scope || github.event_name }})
     runs-on: ubuntu-latest
 
     steps:
@@ -36,6 +45,7 @@ jobs:
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          fetch-depth: 3
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -50,13 +60,15 @@ jobs:
       - name: Sync Play Store Listings & Graphics
         env:
           SERVICE_ACCOUNT_JSON: ${{ secrets.SERVICE_ACCOUNT_JSON }}
-          SYNC_SCOPE: ${{ inputs.sync_scope || 'all' }}
+          SYNC_SCOPE: ${{ inputs.sync_scope || '' }}
           TARGET_LOCALES: ${{ inputs.locales || 'all' }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           python - <<'EOF'
           import glob
           import json
           import os
+          import subprocess
           import sys
           from google.oauth2 import service_account
           from googleapiclient.discovery import build
@@ -68,8 +80,9 @@ jobs:
               print('::error::Missing SERVICE_ACCOUNT_JSON secret.')
               sys.exit(1)
 
-          scope = os.environ.get('SYNC_SCOPE', 'all')
-          locales_raw = os.environ.get('TARGET_LOCALES', 'all').strip()
+          event_name = os.environ.get('EVENT_NAME', 'workflow_dispatch')
+          scope = os.environ.get('SYNC_SCOPE', '').strip()
+          locales_raw = os.environ.get('TARGET_LOCALES', 'all').strip() or 'all'
           package_name = 'de.goork.mapflip'
           fastlane_base = os.path.join('fastlane', 'metadata', 'android')
 
@@ -79,18 +92,61 @@ jobs:
               and os.path.exists(os.path.join(fastlane_base, d, 'title.txt'))
           )
 
-          if locales_raw.lower() == 'all':
-              locales = available_locales
-          else:
-              locales = [loc.strip() for loc in locales_raw.split(',') if loc.strip()]
-              invalid = [loc for loc in locales if loc not in available_locales]
-              if invalid:
-                  print(f'::error::Unknown locales: {invalid}')
-                  sys.exit(1)
+          do_texts = False
+          do_icon = False
+          do_graphics = False
+          locales = available_locales
 
-          do_texts = scope in ('all', 'texts-only')
-          do_icon = scope in ('all', 'icon-only')
-          do_graphics = scope in ('all', 'graphics-only')
+          if event_name == 'push' and not scope:
+              changed_files = []
+              for rev in ('HEAD~1..HEAD', 'HEAD~2..HEAD'):
+                  res = subprocess.run(
+                      ['git', 'diff', '--name-only', rev, '--', fastlane_base],
+                      capture_output=True,
+                      text=True,
+                      check=False,
+                  )
+                  lines = [l.strip() for l in res.stdout.splitlines() if l.strip()]
+                  if lines:
+                      changed_files = lines
+                      break
+
+              changed_locales = set()
+              for rel in changed_files:
+                  parts = rel.split('/')
+                  if len(parts) < 5:
+                      continue
+                  loc = parts[3]
+                  if loc not in available_locales:
+                      continue
+                  sub = '/'.join(parts[4:])
+                  if sub in ('title.txt', 'short_description.txt', 'full_description.txt'):
+                      do_texts = True
+                      changed_locales.add(loc)
+                  elif sub == 'images/icon.png':
+                      do_icon = True
+                      changed_locales.add(loc)
+                  elif sub == 'images/featureGraphic.png' or sub.startswith('images/phoneScreenshots/'):
+                      do_graphics = True
+                      changed_locales.add(loc)
+
+              if changed_locales:
+                  locales = sorted(changed_locales)
+              if not (do_texts or do_icon or do_graphics):
+                  do_icon = True
+                  locales = available_locales
+              print(f'Push diff mode: locales={len(locales)}, texts={do_texts}, icon={do_icon}, graphics={do_graphics}')
+          else:
+              effective_scope = scope or 'all'
+              do_texts = effective_scope in ('all', 'texts-only')
+              do_icon = effective_scope in ('all', 'icon-only')
+              do_graphics = effective_scope in ('all', 'graphics-only')
+              if locales_raw.lower() != 'all':
+                  locales = [loc.strip() for loc in locales_raw.split(',') if loc.strip()]
+                  invalid = [loc for loc in locales if loc not in available_locales]
+                  if invalid:
+                      print(f'::error::Unknown locales: {invalid}')
+                      sys.exit(1)
 
           credentials = service_account.Credentials.from_service_account_info(
               json.loads(sa_raw),
