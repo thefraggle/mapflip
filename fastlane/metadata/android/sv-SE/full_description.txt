@@ -1,11 +1,11 @@
 Skickar dina vänner Apple Maps-länkar till dig – men du använder Google Maps eller en annan navigationsapp på Android?
 
-MapFlip är den ultimata Apple Maps till Google Maps konverterare, snabba länk-öppnare och automatiska omdirigering för Android. Varje Apple Maps-länk, URL, adress eller plats öppnas omedelbart i din favoritnavigeringsapp. Öppna Apple Maps-länkar direkt utan kopierande, klistrande eller omvägar via webbläsaren.
+MapFlip är den ultimata Apple Maps till Google Maps konverterare, snabba länk-öppnare och automatiska omdirigering för Android. Varje Apple Maps-länk, URL, adress eller plats öppnas omedelbart i din favoritnavigeringsapp. Öppna dem direkt utan kopierande, klistrande eller omvägar via webbläsaren.
 
 Oavsett om du behöver Apple Maps på Android, en konverterare till Google Maps eller automatisk omdirigering av kartlänkar, hanterar MapFlip varje destination i bakgrunden. Planera valfri rutt, få sväng-för-sväng vägbeskrivning och navigera smidigt offline.
 
 ⚡ 3 enkla sätt att öppna länkar:
-1. 🚀 Helautomatiskt: Tryck på en Apple Maps-länk – MapFlip fångar upp den direkt och startar din navigation.
+1. 🚀 Helautomatiskt: Tryck på en delad kartlänk – MapFlip fångar upp den direkt och startar din navigation.
 2. 📲 Via Androids Dela-meny: Dela kartlänkar eller meddelanden direkt från WhatsApp, Telegram, Signal eller SMS med MapFlip.
 3. 📋 Urklipp & Länktestare: Kopiera en länk och öppna MapFlip för omdirigering med 1 tryck – eller testa och konvertera länkar i den inbyggda testaren.
 
@@ -30,4 +30,4 @@ Oavsett om du behöver Apple Maps på Android, en konverterare till Google Maps 
 • 💬 Universell kompatibilitet – Fungerar med WhatsApp, Telegram, Signal, SMS, Slack och e-post
 • 👻 Osynlig i bakgrunden – Inga onödiga gränssnitt och noll batteriförbrukning
 
-MapFlip är det smarta Apple Maps-alternativet och det självklara verktyget för Android-användare som tar emot Apple Maps-länkar från iPhone-användare.
+MapFlip är den smarta kartlänk-konverteraren och det självklara verktyget för Android-användare som tar emot kartlänkar från iPhone-användare.

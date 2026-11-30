@@ -1,11 +1,11 @@
 Sender vennene dine deg Apple Maps-lenker – men du bruker Google Maps eller en annen navigasjonsapp på Android?
 
-MapFlip er den ultimate Apple Maps til Google Maps konverter, rask lenkeåpner og automatisk viderekobling for Android. Hver Apple Maps-lenke, URL, adresse eller posisjon åpnes umiddelbart i din foretrukne navigasjonsapp. Åpne Apple Maps-lenker direkte uten kopiering, liming eller omvei via nettleseren.
+MapFlip er den ultimate Apple Maps til Google Maps konverter, rask lenkeåpner og automatisk viderekobling for Android. Hver Apple Maps-lenke, URL, adresse eller posisjon åpnes umiddelbart i din foretrukne navigasjonsapp. Åpne dem direkte uten kopiering, liming eller omvei via nettleseren.
 
 Enten du trenger Apple Maps på Android, en konverter til Google Maps eller automatisk viderekobling av kartlenker, håndterer MapFlip alle destinasjoner i bakgrunnen. Planlegg enhver rute, få sving-for-sving veibeskrivelse og naviger enkelt offline.
 
 ⚡ 3 enkle måter å åpne lenker på:
-1. 🚀 Helautomatisk: Trykk på en Apple Maps-lenke – MapFlip fanger den opp umiddelbart og åpner navigasjonen din.
+1. 🚀 Helautomatisk: Trykk på en delt kartlenke – MapFlip fanger den opp umiddelbart og åpner navigasjonen din.
 2. 📲 Via Androids Del-meny: Del kartlenker eller meldinger direkte fra WhatsApp, Telegram, Signal eller SMS med MapFlip.
 3. 📋 Utklippstavle & Lenketester: Kopier en lenke og åpne MapFlip for 1-trykks viderekobling – eller test og konverter lenker i den innebygde testeren.
 
@@ -30,4 +30,4 @@ Enten du trenger Apple Maps på Android, en konverter til Google Maps eller auto
 • 💬 Universell kompatibilitet – Fungerer med WhatsApp, Telegram, Signal, SMS, Slack og e-post
 • 👻 Usynlig i bakgrunnen – Ingen ekstra skjermbilder og null batteribruk
 
-MapFlip er det smarte Apple Maps-alternativet og det uunnværlige verktøyet for Android-brukere som mottar Apple Maps-lenker fra iPhone-brukere.
+MapFlip er den smarte kartlenke-konverteren og det uunnværlige verktøyet for Android-brukere som mottar kartlenker fra iPhone-brukere.

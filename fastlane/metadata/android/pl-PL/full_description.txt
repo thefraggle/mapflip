@@ -1,11 +1,11 @@
 Znajomi wysyłają Ci linki z Apple Maps, ale na Androidzie używasz Google Maps lub innej nawigacji?
 
-MapFlip to niezawodny konwerter Apple Maps na Google Maps, szybki otwieracz linków i automatyczne przekierowanie map dla Androida. Każdy link, URL, trasa lub lokalizacja z Apple Maps otwiera się natychmiast w Twojej ulubionej nawigacji. Otwieraj linki Apple Maps bezpośrednio, bez kopiowania, bez wklejania i bez przeglądarki.
+MapFlip to niezawodny konwerter Apple Maps na Google Maps, szybki otwieracz linków i automatyczne przekierowanie map dla Androida. Każdy link, URL, trasa lub lokalizacja z Apple Maps otwiera się natychmiast w Twojej ulubionej nawigacji. Otwieraj je bezpośrednio, bez kopiowania, bez wklejania i bez przeglądarki.
 
 Niezależnie od tego, czy potrzebujesz Apple Maps na Androidzie, konwertera do Google Maps czy automatycznego przekierowania linków, MapFlip obsługuje każdy cel podróży w tle. Planuj trasy, uzyskuj wskazówki dojazdu zakręt po zakręcie i nawiguj offline.
 
 ⚡ 3 proste sposoby na otwieranie linków:
-1. 🚀 W pełni automatycznie: Kliknij dowolny link Apple Maps, a MapFlip natychmiast uruchomi wybraną nawigację.
+1. 🚀 W pełni automatycznie: Kliknij dowolny udostępniony link do mapy, a MapFlip natychmiast uruchomi wybraną nawigację.
 2. 📲 Menu Udostępnij Androida: Udostępnij link lub treść wiadomości z WhatsApp, Telegrama, Signala lub SMS bezpośrednio do MapFlip.
 3. 📋 Schowek i Tester linków: Skopiuj link i otwórz MapFlip, aby przekierować jednym dotknięciem – lub testuj i konwertuj linki w aplikacji.
 
@@ -30,4 +30,4 @@ Otwieraj cele i trasy w swojej ulubionej nawigacji:
 • 💬 Uniwersalna zgodność – Działa z WhatsApp, Telegramem, Signalem, SMS, Slackiem i pocztą e-mail
 • 👻 Niewidoczne działanie w tle – Brak zbędnych ekranów i zerowe zużycie baterii
 
-MapFlip to inteligentna alternatywa dla Apple Maps i niezastąpione narzędzie dla użytkowników Androida otrzymujących linki od użytkowników iPhone'a.
+MapFlip to inteligentny konwerter linków map i niezastąpione narzędzie dla użytkowników Androida otrzymujących linki od użytkowników iPhone'a.

@@ -5,7 +5,7 @@ MapFlip 是專為 Android 使用者打造的地圖與位置極速連結開啟工
 無論你需要在 Android 使用 Apple Maps、轉換至 Google 地圖，或自動重新導向地圖連結，MapFlip 都能在背景處理每個目的地。輕鬆規劃路線、取得轉向導航指引並開啟離線導航。
 
 ⚡ 3種輕鬆開啟地圖的方式：
-1. 🚀 全自動跳轉：點擊通訊軟體中的 Apple Maps 連結，MapFlip 自動攔截並開啟導航。
+1. 🚀 全自動跳轉：點擊通訊軟體中的地圖連結，MapFlip 自動攔截並開啟導航。
 2. 📲 透過 Android 分享選單：在 LINE、WhatsApp、Telegram 或簡訊中點擊「分享」，直接傳送給 MapFlip 快速解析。
 3. 📋 剪貼簿偵測與測試工具：複製連結後開啟 MapFlip 即可 1 鍵跳轉，還能使用內建測試工具即時預覽與轉換網址。
 
@@ -30,4 +30,4 @@ MapFlip 是專為 Android 使用者打造的地圖與位置極速連結開啟工
 • 💬 廣泛相容主流應用 – 完美支援 LINE、Messenger、Telegram、Signal、簡訊與電子郵件
 • 👻 輕巧無負擔 – 背景無感執行，完全不消耗手機電量
 
-MapFlip 是 Android 上聰明的 Apple Maps 替代工具，經常收到 iPhone 好友地點分享的必備必裝神器！
+MapFlip 是 Android 上聰明的地圖連結轉換工具，經常收到 iPhone 好友地點分享的必備必裝神器！

@@ -1,11 +1,11 @@
 Os seus amigos enviam-lhe links do Apple Maps, mas utiliza o Google Maps ou outra aplicação de navegação no Android?
 
-O MapFlip é o conversor ideal de Apple Maps para Google Maps, o abridor de links rápido e o redirecionamento automático de mapas para Android. Qualquer link, URL ou localização do Apple Maps abre imediatamente na sua aplicação de navegação preferida. Abra links do Apple Maps diretamente, sem copiar, sem colar e sem passar pelo navegador web.
+O MapFlip é o conversor ideal de Apple Maps para Google Maps, o abridor de links rápido e o redirecionamento automático de mapas para Android. Qualquer link, URL ou localização do Apple Maps abre imediatamente na sua aplicação de navegação preferida. Abra-os diretamente, sem copiar, sem colar e sem passar pelo navegador web.
 
 Quer precise do Apple Maps no Android, de um conversor para Google Maps ou de redirecionamento automático de links, o MapFlip trata de cada destino em segundo plano. Planeie qualquer rota, obtenha direções passo a passo e navegue offline sem esforço.
 
 ⚡ 3 formas simples de abrir os seus links:
-1. 🚀 Totalmente automático: Toque num link do Apple Maps e o MapFlip abre diretamente o seu navegador de eleição.
+1. 🚀 Totalmente automático: Toque num link de mapa partilhado e o MapFlip abre diretamente o seu navegador de eleição.
 2. 📲 Menu Partilhar do Android: Partilhe links de mapas ou mensagens do WhatsApp, Telegram, Signal ou SMS diretamente para o MapFlip.
 3. 📋 Área de transferência & Testador: Copie um link e abra o MapFlip para redirecionar com 1 toque, ou converta e teste links no testador integrado.
 
@@ -30,4 +30,4 @@ Abra destinos e percursos na sua app de eleição:
 • 💬 Compatibilidade universal – Funciona com WhatsApp, Telegram, Signal, SMS, Slack e e-mail
 • 👻 Invisível em segundo plano – Sem ecrãs supérfluos e com consumo de bateria nulo
 
-O MapFlip é a alternativa inteligente ao Apple Maps e a aplicação essencial para utilizadores de Android que recebem links partilhados por amigos no iPhone.
+O MapFlip é o conversor inteligente de links de mapas e a aplicação essencial para utilizadores de Android que recebem links partilhados por amigos no iPhone.

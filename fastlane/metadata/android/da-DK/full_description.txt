@@ -1,11 +1,11 @@
 Sender dine venner dig Apple Maps-links – men du bruger Google Maps eller en anden navigations-app på Android?
 
-MapFlip er den ultimative Apple Maps til Google Maps kortkonverter, hurtig link-åbner og automatisk omdirigering til Android. Hvert Apple Maps-link, URL, adresse eller placering åbnes øjeblikkeligt i din foretrukne navigation. Åbn Apple Maps-links direkte uden manuel kopiering, indtastning eller omvej via browseren.
+MapFlip er den ultimative Apple Maps til Google Maps kortkonverter, hurtig link-åbner og automatisk omdirigering til Android. Hvert Apple Maps-link, URL, adresse eller placering åbnes øjeblikkeligt i din foretrukne navigation. Åbn dem direkte uden manuel kopiering, indtastning eller omvej via browseren.
 
 Uanset om du har brug for Apple Maps på Android, en konverter til Google Maps eller automatisk omdirigering af kortlinks, klarer MapFlip enhver destination i baggrunden. Planlæg enhver rute, få trin-for-trin vejvisning og naviger nemt offline.
 
 ⚡ 3 nemme måder at åbne kort på:
-1. 🚀 Fuldautomatisk: Tryk på et Apple Maps-link – MapFlip opfanger det straks og starter din foretrukne navigation.
+1. 🚀 Fuldautomatisk: Tryk på et delt kortlink – MapFlip opfanger det straks og starter din foretrukne navigation.
 2. 📲 Via Androids Delemenu: Del kortlinks eller chatbeskeder direkte fra WhatsApp, Telegram, Signal eller SMS med MapFlip.
 3. 📋 Udklipsholder & Linktester: Kopiér et link og åbn MapFlip for 1-tryk omdirigering – eller test og konverter links i den indbyggede tester.
 
@@ -30,4 +30,4 @@ Uanset om du har brug for Apple Maps på Android, en konverter til Google Maps e
 • 💬 Universel kompatibilitet – Fungerer med WhatsApp, Telegram, Signal, SMS, Slack og e-mail
 • 👻 Usynlig i baggrunden – Ingen unødige skærme og intet batteriforbrug
 
-MapFlip er det smarte Apple Maps-alternativ og det perfekte værktøj til Android-brugere, der modtager Apple Maps-links fra iPhone-brugere.
+MapFlip er den smarte kortlink-konverter og det perfekte værktøj til Android-brugere, der modtager kortlinks fra iPhone-brugere.

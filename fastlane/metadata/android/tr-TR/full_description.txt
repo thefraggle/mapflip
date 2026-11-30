@@ -1,11 +1,11 @@
 Arkadaşlarınız size Apple Haritalar bağlantıları gönderiyor ama siz Android'de Google Haritalar veya başka bir navigasyon uygulaması mı kullanıyorsunuz?
 
-MapFlip, Android için en gelişmiş Apple Haritalar - Google Haritalar dönüştürücüsü, hızlı bağlantı açıcı ve otomatik harita yönlendiricisidir. Herhangi bir Apple Haritalar bağlantısı, URL, adres veya konum anında favori navigasyonda açılır. Apple Haritalar bağlantılarını doğrudan açın; kopyalama, yapıştırma veya tarayıcıda bekleme yok.
+MapFlip, Android için en gelişmiş Apple Haritalar - Google Haritalar dönüştürücüsü, hızlı bağlantı açıcı ve otomatik harita yönlendiricisidir. Herhangi bir Apple Haritalar bağlantısı, URL, adres veya konum anında favori navigasyonda açılır. Bağlantıları doğrudan açın; kopyalama, yapıştırma veya tarayıcıda bekleme yok.
 
 Android'de Apple Haritalar kullanmak, Google Haritalar'a dönüştürmek veya otomatik bağlantı yönlendirmesi yapmak istediğinizde MapFlip her hedefi arka planda halleder. Rota planlayın, adım adım yol tarifi alın ve çevrimdışı navigasyonu kolayca başlatın.
 
 ⚡ Bağlantıları Açmanın 3 Kolay Yolu:
-1. 🚀 Tam Otomatik: Apple Haritalar bağlantısına dokunun; MapFlip bağlantıyı anında yakalayıp navigasyonunuzu başlatır.
+1. 🚀 Tam Otomatik: Paylaşılan harita bağlantısına dokunun; MapFlip bağlantıyı anında yakalayıp navigasyonunuzu başlatır.
 2. 📲 Android Paylaş Menüsü: WhatsApp, Telegram, Signal veya SMS üzerinden herhangi bir harita bağlantısını doğrudan MapFlip ile paylaşın.
 3. 📋 Pano ve Bağlantı Test Aracı: Bağlantıyı kopyalayın ve MapFlip'i açıp tek dokunuşla yönlendirin ya da dahili test aracıyla bağlantıları dönüştürün.
 
@@ -30,4 +30,4 @@ Hedefleri ve rotaları dilediğiniz uygulamada açın:
 • 💬 Evrensel Uyumluluk – WhatsApp, Telegram, Signal, SMS, Slack ve e-postalarla kusursuz çalışır
 • 👻 Arka Planda Görünmez – Ekstra ekranlar yok ve pil tüketimi sıfır
 
-MapFlip, akıllı bir Apple Maps alternatifi ve iPhone kullanıcılarından harita bağlantısı alan Android kullanıcıları için vazgeçilmez bir yardımcıdır.
+MapFlip, akıllı bir harita bağlantısı dönüştürücüsü ve iPhone kullanıcılarından harita bağlantısı alan Android kullanıcıları için vazgeçilmez bir yardımcıdır.

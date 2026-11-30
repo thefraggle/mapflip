@@ -1,11 +1,11 @@
 Seus amigos enviam links do Apple Maps, mas você usa o Google Maps ou outro app de navegação no Android?
 
-O MapFlip é o conversor definitivo de Apple Maps para Google Maps, o abridor de links inteligente e o redirecionamento rápido e automático de mapas para Android. Qualquer link, URL ou localização do Apple Maps abre instantaneamente no seu app de GPS favorito. Abra links do Apple Maps diretamente, sem copiar e colar, sem buscas manuais e sem abrir o navegador.
+O MapFlip é o conversor definitivo de Apple Maps para Google Maps, o abridor de links inteligente e o redirecionamento rápido e automático de mapas para Android. Qualquer link, URL ou localização do Apple Maps abre instantaneamente no seu app de GPS favorito. Abra-os diretamente, sem copiar e colar, sem buscas manuais e sem abrir o navegador.
 
 Seja para usar Apple Maps no Android, converter para o Google Maps ou ter redirecionamento automático de links, o MapFlip resolve cada destino em segundo plano. Planeje qualquer rota, receba direções passo a passo e navegue offline com facilidade.
 
 ⚡ 3 maneiras simples de abrir seus links:
-1. 🚀 Totalmente automático: Toque em qualquer link do Apple Maps e o MapFlip iniciará sua navegação favorita na hora.
+1. 🚀 Totalmente automático: Toque em qualquer link de mapa compartilhado e o MapFlip iniciará sua navegação favorita na hora.
 2. 📲 Menu Compartilhar do Android: Compartilhe links de mapas ou mensagens do WhatsApp, Telegram, Signal ou SMS direto para o MapFlip.
 3. 📋 Área de transferência & Testador: Copie um link e abra o MapFlip para redirecionar em 1 toque, ou teste e converta links no testador integrado.
 
@@ -30,4 +30,4 @@ Abra destinos e trajetos no seu aplicativo favorito:
 • 💬 Compatibilidade universal – Funciona com WhatsApp, Telegram, Signal, SMS, Slack e e-mail
 • 👻 Invisível em segundo plano – Sem telas desnecessárias e com consumo zero de bateria
 
-O MapFlip é a alternativa inteligente ao Apple Maps e a ferramenta essencial para usuários de Android que recebem links do iPhone.
+O MapFlip é o conversor inteligente de links de mapas e a ferramenta essencial para usuários de Android que recebem links do iPhone.

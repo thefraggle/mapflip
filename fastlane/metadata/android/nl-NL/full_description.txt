@@ -1,11 +1,11 @@
 Sturen je vrienden Apple Maps-links, maar gebruik jij Google Maps of een andere navigatie-app op Android?
 
-MapFlip is de betrouwbare Apple Maps naar Google Maps converter, snelle link-opener en automatische doorverwijzing voor Android. Elke Apple Maps-link, URL of locatie opent direct in jouw favoriete navigatie-app. Open Apple Maps-links direct zonder kopiëren, zonder plakken, zonder handmatig zoeken en zonder omweg via de browser.
+MapFlip is de betrouwbare Apple Maps naar Google Maps converter, snelle link-opener en automatische doorverwijzing voor Android. Elke Apple Maps-link, URL of locatie opent direct in jouw favoriete navigatie-app. Open ze direct zonder kopiëren, zonder plakken, zonder handmatig zoeken en zonder omweg via de browser.
 
 Of je nu Apple Maps op Android nodig hebt, een converter naar Google Maps zoekt of automatische doorverwijzing wilt: MapFlip regelt elke bestemming op de achtergrond. Plan elke route, krijg turn-by-turn routebeschrijvingen en navigeer moeiteloos offline.
 
 ⚡ 3 eenvoudige manieren om links te openen:
-1. 🚀 Volledig automatisch: Tik op een Apple Maps-link en MapFlip opent meteen je gekozen navigatie.
+1. 🚀 Volledig automatisch: Tik op een gedeelde kaartlink en MapFlip opent meteen je gekozen navigatie.
 2. 📲 Via het Android-deelmenu: Deel kaartlinks of chatberichten direct vanuit WhatsApp, Telegram, Signal of sms naar MapFlip.
 3. 📋 Klembord & Link-tester: Kopieer een link en open MapFlip voor 1-tik doorverwijzing – of converteer en test links in de ingebouwde tester.
 
@@ -30,4 +30,4 @@ Open bestemmingen en routes in je favoriete app:
 • 💬 Universele compatibiliteit – Werkt naadloos met WhatsApp, Telegram, Signal, sms, Slack en e-mail
 • 👻 Onzichtbaar op de achtergrond – Geen extra schermen en nul batterijverbruik
 
-MapFlip is het slimme Apple Maps alternatief en de ideale tool voor Android-gebruikers die kaartlinks ontvangen van iPhone-gebruikers.
+MapFlip is de slimme kaartlink-converter en de ideale tool voor Android-gebruikers die kaartlinks ontvangen van iPhone-gebruikers.

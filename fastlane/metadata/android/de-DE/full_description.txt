@@ -1,11 +1,11 @@
 Deine Freunde schicken dir Apple Maps Links – aber du nutzt Google Maps oder eine andere Navi-App auf Android?
 
-MapFlip ist der zuverlässige Apple Maps Konverter, smarte Apple Karten Konverter und die schnelle Kartenweiterleitung für Android. Jeder Apple Karten Link, jede URL und jeder Standort öffnet sich blitzschnell in deiner bevorzugten Navigations-App. Kein manuelles Suchen, kein Abtippen von Adressen, kein Umweg über den Browser.
+MapFlip ist der zuverlässige Apple Maps Konverter, smarte Karten Konverter und die schnelle Kartenweiterleitung für Android. Jeder iPhone-Kartenlink, jede URL und jeder Standort öffnet sich blitzschnell in deiner bevorzugten Navigations-App. Kein manuelles Suchen, kein Abtippen von Adressen, kein Umweg über den Browser.
 
-Egal ob Apple to Google Maps, Apple Karten zu Google Maps konvertieren, umleiten oder direkt öffnen: MapFlip übernimmt die schnelle Weiterleitung jeder Route und jedes Standorts nahtlos im Hintergrund. Starte sofort deine Navigation – auch als Offline Navigation mit GPS in unterstützten Ziel-Apps.
+Egal ob Apple to Google Maps, Kartenlinks zu Google Maps konvertieren, umleiten oder direkt öffnen: MapFlip übernimmt die schnelle Weiterleitung jeder Route und jedes Standorts nahtlos im Hintergrund. Starte sofort deine Navigation – auch als Offline Navigation mit GPS in unterstützten Ziel-Apps.
 
 ⚡ 3 einfache Wege zum Ziel:
-1. 🚀 Vollautomatisch: Tippe auf einen Apple Karten Link – MapFlip fängt ihn direkt ab und startet deine Navigation.
+1. 🚀 Vollautomatisch: Tippe auf einen geteilten Karten-Link – MapFlip fängt ihn direkt ab und startet deine Navigation.
 2. 📲 Über das Teilen-Menü: Teile beliebige Karten-Links oder Chat-Nachrichten direkt über das Android-Teilen-Menü mit MapFlip.
 3. 📋 Zwischenablage & Link-Tester: Link kopieren, MapFlip öffnen und mit 1 Tap starten – oder im integrierten Link-Tester prüfen und umwandeln.
 
@@ -19,7 +19,7 @@ Egal ob Apple to Google Maps, Apple Karten zu Google Maps konvertieren, umleiten
 • Apple Maps / Apple Karten URLs & Suchanfragen (maps.apple.com)
 • Google-Kartenlinks (maps.google.com, goo.gl) – perfekt zum Weiterleiten an freie Karten
 • OpenStreetMap (osm.org), Mapy.cz / Mapy.com, HERE WeGo, Waze, Bing & Yandex
-• DuckDuckGo, GPS-Koordinaten (geo:, DMS, Dezimal) & Google Plus Codes (100 % offline dekodiert)
+• DuckDuckGo, GPS-Koordinaten Umrechner (geo:, DMS, Dezimal) & Google Plus Codes (100 % offline dekodiert)
 • Ortsmarkierungen, Adressen, Suchanfragen & Turn-by-Turn Navigationsrouten
 
 ✨ Highlights & Datenschutz:
@@ -30,4 +30,4 @@ Egal ob Apple to Google Maps, Apple Karten zu Google Maps konvertieren, umleiten
 • 💬 Universelle Kompatibilität – Funktioniert mit WhatsApp, Telegram, Signal, SMS, Slack und E-Mails
 • 👻 Unsichtbar & leicht – Startet lautlos im Hintergrund, null Akkuverbrauch
 
-MapFlip ist die smarte Apple Maps Alternative und das unverzichtbare Werkzeug für alle Android-Nutzer, die Standort-Links von iPhone-Nutzern stressfrei in ihrer Wunsch-App öffnen wollen.
+MapFlip ist die smarte Karten-App-Erweiterung und das unverzichtbare Werkzeug für alle Android-Nutzer, die Standort-Links von iPhone-Nutzern stressfrei in ihrer Wunsch-App öffnen wollen.

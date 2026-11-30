@@ -1,11 +1,11 @@
 Vos amis vous envoient des liens Apple Maps, mais vous utilisez Google Maps ou une autre appli sur Android ?
 
-MapFlip est le convertisseur idéal d'Apple Maps vers Google Maps, l'ouvreur de liens rapide et la redirection automatique de cartes pour Android. Chaque lien, URL ou itinéraire Apple Maps s'ouvre instantanément dans votre application de navigation préférée. Ouvrez les liens Apple Maps directement, sans copier-coller et sans passer par le navigateur.
+MapFlip est le convertisseur idéal d'Apple Maps vers Google Maps, l'ouvreur de liens rapide et la redirection automatique de cartes pour Android. Chaque lien, URL ou itinéraire Apple Maps s'ouvre instantanément dans votre application de navigation préférée. Ouvrez vos cartes directement, sans copier-coller et sans passer par le navigateur.
 
 Que vous ayez besoin d'Apple Maps sur Android, d'un convertisseur vers Google Maps ou d'une redirection automatique, MapFlip gère chaque destination en arrière-plan. Convertissez vos liens, planifiez votre itinéraire, obtenez le guidage étape par étape et naviguez hors-ligne facilement.
 
 ⚡ 3 façons simples d'ouvrir vos cartes :
-1. 🚀 Entièrement automatique : Touchez un lien Apple Maps et MapFlip lance immédiatement votre guidage favori.
+1. 🚀 Entièrement automatique : Touchez un lien de carte partagé et MapFlip lance immédiatement votre guidage favori.
 2. 📲 Menu Partager d'Android : Partagez n'importe quel lien ou message depuis WhatsApp, Telegram, Signal ou SMS vers MapFlip.
 3. 📋 Presse-papiers & Testeur de liens : Copiez un lien et ouvrez MapFlip pour une redirection en 1 geste, ou testez et convertissez manuellement vos liens.
 
@@ -30,4 +30,4 @@ Ouvrez vos destinations dans votre appli préférée :
 • 💬 Compatibilité universelle – Fonctionne avec WhatsApp, Telegram, Signal, SMS, Slack et e-mails
 • 👻 Discret en arrière-plan – Aucune interface superflue, aucun impact sur la batterie
 
-MapFlip est l'alternative intelligente à Apple Maps et l'outil indispensable pour tout utilisateur Android recevant des liens de cartes depuis un iPhone.
+MapFlip est le compagnon intelligent de liens de cartes et l'outil indispensable pour tout utilisateur Android recevant des liens de cartes depuis un iPhone.

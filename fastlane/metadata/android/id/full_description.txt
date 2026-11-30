@@ -1,11 +1,11 @@
 Teman Anda sering mengirim tautan Apple Maps – tetapi Anda menggunakan Google Maps atau aplikasi navigasi lain di Android?
 
-MapFlip adalah konverter Apple Maps ke Google Maps terbaik, pembuka tautan cepat, dan alat pengalihan tautan peta otomatis untuk Android. Setiap tautan, URL, alamat, atau lokasi Apple Maps akan langsung terbuka di aplikasi navigasi pilihan Anda. Buka tautan Apple Maps secara langsung tanpa salin-tempel dan tanpa perantara browser.
+MapFlip adalah konverter Apple Maps ke Google Maps terbaik, pembuka tautan cepat, dan alat pengalihan tautan peta otomatis untuk Android. Setiap tautan, URL, alamat, atau lokasi Apple Maps akan langsung terbuka di aplikasi navigasi pilihan Anda. Buka langsung tanpa salin-tempel dan tanpa perantara browser.
 
 Baik Anda membutuhkan Apple Maps di Android, konverter ke Google Maps, maupun pengalihan tautan otomatis, MapFlip menangani setiap tujuan di latar belakang. Rencanakan rute apa saja, dapatkan petunjuk arah belokan demi belokan, dan navigasi offline dengan mudah.
 
 ⚡ 3 Cara Mudah Membuka Tautan:
-1. 🚀 Sepenuhnya Otomatis: Ketuk tautan Apple Maps dan MapFlip akan langsung membuka navigasi favorit Anda.
+1. 🚀 Sepenuhnya Otomatis: Ketuk tautan peta apa pun dan MapFlip akan langsung membuka navigasi favorit Anda.
 2. 📲 Menu Berbagi Android: Bagikan tautan peta dari WhatsApp, Telegram, Signal, atau SMS langsung ke MapFlip.
 3. 📋 Papan Klip & Penguji Tautan: Salin tautan dan buka MapFlip untuk pengalihan 1 ketukan – atau uji dan konversi tautan di alat bawaan.
 
@@ -30,4 +30,4 @@ Buka rute dan tujuan di aplikasi favorit Anda:
 • 💬 Kompatibilitas Universal – Berfungsi lancar dengan WhatsApp, Telegram, Signal, SMS, Slack, dan email
 • 👻 Bekerja Hening di Latar Belakang – Tanpa layar tambahan dan tanpa boros baterai
 
-MapFlip adalah alternatif pintar Apple Maps dan aplikasi wajib bagi pengguna Android yang menerima tautan lokasi dari iPhone.
+MapFlip adalah pengonversi tautan peta pintar dan aplikasi wajib bagi pengguna Android yang menerima tautan lokasi dari iPhone.
