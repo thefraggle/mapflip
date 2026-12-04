@@ -327,7 +327,7 @@ class NavigationLauncher internal constructor(
     private fun forwardOriginalUrl(uri: Uri): Boolean {
         val scheme = uri.scheme?.lowercase()
         if (scheme != "http" && scheme != "https") {
-            Log.w(TAG, "Refusing to forward non-web URI to browser: $uri")
+            Log.w(TAG, "Refusing to forward non-web URI with scheme: ${uri.scheme}")
             return false
         }
 

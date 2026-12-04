@@ -1,0 +1,2 @@
+- Security & Privacy: Redacted full URIs in warning logs for rejected non-web links and hardened release workflow environment handling
+- Documentation: Updated architecture and changelog documentation

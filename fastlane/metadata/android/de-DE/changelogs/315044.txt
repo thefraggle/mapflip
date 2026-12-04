@@ -1,0 +1,2 @@
+- Sicherheit & Datenschutz: Reduzierte Protokollierung bei abgelehnten Nicht-Web-URIs (nur noch Schema-Angabe) sowie gehärtete Release-Workflow-Konfiguration
+- Dokumentation: Architektur- und Changelog-Dokumentation auf den aktuellen Stand gebracht

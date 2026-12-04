@@ -14,6 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLog
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -242,5 +243,28 @@ class NavigationLauncherTest {
         assertFalse(result.launched)
         assertEquals(1, system.toasts.size)
         assertFalse(system.toasts.single().second)
+    }
+
+    @Test
+    fun `forwardOriginalUrl redacts raw non-web URI in warning log`() {
+        ShadowLog.clear()
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            pauseIndefinitely()
+        }
+        val system = FakeSystemLauncherPort()
+        val launcher = NavigationLauncher(repo, system) { _, _ -> }
+
+        val result = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("geo:52.52,13.405?q=SecretPlace"),
+            isShareSheet = false
+        )
+
+        assertFalse(result.launched)
+        val warnLogs = ShadowLog.getLogsForTag("MapFlip")
+            .filter { it.type == android.util.Log.WARN }
+            .map { it.msg }
+        assertTrue("Expected warning log for refused scheme", warnLogs.any { it.contains("geo") })
+        assertFalse("Raw coordinates must not be logged", warnLogs.any { it.contains("52.52") || it.contains("SecretPlace") })
     }
 }

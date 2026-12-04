@@ -1,3 +1,7 @@
+## 1.5.2
+- Sicherheit & Datenschutz: Reduzierte Protokollierung bei abgelehnten Nicht-Web-URIs (nur noch Schema-Angabe) sowie gehärtete Release-Workflow-Konfiguration
+- Dokumentation: Architektur- und Changelog-Dokumentation auf den aktuellen Stand gebracht
+
 ## 1.5.1
 - Zuverlässigere Weiterleitung: Verbesserte Paket-Bindung für Mapy.cz-Kurzlinks und direkte Browser-Übergabe bei Web-Fallbacks
 - Sauberere App-Auswahl: MapFlip wird im System-Auswahldialog konsequent ausgeblendet, um unnötige Rücksprünge zu vermeiden

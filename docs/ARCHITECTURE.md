@@ -106,7 +106,7 @@ All parsers share consistent URL extraction, punctuation stripping, and balanced
 Translates the normalized `ParsedLocation` into platform-native intents and dispatches them consistently across `RedirectActivity`, `ClipboardBanner`, and `LinkTesterCard`:
 1. **App-Specific Schemes**: Directly targets installed navigation apps via custom URI schemes and package targets (e.g. `geo:`, `google.navigation:`, `waze://`, `om://`, `cm://`, `yandexmaps://`, `citymapper://`, `komoot://`, `amigo://`, `com.sygic.aura://`, `https://wego.here.com/`, `https://mapy.cz/`).
 2. **Travel Mode Preservation**: Carries over driving, walking, cycling, and public transit modes from source links into compatible navigation intents.
-3. **Smart Fallback & Default Browser Resolution**: `NavigationLauncher` verifies app installation before launch and catches `ActivityNotFoundException`, displays a localized toast notice, and gracefully falls back to Google Maps, the system app chooser, or normalized web fallbacks (prioritizing the user's default browser via `MATCH_DEFAULT_ONLY`). When launching the system chooser, MapFlip explicitly excludes itself via `Intent.EXTRA_EXCLUDE_COMPONENTS` to prevent recursive redirection loops.
+3. **Smart Fallback & Default Browser Resolution**: `NavigationLauncher` verifies app installation before launch and catches `ActivityNotFoundException`, displays a localized toast notice, and gracefully falls back to Google Maps, the system app chooser, or normalized web fallbacks (prioritizing the user's default browser via `MATCH_DEFAULT_ONLY`). When launching the system chooser, MapFlip explicitly excludes itself via `Intent.EXTRA_EXCLUDE_COMPONENTS` to prevent recursive redirection loops. If `forwardOriginalUrl` rejects a non-HTTP(S) URI, only the URI scheme is logged (`Log.w`) to avoid leaking coordinates or query parameters.
 
 ### 2.3 Android 12+ Deep Link Verification (`DomainVerificationHelper`)
 Android 12 (API 31+) restricts unverified HTTP/HTTPS link handling:
@@ -139,5 +139,5 @@ In the `foss` flavor, `aapt2 dump permissions` confirms that `android.permission
 
 ## 4. Testing & Quality Assurance
 
-* **Unit Test Suite**: 200+ unit, integration, and Compose UI tests covering parsers, timezones, encoding, locales, and domain verification.
+* **Unit Test Suite**: 230+ unit, integration, and Compose UI tests covering parsers, timezones, encoding, locales, and domain verification.
 * **Clean Code & Zero External Dependencies**: The core FOSS build relies solely on AndroidX and standard Kotlin/Compose libraries.

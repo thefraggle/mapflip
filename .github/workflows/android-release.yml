@@ -40,6 +40,9 @@ jobs:
 
       - name: Prepare Build Metadata
         id: metadata
+        env:
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
         run: |
           echo "hash=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
           echo "date=$(git log -1 --format=%cd --date=format:%d.%m.%Y\ %H:%M)" >> $GITHUB_OUTPUT
@@ -47,8 +50,8 @@ jobs:
           # Extract base version from build.gradle.kts
           GRADLE_VERSION=$(grep "val appVersion =" app/build.gradle.kts | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
           
-          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
-            TAG_NAME="${{ github.ref_name }}"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG_NAME="$GITHUB_REF_NAME"
             APP_VERSION="${TAG_NAME#v}"
           else
             APP_VERSION="$GRADLE_VERSION"
@@ -89,24 +92,33 @@ jobs:
         env:
           APTABASE_KEY: ${{ secrets.APTABASE_KEY }}
           APTABASE_HOST: ${{ secrets.APTABASE_HOST }}
+          APP_VERSION: ${{ steps.metadata.outputs.app_version }}
+          COMMIT_HASH: ${{ steps.metadata.outputs.hash }}
+          COMMIT_DATE: ${{ steps.metadata.outputs.date }}
         run: |
           ./gradlew :app:assemblePlayRelease :app:bundlePlayRelease :app:assembleFossRelease \
             --build-cache --parallel --configuration-cache \
-            -PversionName=${{ steps.metadata.outputs.app_version }} \
-            -PcommitHash=${{ steps.metadata.outputs.hash }} \
-            -PcommitDate="${{ steps.metadata.outputs.date }}" \
+            -PversionName="$APP_VERSION" \
+            -PcommitHash="$COMMIT_HASH" \
+            -PcommitDate="$COMMIT_DATE" \
             -Dorg.gradle.jvmargs="-Xmx4g"
 
+      - name: Cleanup Keystore Properties
+        if: always()
+        run: rm -f keystore.properties
+
       - name: Copy Signed Artifacts
+        env:
+          APP_VERSION: ${{ steps.metadata.outputs.app_version }}
         run: |
           PLAY_AAB_PATH=$(find app/build/outputs/bundle/playRelease -name "*.aab" | head -n 1)
-          cp "$PLAY_AAB_PATH" MapFlip-v${{ steps.metadata.outputs.app_version }}-play-release.aab
+          cp "$PLAY_AAB_PATH" "MapFlip-v${APP_VERSION}-play-release.aab"
           
           PLAY_APK_PATH=$(find app/build/outputs/apk/play/release -name "*.apk" | head -n 1)
-          cp "$PLAY_APK_PATH" MapFlip-v${{ steps.metadata.outputs.app_version }}-play-release.apk
+          cp "$PLAY_APK_PATH" "MapFlip-v${APP_VERSION}-play-release.apk"
           
           FOSS_APK_PATH=$(find app/build/outputs/apk/foss/release -name "*.apk" | head -n 1)
-          cp "$FOSS_APK_PATH" MapFlip-v${{ steps.metadata.outputs.app_version }}-foss-release.apk
+          cp "$FOSS_APK_PATH" "MapFlip-v${APP_VERSION}-foss-release.apk"
 
       - name: Prepare Release Notes
         run: |

@@ -1,3 +1,7 @@
+## 1.5.2
+- Security & Privacy: Redacted full URIs in warning logs for rejected non-web links and hardened release workflow environment handling
+- Documentation: Updated architecture and changelog documentation
+
 ## 1.5.1
 - More Reliable Redirection: Improved package pinning for Mapy.cz short links and direct browser handoff for web fallbacks
 - Cleaner App Picker: MapFlip is consistently excluded from the system chooser to prevent redundant self-redirection
