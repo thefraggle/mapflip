@@ -38,3 +38,4 @@ xcuserdata/
 *.xcodeproj/xcuserdata/
 DerivedData/
 .build/
+preflight.yml
