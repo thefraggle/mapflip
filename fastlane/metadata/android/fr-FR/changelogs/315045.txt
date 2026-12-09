@@ -1,0 +1,3 @@
+- Analyse étendue : Décodage hors ligne des liens courts osm.org/go et prise en charge des minutes décimales et coordonnées haute précision
+- Testeur de liens : Affiche le service cartographique détecté et un message clair si le lien est inconnu
+- Stabilité : Retour visuel en cas d'échec de partage et améliorations internes

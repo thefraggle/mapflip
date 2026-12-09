@@ -1,0 +1,3 @@
+- Expanded Parsing: Offline decoding of osm.org/go short links plus decimal minutes, space-separated, and high-precision coordinates
+- Link Tester: Displays the detected map service and clear feedback for unrecognized input
+- Reliability: Error toast on failed shares, safer Quick Settings tile handling, and internal hardening

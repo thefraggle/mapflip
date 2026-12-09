@@ -25,14 +25,24 @@ object GeoCoordinateParser : MapUrlParser {
         """([0-9]{1,3})(?:\s*[°d]\s*|\s+)([0-9]{1,2})(?:\s*['′m]\s*|\s+)([0-9]{1,2}(?:\.[0-9]+)?)\s*["″s]?\s*([NSEWnsew])\s*[,;\s]\s*([0-9]{1,3})(?:\s*[°d]\s*|\s+)([0-9]{1,2})(?:\s*['′m]\s*|\s+)([0-9]{1,2}(?:\.[0-9]+)?)\s*["″s]?\s*([NSEWnsew])"""
     )
 
+    // 2b. Degrees and Decimal Minutes (DM) Pattern (e.g. 52° 31.208' N, 13° 24.303' E)
+    private val DM_PATTERN = Pattern.compile(
+        """([0-9]{1,3})(?:\s*[°d]\s*|\s+)([0-9]{1,2}(?:\.[0-9]+)?)\s*['′m]?\s*([NSEWnsew])\s*[,;\s]\s*([0-9]{1,3})(?:\s*[°d]\s*|\s+)([0-9]{1,2}(?:\.[0-9]+)?)\s*['′m]?\s*([NSEWnsew])"""
+    )
+
     // 3. Decimal Degrees with directional indicators (e.g. 52.5200° N, 13.4050° E or 52.5200N, 13.4050E)
     private val DD_DIRECTIONAL_PATTERN = Pattern.compile(
         """([0-9]{1,2}(?:\.[0-9]+)?)\s*°?\s*([NSEWnsew])\s*[,;\s]\s*([0-9]{1,3}(?:\.[0-9]+)?)\s*°?\s*([NSEWnsew])"""
     )
 
-    // 4. Raw Decimal Degrees with comma or semicolon separator (require at least 3 decimal places to avoid false positives like prices 12.50, 14.50)
+    // 4. Raw Decimal Degrees with comma, semicolon, or whitespace separator (require >= 3 decimals to avoid prices/versions)
     private val DD_PAIR_PATTERN = Pattern.compile(
-        """(?<![0-9.])([-+]?[0-9]{1,2}\.[0-9]{3,10})\s*[,;]\s*([-+]?[0-9]{1,3}\.[0-9]{3,10})(?![0-9.])"""
+        """(?<![0-9.])([-+]?[0-9]{1,2}\.[0-9]{3,})(?:\s*[,;]\s*|\s+)([-+]?[0-9]{1,3}\.[0-9]{3,})(?![0-9.])"""
+    )
+
+    // 5. geo: q=lat,lon(label) pattern
+    private val GEO_LABEL_PATTERN = Pattern.compile(
+        """^([-+]?[0-9]+(?:\.[0-9]+)?)\s*,\s*([-+]?[0-9]+(?:\.[0-9]+)?)(?:\((.*)\))?$"""
     )
 
     override fun canParse(url: String): Boolean {
@@ -58,6 +68,21 @@ object GeoCoordinateParser : MapUrlParser {
             val h2 = dmsMatcher.group(8)?.trim()?.uppercase(Locale.US) ?: ""
             val val1 = parseDmsComponent(dmsMatcher.group(1), dmsMatcher.group(2), dmsMatcher.group(3))
             val val2 = parseDmsComponent(dmsMatcher.group(5), dmsMatcher.group(6), dmsMatcher.group(7))
+            if (!val1.isNaN() && !val2.isNaN()) {
+                val coords = resolveSignedCoordinates(val1, h1, val2, h2)
+                if (coords != null && isValidLatLon(coords.first, coords.second)) {
+                    return formatGeoUri(coords.first, coords.second)
+                }
+            }
+        }
+
+        // 2b. Check for Degrees and Decimal Minutes (e.g. 52° 31.208' N, 13° 24.303' E)
+        val dmMatcher = DM_PATTERN.matcher(text)
+        if (dmMatcher.find()) {
+            val h1 = dmMatcher.group(3)?.trim()?.uppercase(Locale.US) ?: ""
+            val h2 = dmMatcher.group(6)?.trim()?.uppercase(Locale.US) ?: ""
+            val val1 = parseDmsComponent(dmMatcher.group(1), dmMatcher.group(2), "0")
+            val val2 = parseDmsComponent(dmMatcher.group(4), dmMatcher.group(5), "0")
             if (!val1.isNaN() && !val2.isNaN()) {
                 val coords = resolveSignedCoordinates(val1, h1, val2, h2)
                 if (coords != null && isValidLatLon(coords.first, coords.second)) {
@@ -131,8 +156,7 @@ object GeoCoordinateParser : MapUrlParser {
         // If q param exists, check if it contains coordinates or label
         if (!queryParam.isNullOrBlank()) {
             // Check for format: lat,lon(label) or lat,lon
-            val labelPattern = Pattern.compile("""^([-+]?[0-9]+(?:\.[0-9]+)?)\s*,\s*([-+]?[0-9]+(?:\.[0-9]+)?)(?:\((.*)\))?$""")
-            val labelMatcher = labelPattern.matcher(queryParam.trim())
+            val labelMatcher = GEO_LABEL_PATTERN.matcher(queryParam.trim())
             if (labelMatcher.matches()) {
                 val qLat = labelMatcher.group(1)?.toDoubleOrNull()
                 val qLon = labelMatcher.group(2)?.toDoubleOrNull()
@@ -183,6 +207,19 @@ object GeoCoordinateParser : MapUrlParser {
             val h2 = dms.group(8)?.trim()?.uppercase(Locale.US) ?: ""
             val val1 = parseDmsComponent(dms.group(1), dms.group(2), dms.group(3))
             val val2 = parseDmsComponent(dms.group(5), dms.group(6), dms.group(7))
+            if (!val1.isNaN() && !val2.isNaN()) {
+                val coords = resolveSignedCoordinates(val1, h1, val2, h2)
+                if (coords != null && isValidLatLon(coords.first, coords.second)) return coords
+            }
+        }
+
+        // Check DM
+        val dm = DM_PATTERN.matcher(text)
+        if (dm.matches()) {
+            val h1 = dm.group(3)?.trim()?.uppercase(Locale.US) ?: ""
+            val h2 = dm.group(6)?.trim()?.uppercase(Locale.US) ?: ""
+            val val1 = parseDmsComponent(dm.group(1), dm.group(2), "0")
+            val val2 = parseDmsComponent(dm.group(4), dm.group(5), "0")
             if (!val1.isNaN() && !val2.isNaN()) {
                 val coords = resolveSignedCoordinates(val1, h1, val2, h2)
                 if (coords != null && isValidLatLon(coords.first, coords.second)) return coords

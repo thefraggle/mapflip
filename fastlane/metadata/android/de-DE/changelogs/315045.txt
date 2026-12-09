@@ -1,0 +1,3 @@
+- Erweiterte Erkennung: Offline-Dekodierung von osm.org/go-Kurzlinks sowie Dezimalminuten-, Leerzeichen- und hochpräzise Koordinaten
+- Link-Tester: Zeigt den erkannten Kartendienst und Hinweise bei ungültigen Eingaben
+- Stabilität: Fehler-Toast beim Teilen, abgesicherte Quick-Settings-Kachel und interne Optimierungen

@@ -267,4 +267,21 @@ class NavigationLauncherTest {
         assertTrue("Expected warning log for refused scheme", warnLogs.any { it.contains("geo") })
         assertFalse("Raw coordinates must not be logged", warnLogs.any { it.contains("52.52") || it.contains("SecretPlace") })
     }
+
+    @Test
+    fun `redirect shows error toast when shared text is unsupported`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences())
+        val system = FakeSystemLauncherPort()
+        val launcher = NavigationLauncher(repo, system) { _, _ -> }
+
+        val result = launcher.redirect(
+            rawInput = "Just some random text without map links",
+            incomingUri = null,
+            isShareSheet = true
+        )
+
+        assertFalse(result.launched)
+        assertEquals(1, system.toasts.size)
+        assertFalse(system.toasts.single().second)
+    }
 }

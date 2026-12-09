@@ -1,3 +1,8 @@
+## 1.5.3
+- Erweiterte Koordinaten- & Link-Erkennung: Offline-Dekodierung von OpenStreetMap-Kurzlinks (`osm.org/go/...`), Unterstützung für Dezimalminuten (DM), leerzeichengetrennte Koordinaten und hochpräzise Koordinaten (>10 Nachkommastellen)
+- Verbesserter Link-Tester: Zeigt den erkannten Kartendienst an und gibt einen klaren Hinweis, wenn ein Text keinen unterstützten Karten-Link enthält
+- Fehlerhandling & Stabilität: Feedback-Toast bei fehlgeschlagenen Share-Sheet-Weiterleitungen, abgesicherte Quick-Settings-Tile-Intents, bereinigte Pausen- und Parser-Erkennung sowie erweiterte Format-String-Tests für alle 20 Sprachen
+
 ## 1.5.2
 - Sicherheit & Datenschutz: Reduzierte Protokollierung bei abgelehnten Nicht-Web-URIs (nur noch Schema-Angabe) sowie gehärtete Release-Workflow-Konfiguration
 - Dokumentation: Architektur- und Changelog-Dokumentation auf den aktuellen Stand gebracht

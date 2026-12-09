@@ -97,9 +97,57 @@ object OpenStreetMapParser : MapUrlParser {
                 }
             }
 
+            // 4. Shortlinks: osm.org/go/<shortCode>
+            val path = uri.path ?: ""
+            if (path.startsWith("/go/")) {
+                val shortCode = path.removePrefix("/go/").trimEnd('/')
+                val coords = decodeShortCode(shortCode)
+                if (coords != null && isValidLatLon(coords.first, coords.second)) {
+                    return ParsedLocation.Coordinates(coords.first, coords.second, label = query)
+                }
+            }
+
             ParsedLocation.WebFallback(normalizedUrl)
         } catch (_: Exception) {
             ParsedLocation.WebFallback(normalizedUrl)
         }
+    }
+
+    private const val SHORTLINK_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_~"
+
+    /**
+     * Decodes an OpenStreetMap shortlink code (osm.org/go/<code>) offline via bit-interleaving.
+     */
+    private fun decodeShortCode(code: String): Pair<Double, Double>? {
+        val clean = code.trimEnd('-')
+        if (clean.isEmpty()) return null
+
+        var minLat = -90.0
+        var maxLat = 90.0
+        var minLon = -180.0
+        var maxLon = 180.0
+        var isLonBit = true
+
+        for (rawChar in clean) {
+            val ch = if (rawChar == '@') '~' else rawChar
+            val digit = SHORTLINK_ALPHABET.indexOf(ch)
+            if (digit < 0) return null
+
+            for (bitPos in 5 downTo 0) {
+                val bit = (digit shr bitPos) and 1
+                if (isLonBit) {
+                    val mid = (minLon + maxLon) / 2.0
+                    if (bit == 1) minLon = mid else maxLon = mid
+                } else {
+                    val mid = (minLat + maxLat) / 2.0
+                    if (bit == 1) minLat = mid else maxLat = mid
+                }
+                isLonBit = !isLonBit
+            }
+        }
+
+        val lat = (minLat + maxLat) / 2.0
+        val lon = (minLon + maxLon) / 2.0
+        return Pair(lat, lon)
     }
 }

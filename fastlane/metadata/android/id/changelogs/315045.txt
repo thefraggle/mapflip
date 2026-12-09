@@ -1,0 +1,3 @@
+- Pengenalan diperluas: Dekode offline tautan pendek osm.org/go serta koordinat menit desimal dan presisi tinggi
+- Penguji Tautan: Menampilkan layanan peta yang terdeteksi dan info jelas untuk input yang tidak dikenali
+- Stabilitas: Notifikasi kesalahan saat berbagi gagal dan peningkatan keandalan internal

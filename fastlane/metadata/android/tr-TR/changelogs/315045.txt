@@ -1,0 +1,3 @@
+- Genişletilmiş algılama: osm.org/go kısa bağlantılarının çevrimdışı çözülmesi, ondalık dakika ve yüksek hassasiyetli koordinat desteği
+- Bağlantı test aracı: Algılanan harita servisini ve geçersiz girişler için net uyarı gösterir
+- Kararlılık: Başarısız paylaşımlarda hata bildirimi ve dahili iyileştirmeler

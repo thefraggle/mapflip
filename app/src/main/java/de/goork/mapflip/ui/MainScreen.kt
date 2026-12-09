@@ -68,11 +68,15 @@ fun MainScreen(
     var isLinkTesterExpanded by rememberSaveable { mutableStateOf(false) }
 
     var testInputUrl by rememberSaveable { mutableStateOf("") }
-    val convertedTargetUri = remember(testInputUrl, userPreferences.targetApp) {
-        if (testInputUrl.isNotBlank()) {
+    val (detectedServiceName, convertedTargetUri) = remember(testInputUrl, userPreferences.targetApp) {
+        if (testInputUrl.isNotBlank() && UniversalMapParser.canParse(testInputUrl)) {
+            val parser = UniversalMapParser.detectParser(testInputUrl)
             val loc = UniversalMapParser.parse(testInputUrl)
-            NavigationIntentBuilder.buildUriString(loc, userPreferences.targetApp)
-        } else ""
+            val uri = NavigationIntentBuilder.buildUriString(loc, userPreferences.targetApp)
+            parser?.serviceName to uri
+        } else {
+            null to ""
+        }
     }
 
     LaunchedEffect(showPauseDialogDefault) {
@@ -302,6 +306,7 @@ fun MainScreen(
                         isExpanded = isLinkTesterExpanded,
                         testInputUrl = testInputUrl,
                         convertedTargetUri = convertedTargetUri,
+                        detectedServiceName = detectedServiceName,
                         targetApp = userPreferences.targetApp,
                         context = context,
                         haptic = haptic,

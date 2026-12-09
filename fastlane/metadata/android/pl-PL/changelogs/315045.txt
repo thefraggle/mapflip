@@ -1,0 +1,3 @@
+- Rozszerzone rozpoznawanie: Dekodowanie offline krótkich linków osm.org/go oraz współrzędnych w minutach dziesiętnych i wysokiej precyzji
+- Tester linków: Wyświetla wykrytą usługę mapową i czytelny komunikat dla nierozpoznanych danych
+- Stabilność: Powiadomienia o błędach udostępniania i wewnętrzne usprawnienia

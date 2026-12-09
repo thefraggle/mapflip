@@ -54,7 +54,8 @@ fun LinkTesterCard(
     context: Context,
     haptic: HapticFeedback,
     onToggleExpand: () -> Unit,
-    onInputChange: (String) -> Unit
+    onInputChange: (String) -> Unit,
+    detectedServiceName: String? = null
 ) {
     val testerExpandDesc = if (isExpanded) s.actionCollapse else s.actionExpand
 
@@ -161,12 +162,29 @@ fun LinkTesterCard(
                         }
                     )
 
+                    if (testInputUrl.isNotBlank() && convertedTargetUri.isBlank()) {
+                        Text(
+                            text = s.testLinkHint,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
+
                     AnimatedVisibility(
                         visible = convertedTargetUri.isNotBlank(),
                         enter = fadeIn() + expandVertically(),
                         exit = fadeOut() + shrinkVertically()
                     ) {
                         Column(Modifier.padding(top = 12.dp)) {
+                            if (!detectedServiceName.isNullOrBlank()) {
+                                Text(
+                                    text = detectedServiceName,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(bottom = 6.dp)
+                                )
+                            }
                             Surface(
                                 color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.6f),
                                 shape = RoundedCornerShape(8.dp),

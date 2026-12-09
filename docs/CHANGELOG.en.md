@@ -1,3 +1,8 @@
+## 1.5.3
+- Expanded Coordinate & Link Parsing: Offline decoding of OpenStreetMap short links (`osm.org/go/...`), support for Degrees and Decimal Minutes (DM), space-separated coordinates, and high-precision coordinates (>10 decimal places)
+- Improved Link Tester: Displays the detected map service and clearly indicates when an input is not recognized as a supported map link
+- Error Handling & Reliability: Added toast feedback for failed share-sheet redirects, guarded Quick Settings tile launches, read-only pause state checks, unified service detection, and format-string validation tests across all 20 languages
+
 ## 1.5.2
 - Security & Privacy: Redacted full URIs in warning logs for rejected non-web links and hardened release workflow environment handling
 - Documentation: Updated architecture and changelog documentation

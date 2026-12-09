@@ -1,0 +1,3 @@
+- Utökad tolkning: Offline-avkodning av osm.org/go-kortlänkar samt decimalminuter och högprecisionskoordinater
+- Länktestare: Visar upptäckt karttjänst och tydlig återkoppling vid ogiltig inmatning
+- Stabilitet: Felmeddelande vid misslyckad delning, säkrare snabbinställningsruta och interna förbättringar

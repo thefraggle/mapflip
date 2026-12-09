@@ -116,4 +116,14 @@ class OsmMapsParserTest {
         val incomplete = OpenStreetMapParser.parse("https://www.openstreetmap.org/")
         assertTrue(incomplete is ParsedLocation.WebFallback)
     }
+
+    @Test
+    fun `parse decodes osm org go shortlinks offline`() {
+        // osm.org/go/0MbFgXWs encodes Berlin (~52.52, 13.405)
+        val parsed = OpenStreetMapParser.parse("https://osm.org/go/0MbFgXWs")
+        assertTrue("Expected Coordinates for osm.org/go shortlink, got $parsed", parsed is ParsedLocation.Coordinates)
+        val coords = parsed as ParsedLocation.Coordinates
+        assertEquals(52.52, coords.latitude, 0.001)
+        assertEquals(13.405, coords.longitude, 0.001)
+    }
 }

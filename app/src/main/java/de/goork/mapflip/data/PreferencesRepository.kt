@@ -91,15 +91,7 @@ class PreferencesRepository internal constructor(
         if (!isPaused) return false
 
         val pausedUntil = prefs.getLong(PREFS_KEY_PAUSED_UNTIL, 0L)
-        if (pausedUntil > 0L && clock() >= pausedUntil) {
-            // Pause expired, auto-resume in storage
-            prefs.edit()
-                .putBoolean(AppConstants.PREFS_KEY_PAUSED, false)
-                .putLong(PREFS_KEY_PAUSED_UNTIL, 0L)
-                .apply()
-            return false
-        }
-        return true
+        return pausedUntil == 0L || clock() < pausedUntil
     }
 
     fun pauseIndefinitely() {
@@ -123,7 +115,7 @@ class PreferencesRepository internal constructor(
     }
 
     fun refreshPauseState() {
-        isCurrentlyPaused()
+        clearExpiredPauseIfNeeded()
         val latest = readCurrentPreferences()
         if (_preferences.value != latest) {
             _preferences.value = latest

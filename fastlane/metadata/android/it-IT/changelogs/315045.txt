@@ -1,0 +1,3 @@
+- Riconoscimento esteso: Decodifica offline dei link brevi osm.org/go, minuti decimali e coordinate ad alta precisione
+- Tester link: Mostra il servizio mappe rilevato e un avviso chiaro per input non validi
+- Stabilità: Avvisi di errore in caso di condivisione non riuscita e miglioramenti interni

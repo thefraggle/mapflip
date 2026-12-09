@@ -1,0 +1,3 @@
+- Utvidet gjenkjenning: Frakoblet dekoding av osm.org/go-kortlenker, desimalminutter og høypresisjonskoordinater
+- Lenketester: Viser oppdaget karttjeneste og tydelig tilbakemelding ved ugyldig inndata
+- Stabilitet: Feilvarsel ved mislykket deling, tryggere hurtiginnstilling-flis og interne forbedringer

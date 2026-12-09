@@ -90,14 +90,14 @@ The parsing layer implements the **Strategy Pattern**. Each map source is an iso
 
 * **`AppleMapsParser`**: Parses `maps.apple.com` and `applemaps://` queries (`?q=`, `?ll=`, `?address=`, `?saddr=&daddr=`, place slugs `/p/...`).
 * **`GoogleMapsParser`**: Handles `maps.google.com`, `google.com/maps`, `goo.gl/maps`, and international ccTLD domains (`google.es`, `google.co.uk`, `google.fr`, etc.).
-* **`OpenStreetMapParser`**: Extracts nodes, ways, relations, and bounding-box coordinates from `openstreetmap.org` and `osm.org`.
+* **`OpenStreetMapParser`**: Extracts nodes, ways, relations, bounding-box coordinates from `openstreetmap.org` / `osm.org`, and decodes `osm.org/go/` shortlinks completely offline via bit-interleaving.
 * **`BingMapsParser`**: Parses `bing.com/maps` coordinates (`cp=`) and search queries.
 * **`HereMapsParser`**: Supports path-based coordinates (`/l/lat,lon,zoom`) and query parameters (`map=lat,lon`).
 * **`YandexMapsParser`**: Handles Yandex inverted coordinate order (`ll=lon,lat`).
 * **`WazeMapsParser`**: Extracts destination coordinates from `waze.com/ul` and `live-map/directions`.
 * **`DuckDuckGoParser`**: Handles map search and directions links via Share Sheet, Clipboard detection, and interactive Link Tester.
 * **`PlusCodeParser`**: 100% offline mathematical decoding of Open Location Codes (Google Plus Codes, Base20 algorithm) without network lookup.
-* **`GeoCoordinateParser`**: Extracts standard `geo:` URIs (RFC 5870), Degree-Minute-Second (DMS) coordinates, and decimal coordinate pairs with strict sanity filtering.
+* **`GeoCoordinateParser`**: Extracts standard `geo:` URIs (RFC 5870), Degree-Minute-Second (DMS), Degrees-Decimal-Minutes (DM), and decimal coordinate pairs (comma, semicolon, or space-separated, including >10 decimal places) with strict sanity filtering.
 * **`MapyMapsParser`**: Parses `mapy.cz` and `mapy.com` coordinates (longitude first), searches, and routes.
 
 All parsers share consistent URL extraction, punctuation stripping, and balanced parenthesis preservation via `trimExtractedUrl()`, ensuring coordinates or queries embedded inside text or parentheses (e.g. `(https://.../?q=Place+(City))`) remain valid.

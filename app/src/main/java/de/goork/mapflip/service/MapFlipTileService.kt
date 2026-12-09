@@ -9,6 +9,7 @@ import android.os.Build
 import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.util.Log
 import de.goork.mapflip.AppConstants
 import de.goork.mapflip.MainActivity
 import de.goork.mapflip.analytics.Analytics
@@ -43,7 +44,12 @@ class MapFlipTileService : TileService() {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
             }
-            launchIntent(intent)
+            val fallbackIntent = Intent(this, MainActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            if (!launchIntent(intent) && intent.action != null) {
+                launchIntent(fallbackIntent)
+            }
             return
         }
 
@@ -62,19 +68,25 @@ class MapFlipTileService : TileService() {
         }
     }
 
-    private fun launchIntent(intent: Intent) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            val pendingIntent = PendingIntent.getActivity(
-                this,
-                0,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            startActivityAndCollapse(pendingIntent)
-        } else {
-            @Suppress("DEPRECATION")
-            @SuppressLint("StartActivityAndCollapseDeprecated")
-            startActivityAndCollapse(intent)
+    private fun launchIntent(intent: Intent): Boolean {
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                val pendingIntent = PendingIntent.getActivity(
+                    this,
+                    0,
+                    intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                startActivityAndCollapse(pendingIntent)
+            } else {
+                @Suppress("DEPRECATION")
+                @SuppressLint("StartActivityAndCollapseDeprecated")
+                startActivityAndCollapse(intent)
+            }
+            true
+        } catch (e: Exception) {
+            Log.w("MapFlip", "Failed to launch intent from QS tile", e)
+            false
         }
     }
 

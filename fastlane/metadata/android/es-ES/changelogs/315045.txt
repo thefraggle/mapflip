@@ -1,0 +1,3 @@
+- Análisis ampliado: Decodificación sin conexión de enlaces cortos osm.org/go y coordenadas en minutos decimales o alta precisión
+- Probador de enlaces: Muestra el servicio de mapas detectado y avisos claros para entradas no válidas
+- Estabilidad: Avisos de error al compartir y mejoras internas de fiabilidad

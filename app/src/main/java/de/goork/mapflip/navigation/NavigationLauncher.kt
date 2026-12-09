@@ -79,20 +79,36 @@ internal class AndroidSystemLauncherPort(private val context: Context) : SystemL
         }
         val pm = context.packageManager
         return try {
-            val defaultBrowser = pm.resolveActivity(genericWebIntent, PackageManager.MATCH_DEFAULT_ONLY)
-                ?.activityInfo?.packageName
+            val defaultBrowser = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.resolveActivity(
+                    genericWebIntent,
+                    PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong())
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                pm.resolveActivity(genericWebIntent, PackageManager.MATCH_DEFAULT_ONLY)
+            }?.activityInfo?.packageName
                 ?.takeIf { it != context.packageName && it != "android" }
+
             defaultBrowser
-                ?: pm.queryIntentActivities(genericWebIntent, PackageManager.MATCH_DEFAULT_ONLY)
-                    .map { it.activityInfo.packageName }
+                ?: queryBrowserPackages(pm, genericWebIntent, PackageManager.MATCH_DEFAULT_ONLY)
                     .firstOrNull { it != context.packageName && it != "android" }
-                ?: pm.queryIntentActivities(genericWebIntent, 0)
-                    .map { it.activityInfo.packageName }
+                ?: queryBrowserPackages(pm, genericWebIntent, 0)
                     .firstOrNull { it != context.packageName && it != "android" }
         } catch (e: Exception) {
             Log.w(TAG, "Failed to query browser activities", e)
             null
         }
+    }
+
+    private fun queryBrowserPackages(pm: PackageManager, intent: Intent, flags: Int): List<String> {
+        val activities = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(flags.toLong()))
+        } else {
+            @Suppress("DEPRECATION")
+            pm.queryIntentActivities(intent, flags)
+        }
+        return activities.map { it.activityInfo.packageName }
     }
 
     override fun showToast(message: String, longDuration: Boolean) {
@@ -140,6 +156,7 @@ class NavigationLauncher internal constructor(
                 "reason" to "no_url_found",
                 "is_share_sheet" to isShareSheet
             ))
+            system.showToast(currentStrings().targetAppOpenError, longDuration = false)
             return LaunchResult(launched = false, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
         }
 
@@ -148,19 +165,28 @@ class NavigationLauncher internal constructor(
 
         if (!UniversalMapParser.canParse(mapUrl)) {
             return if (incomingUri != null) {
-                LaunchResult(launched = forwardOriginalUrl(dataUri), effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
+                val forwarded = forwardOriginalUrl(dataUri)
+                if (!forwarded) {
+                    system.showToast(currentStrings().targetAppOpenError, longDuration = false)
+                }
+                LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
             } else {
                 trackEvent("redirect_failed", mapOf(
                     "reason" to "unsupported_shared_text",
                     "is_share_sheet" to isShareSheet
                 ))
+                system.showToast(currentStrings().targetAppOpenError, longDuration = false)
                 LaunchResult(launched = false, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
             }
         }
 
         if (repository.isCurrentlyPaused()) {
             trackEvent("redirect_paused", mapOf("source_service" to sourceService))
-            return LaunchResult(launched = forwardOriginalUrl(dataUri), effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
+            val forwarded = forwardOriginalUrl(dataUri)
+            if (!forwarded) {
+                system.showToast(currentStrings().targetAppOpenError, longDuration = false)
+            }
+            return LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
         }
 
         val parsedLocation = UniversalMapParser.parse(mapUrl)
@@ -187,6 +213,8 @@ class NavigationLauncher internal constructor(
         )
         if (result.launched) {
             repository.incrementSuccessfulFlips()
+        } else {
+            system.showToast(currentStrings().targetAppOpenError, longDuration = false)
         }
         return result
     }

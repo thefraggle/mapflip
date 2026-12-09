@@ -152,4 +152,31 @@ class GeoCoordinateParserTest {
         org.junit.Assert.assertFalse(isValidLatLon(Double.POSITIVE_INFINITY, 0.0))
         org.junit.Assert.assertFalse(isValidLatLon(0.0, Double.NEGATIVE_INFINITY))
     }
+
+    @Test
+    fun `parses high precision coordinates with more than 10 decimal places`() {
+        val input = "52.52000659999999, 13.40495399999999"
+        assertTrue(GeoCoordinateParser.canParse(input))
+        val parsed = GeoCoordinateParser.parse(input) as ParsedLocation.Coordinates
+        assertEquals(52.5200066, parsed.latitude, 0.000001)
+        assertEquals(13.4049540, parsed.longitude, 0.000001)
+    }
+
+    @Test
+    fun `parses degrees and decimal minutes format`() {
+        val input = "52° 31.208' N, 13° 24.303' E"
+        assertTrue(GeoCoordinateParser.canParse(input))
+        val parsed = GeoCoordinateParser.parse(input) as ParsedLocation.Coordinates
+        assertEquals(52.520133, parsed.latitude, 0.0001)
+        assertEquals(13.405050, parsed.longitude, 0.0001)
+    }
+
+    @Test
+    fun `parses space separated decimal coordinates`() {
+        val input = "52.520008 13.404954"
+        assertTrue(GeoCoordinateParser.canParse(input))
+        val parsed = GeoCoordinateParser.parse(input) as ParsedLocation.Coordinates
+        assertEquals(52.520008, parsed.latitude, 0.000001)
+        assertEquals(13.404954, parsed.longitude, 0.000001)
+    }
 }

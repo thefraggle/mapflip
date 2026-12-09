@@ -84,4 +84,23 @@ class StringsTest {
         assertEquals("no", Strings.resolveLanguage("nb"))
         assertEquals("no", Strings.resolveLanguage("nn"))
     }
+
+    @Test
+    fun testAllSupportedLanguagesFormatStringsSafely() {
+        for (lang in Strings.SUPPORTED_LANGUAGES) {
+            val resolved = Strings.resolveLanguage(lang.code)
+            val s = Strings.getStrings(resolved)
+
+            assert(s.formatStatusAllActive(5).isNotBlank()) { "formatStatusAllActive blank for ${lang.code}" }
+            assert(s.formatStatusPartial(3, 5).isNotBlank()) { "formatStatusPartial blank for ${lang.code}" }
+            assert(s.redirectingToApp.format("Waze").isNotBlank()) { "redirectingToApp blank for ${lang.code}" }
+            assert(s.targetAppFallbackOpened.format("Waze", "Google Maps").isNotBlank()) { "targetAppFallbackOpened blank for ${lang.code}" }
+            assert(s.appNotInstalled.format("Waze").isNotBlank()) { "appNotInstalled blank for ${lang.code}" }
+            assert(s.btnOpenInApp.format("Waze").isNotBlank()) { "btnOpenInApp blank for ${lang.code}" }
+            assert(s.testButtonLabel(TargetNavigationApp.WAZE).isNotBlank()) { "testButtonLabel blank for ${lang.code}" }
+            assert(s.formatSubtitle(TargetNavigationApp.GOOGLE_MAPS).isNotBlank())
+            assert(s.formatSubtitle(TargetNavigationApp.WAZE).isNotBlank())
+            assert(s.formatSubtitle(TargetNavigationApp.SYSTEM_PICKER).isNotBlank())
+        }
+    }
 }

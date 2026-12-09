@@ -54,7 +54,7 @@ object DomainVerificationHelper {
                     isFullyEnabled = isFully,
                     isPartiallyEnabled = isPartially
                 )
-            } catch (e: Throwable) {
+            } catch (e: Exception) {
                 Log.w("MapFlip", "Failed to read domain verification user state", e)
                 null
             }

@@ -1,0 +1,3 @@
+- Análise ampliada: Decodificação offline de links curtos osm.org/go, minutos decimais e coordenadas de alta precisão
+- Testador de links: Exibe o serviço de mapas detectado e aviso claro para entradas inválidas
+- Estabilidade: Aviso de erro ao falhar o compartilhamento e melhorias internas

@@ -1,0 +1,3 @@
+- Uitgebreide herkenning: Offline decodering van osm.org/go-korte links, decimale minuten en hogeprecisie-coördinaten
+- Linktester: Toont de herkende kaartservice en duidelijke feedback bij ongeldige invoer
+- Stabiliteit: Foutmelding bij mislukte deelacties en interne verbeteringen

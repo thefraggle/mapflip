@@ -1,0 +1,3 @@
+- Udvidet genkendelse: Offline-dekodning af osm.org/go-kortlinks samt decimalminutter og højpræcisionskoordinater
+- Linktester: Viser den genkendte korttjeneste og tydelig besked ved ugyldigt input
+- Stabilitet: Fejlmeddelelse ved mislykket deling, sikrere Quick Settings-felt og interne forbedringer

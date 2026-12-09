@@ -60,19 +60,19 @@ object UniversalMapParser {
 
     fun detectSourceService(url: String?): String {
         if (url.isNullOrBlank()) return "unknown"
-        val lower = url.lowercase().trim()
-        return when {
-            MapyMapsParser.canParse(extractMapUrl(url) ?: url) -> "mapy"
-            lower.contains("apple.com") || lower.startsWith("applemaps://") -> "apple"
-            lower.contains("bing.com") -> "bing"
-            lower.contains("openstreetmap.org") || lower.contains("osm.org") -> "osm"
-            lower.contains("yandex.") -> "yandex"
-            lower.contains("here.com") -> "here"
-            lower.contains("waze.com") -> "waze"
-            lower.contains("google.") || lower.contains("goo.gl") || GoogleMapsParser.canParse(url) -> "google"
-            lower.contains("duckduckgo.com") || DuckDuckGoParser.canParse(url) -> "duckduckgo"
-            lower.contains("plus.codes") || PlusCodeParser.canParse(url) -> "plus_code"
-            lower.startsWith("geo:") || GeoCoordinateParser.canParse(url) -> "geo_coordinates"
+        return when (detectParser(url)) {
+            MapyMapsParser -> "mapy"
+            AppleMapsParser -> "apple"
+            BingMapsParser -> "bing"
+            OpenStreetMapParser -> "osm"
+            YandexMapsParser -> "yandex"
+            HereMapsParser -> "here"
+            WazeMapsParser -> "waze"
+            GoogleMapsParser -> "google"
+            DuckDuckGoParser -> "duckduckgo"
+            PlusCodeParser -> "plus_code"
+            GeoCoordinateParser -> "geo_coordinates"
+            null -> "other"
             else -> "other"
         }
     }
