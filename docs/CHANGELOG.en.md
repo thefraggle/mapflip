@@ -1,3 +1,8 @@
+## 1.5.4
+- More Reliable Clipboard Detection: Re-checks the clipboard once the window gains focus (fixing Android 10+ timing issues on app switch) and falls back to URI and `coerceToText` ClipData items
+- Improved Google Maps Parsing: Accepts copied Google Maps links even without a leading `https://` scheme
+- Better Link Tester Feedback: Displays a toast when tapping Paste while the clipboard is empty or inaccessible
+
 ## 1.5.3
 - Expanded Coordinate & Link Parsing: Offline decoding of OpenStreetMap short links (`osm.org/go/...`), support for Degrees and Decimal Minutes (DM), space-separated coordinates, and high-precision coordinates (>10 decimal places)
 - Improved Link Tester: Displays the detected map service and clearly indicates when an input is not recognized as a supported map link

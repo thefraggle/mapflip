@@ -19,9 +19,9 @@ object GoogleMapsParser : MapUrlParser {
         "goo.gl"
     )
 
-    // Regex for matching Google Maps URLs in text
+    // Regex for matching Google Maps URLs in text (scheme optional for clipboard/manual paste)
     private val URL_PATTERN = Pattern.compile(
-        """(?:https?://(?:maps\.google\.[a-z.]+|www\.google\.[a-z.]+/maps|google\.[a-z.]+/maps|maps\.app\.goo\.gl|goo\.gl/maps))[^\s<>"']*""",
+        """(?:(?:https?://)?(?:maps\.google\.[a-z.]+|(?:www\.)?google\.[a-z.]+/maps|maps\.app\.goo\.gl|goo\.gl/maps))[^\s<>"']*""",
         Pattern.CASE_INSENSITIVE
     )
 

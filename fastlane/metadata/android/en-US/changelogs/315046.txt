@@ -1,0 +1,4 @@
+• More reliable clipboard detection on app switch (Android 10+ window focus fix)
+• Added fallback for URI and HTML clipboard items
+• Accepts copied Google Maps links even without a leading https:// scheme
+• Added toast feedback when the clipboard is empty or inaccessible on Paste

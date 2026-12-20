@@ -23,9 +23,9 @@ val aptabaseHost: String = System.getenv("APTABASE_HOST")
     ?: keystoreProperties.getProperty("aptabaseHost", "")
 
 // Kept at top level for .github/workflows/android-release.yml (workflow_dispatch grep)
-val appVersion = "1.5.3"
+val appVersion = "1.5.4"
 
-val appVersionCode = 315045
+val appVersionCode = 315046
 
 android {
     namespace = "de.goork.mapflip"
@@ -36,8 +36,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // IMPORTANT: Must remain static literals (not variable references) for F-Droid's checkupdates.py regex parser
-        versionCode = 315045
-        versionName = "1.5.3"
+        versionCode = 315046
+        versionName = "1.5.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

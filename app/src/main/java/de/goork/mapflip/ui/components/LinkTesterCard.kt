@@ -148,6 +148,8 @@ fun LinkTesterCard(
                                         val clipText = ClipboardUtil.getClipboardTextSafely(context)
                                         if (!clipText.isNullOrBlank()) {
                                             onInputChange(clipText.trim())
+                                        } else {
+                                            Toast.makeText(context, s.clipboardEmptyToast, Toast.LENGTH_SHORT).show()
                                         }
                                     },
                                     modifier = Modifier.defaultMinSize(minHeight = 48.dp)

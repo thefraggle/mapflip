@@ -1,0 +1,4 @@
+• Zuverlässigere Zwischenablage-Erkennung beim App-Wechsel (Android 10+ Window-Fokus)
+• Unterstützung für URI- und HTML-Zwischenablage-Einträge
+• Google-Maps-Links werden jetzt auch ohne https://-Schema erkannt
+• Klares Feedback, wenn die Zwischenablage beim Einfügen leer oder nicht lesbar ist

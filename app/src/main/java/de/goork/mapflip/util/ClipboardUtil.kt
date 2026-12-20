@@ -10,7 +10,14 @@ object ClipboardUtil {
         return try {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
             val clip = clipboard?.takeIf { it.hasPrimaryClip() }?.primaryClip
-            if (clip != null && clip.itemCount > 0) clip.getItemAt(0)?.text?.toString() else null
+            if (clip != null && clip.itemCount > 0) {
+                val item = clip.getItemAt(0) ?: return null
+                item.text?.toString()?.takeIf { it.isNotBlank() }
+                    ?: item.uri?.toString()?.takeIf { it.isNotBlank() }
+                    ?: item.coerceToText(context)?.toString()?.takeIf { it.isNotBlank() }
+            } else {
+                null
+            }
         } catch (e: Exception) {
             Log.d("MapFlip", "Clipboard read unavailable", e)
             null

@@ -1,3 +1,8 @@
+## 1.5.4
+- Zuverlässigere Zwischenablage-Erkennung: Auslesen der Zwischenablage zusätzlich bei Window-Fokus (behebt Android-10+-Timing-Probleme beim App-Wechsel) sowie Fallback auf URI- und HTML-ClipData-Einträge
+- Erweiterte Google-Maps-Erkennung: Akzeptiert kopierte Google-Maps-Links auch ohne vorangestelltes `https://`-Schema
+- Besserer Link-Tester: Kurzes Toast-Feedback, wenn die Zwischenablage beim Einfügen leer oder nicht lesbar ist
+
 ## 1.5.3
 - Erweiterte Koordinaten- & Link-Erkennung: Offline-Dekodierung von OpenStreetMap-Kurzlinks (`osm.org/go/...`), Unterstützung für Dezimalminuten (DM), leerzeichengetrennte Koordinaten und hochpräzise Koordinaten (>10 Nachkommastellen)
 - Verbesserter Link-Tester: Zeigt den erkannten Kartendienst an und gibt einen klaren Hinweis, wenn ein Text keinen unterstützten Karten-Link enthält

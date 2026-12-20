@@ -124,4 +124,20 @@ class GoogleMapsParserTest {
         assertEquals(52.0, coords.latitude, 0.0001)
         assertEquals(13.0, coords.longitude, 0.0001)
     }
+
+    @Test
+    fun `extracts Google Maps URL without scheme`() {
+        assertEquals(
+            "maps.app.goo.gl/xyz123",
+            GoogleMapsParser.extractUrl("maps.app.goo.gl/xyz123")
+        )
+        assertEquals(
+            "maps.google.com/?q=52.52,13.40",
+            GoogleMapsParser.extractUrl("Check maps.google.com/?q=52.52,13.40 please")
+        )
+        assertEquals(
+            "www.google.com/maps/@52.52,13.40,15z",
+            GoogleMapsParser.extractUrl("www.google.com/maps/@52.52,13.40,15z")
+        )
+    }
 }
