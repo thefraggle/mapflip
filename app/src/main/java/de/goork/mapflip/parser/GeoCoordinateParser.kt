@@ -11,6 +11,7 @@ import java.util.regex.Pattern
 object GeoCoordinateParser : MapUrlParser {
 
     override val serviceName: String = "Geo / Coordinates"
+    override val analyticsId: String = "geo_coordinates"
     override val supportedHosts: List<String> = emptyList()
 
     // 1. geo: URI Pattern (e.g. geo:52.52,13.40?q=Berlin or geo:0,0?q=52.52,13.40(Berlin))

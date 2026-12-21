@@ -39,6 +39,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MapFlip">
+        <!-- Launcher entry point: intentionally exported for Android home screen -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -48,6 +49,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Deep-link & Share Sheet receiver: intentionally exported; all incoming URIs/texts are validated in NavigationLauncher -->
         <activity
             android:name=".RedirectActivity"
             android:exported="true"
@@ -200,6 +202,7 @@
         </activity>
 
         <!-- Quick Settings Tile Service -->
+        <!-- Quick Settings Tile Service: intentionally exported, guarded by BIND_QUICK_SETTINGS_TILE -->
         <service
             android:name=".service.MapFlipTileService"
             android:icon="@drawable/ic_qs_tile"

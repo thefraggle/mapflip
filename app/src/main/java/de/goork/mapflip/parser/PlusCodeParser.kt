@@ -11,6 +11,7 @@ import java.util.regex.Pattern
 object PlusCodeParser : MapUrlParser {
 
     override val serviceName: String = "Plus Code"
+    override val analyticsId: String = "plus_code"
     override val supportedHosts: List<String> = listOf("plus.codes", "www.plus.codes")
 
     private const val CODE_ALPHABET = "23456789CFGHJMPQRVWX"

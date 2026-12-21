@@ -4,12 +4,21 @@ import java.net.URLDecoder
 
 interface MapUrlParser {
     val serviceName: String
+    val analyticsId: String
     val supportedHosts: List<String>
 
     fun canParse(url: String): Boolean
     fun parse(url: String): ParsedLocation
     fun extractUrl(text: String?): String?
 }
+
+data class ResolvedMapUrl(
+    val extractedUrl: String?,
+    val location: ParsedLocation,
+    val serviceName: String?,
+    val analyticsId: String,
+    val isSupported: Boolean
+)
 
 fun isValidLatLon(lat: Double, lon: Double): Boolean {
     return !lat.isNaN() && !lon.isNaN() && lat in -90.0..90.0 && lon in -180.0..180.0

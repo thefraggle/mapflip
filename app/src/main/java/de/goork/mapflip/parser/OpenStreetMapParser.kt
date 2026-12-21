@@ -7,6 +7,7 @@ import java.util.regex.Pattern
 object OpenStreetMapParser : MapUrlParser {
 
     override val serviceName: String = "OpenStreetMap"
+    override val analyticsId: String = "osm"
     override val supportedHosts: List<String> = listOf("openstreetmap.org", "www.openstreetmap.org", "osm.org")
 
     private val URL_PATTERN = Pattern.compile(

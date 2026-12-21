@@ -7,6 +7,7 @@ import java.util.regex.Pattern
 object YandexMapsParser : MapUrlParser {
 
     override val serviceName: String = "Yandex Maps"
+    override val analyticsId: String = "yandex"
     override val supportedHosts: List<String> = listOf("yandex.com", "www.yandex.com", "yandex.ru", "www.yandex.ru", "maps.yandex.com", "maps.yandex.ru")
 
     private val URL_PATTERN = Pattern.compile(

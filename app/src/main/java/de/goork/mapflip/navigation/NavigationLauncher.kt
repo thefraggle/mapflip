@@ -160,10 +160,11 @@ class NavigationLauncher internal constructor(
             return LaunchResult(launched = false, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
         }
 
-        val sourceService = UniversalMapParser.detectSourceService(mapUrl)
+        val resolved = UniversalMapParser.resolve(mapUrl)
+        val sourceService = resolved.analyticsId
         val dataUri = incomingUri ?: Uri.parse(mapUrl)
 
-        if (!UniversalMapParser.canParse(mapUrl)) {
+        if (!resolved.isSupported) {
             return if (incomingUri != null) {
                 val forwarded = forwardOriginalUrl(dataUri)
                 if (!forwarded) {
@@ -189,7 +190,7 @@ class NavigationLauncher internal constructor(
             return LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
         }
 
-        val parsedLocation = UniversalMapParser.parse(mapUrl)
+        val parsedLocation = resolved.location
         val configuredApp = repository.getTargetApp()
         val effectiveTargetApp = resolveEffectiveTargetApp(
             configuredApp = configuredApp,
@@ -225,8 +226,9 @@ class NavigationLauncher internal constructor(
         eventName: String,
         showErrorToast: Boolean = true
     ): LaunchResult {
-        val sourceService = UniversalMapParser.detectSourceService(url)
-        val parsed = UniversalMapParser.parse(url)
+        val resolved = UniversalMapParser.resolve(url)
+        val sourceService = resolved.analyticsId
+        val parsed = resolved.location
         val effectiveTarget = resolveEffectiveTargetApp(
             configuredApp = configuredApp,
             sourceService = sourceService,

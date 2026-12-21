@@ -11,6 +11,7 @@ import java.util.regex.Pattern
 object GoogleMapsParser : MapUrlParser {
 
     override val serviceName: String = "Google Maps"
+    override val analyticsId: String = "google"
     override val supportedHosts: List<String> = listOf(
         "maps.google.com",
         "google.com",

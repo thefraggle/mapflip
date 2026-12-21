@@ -7,6 +7,7 @@ import java.util.regex.Pattern
 object AppleMapsParser : MapUrlParser {
 
     override val serviceName: String = "Apple Maps"
+    override val analyticsId: String = "apple"
     override val supportedHosts: List<String> = listOf("maps.apple.com")
 
     private val URL_PATTERN = Pattern.compile(

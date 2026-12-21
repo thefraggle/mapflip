@@ -70,11 +70,13 @@ fun MainScreen(
 
     var testInputUrl by rememberSaveable { mutableStateOf("") }
     val (detectedServiceName, convertedTargetUri) = remember(testInputUrl, userPreferences.targetApp) {
-        if (testInputUrl.isNotBlank() && UniversalMapParser.canParse(testInputUrl)) {
-            val parser = UniversalMapParser.detectParser(testInputUrl)
-            val loc = UniversalMapParser.parse(testInputUrl)
-            val uri = NavigationIntentBuilder.buildUriString(loc, userPreferences.targetApp)
-            parser?.serviceName to uri
+        if (testInputUrl.isNotBlank()) {
+            val resolved = UniversalMapParser.resolve(testInputUrl)
+            if (resolved.isSupported) {
+                resolved.serviceName to NavigationIntentBuilder.buildUriString(resolved.location, userPreferences.targetApp)
+            } else {
+                null to ""
+            }
         } else {
             null to ""
         }

@@ -31,25 +31,58 @@ object UniversalMapParser {
         return null
     }
 
-    fun parse(url: String?): ParsedLocation {
-        if (url.isNullOrBlank()) return ParsedLocation.Home
-        val extracted = extractMapUrl(url) ?: url
+    fun parse(url: String?): ParsedLocation = resolve(url).location
+
+    fun resolve(url: String?): ResolvedMapUrl {
+        if (url.isNullOrBlank()) {
+            return ResolvedMapUrl(
+                extractedUrl = null,
+                location = ParsedLocation.Home,
+                serviceName = null,
+                analyticsId = "unknown",
+                isSupported = false
+            )
+        }
         for (parser in parsers) {
-            if (parser.canParse(extracted)) {
-                return parser.parse(extracted)
+            val extracted = parser.extractUrl(url)
+            if (extracted != null && parser.canParse(extracted)) {
+                return ResolvedMapUrl(
+                    extractedUrl = extracted,
+                    location = parser.parse(extracted),
+                    serviceName = parser.serviceName,
+                    analyticsId = parser.analyticsId,
+                    isSupported = true
+                )
             }
         }
+        val directParser = parsers.firstOrNull { it.canParse(url) }
+        if (directParser != null) {
+            return ResolvedMapUrl(
+                extractedUrl = url,
+                location = directParser.parse(url),
+                serviceName = directParser.serviceName,
+                analyticsId = directParser.analyticsId,
+                isSupported = true
+            )
+        }
         // Fallback default: If valid web URL, return WebFallback; otherwise Home
-        return try {
-            val uri = java.net.URI(extracted.trim().replace(" ", "%20"))
+        val fallbackLocation = try {
+            val uri = java.net.URI(url.trim().replace(" ", "%20"))
             if (uri.scheme?.startsWith("http", ignoreCase = true) == true && uri.host != null) {
-                ParsedLocation.WebFallback(extracted)
+                ParsedLocation.WebFallback(url)
             } else {
                 ParsedLocation.Home
             }
         } catch (_: Exception) {
             ParsedLocation.Home
         }
+        return ResolvedMapUrl(
+            extractedUrl = null,
+            location = fallbackLocation,
+            serviceName = null,
+            analyticsId = "other",
+            isSupported = false
+        )
     }
 
     fun detectParser(url: String?): MapUrlParser? {
@@ -60,20 +93,6 @@ object UniversalMapParser {
 
     fun detectSourceService(url: String?): String {
         if (url.isNullOrBlank()) return "unknown"
-        return when (detectParser(url)) {
-            MapyMapsParser -> "mapy"
-            AppleMapsParser -> "apple"
-            BingMapsParser -> "bing"
-            OpenStreetMapParser -> "osm"
-            YandexMapsParser -> "yandex"
-            HereMapsParser -> "here"
-            WazeMapsParser -> "waze"
-            GoogleMapsParser -> "google"
-            DuckDuckGoParser -> "duckduckgo"
-            PlusCodeParser -> "plus_code"
-            GeoCoordinateParser -> "geo_coordinates"
-            null -> "other"
-            else -> "other"
-        }
+        return detectParser(url)?.analyticsId ?: "other"
     }
 }

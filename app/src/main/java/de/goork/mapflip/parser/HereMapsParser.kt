@@ -7,6 +7,7 @@ import java.util.regex.Pattern
 object HereMapsParser : MapUrlParser {
 
     override val serviceName: String = "HERE WeGo"
+    override val analyticsId: String = "here"
     override val supportedHosts: List<String> = listOf("wego.here.com", "share.here.com", "maps.here.com", "here.com")
 
     private val URL_PATTERN = Pattern.compile(

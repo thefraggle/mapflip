@@ -7,6 +7,7 @@ import java.util.regex.Pattern
 object WazeMapsParser : MapUrlParser {
 
     override val serviceName: String = "Waze"
+    override val analyticsId: String = "waze"
     override val supportedHosts: List<String> = listOf("waze.com", "www.waze.com", "ul.waze.com")
 
     private val URL_PATTERN = Pattern.compile(

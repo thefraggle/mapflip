@@ -75,6 +75,7 @@ class UniversalMapParserTest {
         assertEquals("yandex", UniversalMapParser.detectSourceService("https://yandex.ru/maps/213/moscow/"))
         assertEquals("here", UniversalMapParser.detectSourceService("https://wego.here.com/location?map=52.52,13.40"))
         assertEquals("waze", UniversalMapParser.detectSourceService("https://waze.com/ul?q=Munich"))
+        assertEquals("google", UniversalMapParser.detectSourceService("https://maps.google.com/?q=Berlin"))
         assertEquals("plus_code", UniversalMapParser.detectSourceService("https://plus.codes/8FW4V75V+8G"))
         assertEquals("plus_code", UniversalMapParser.detectSourceService("8FW4V75V+8G"))
         assertEquals("geo_coordinates", UniversalMapParser.detectSourceService("geo:52.5200,13.4050"))
@@ -180,5 +181,29 @@ class UniversalMapParserTest {
 
         val bingOutOfBounds = BingMapsParser.parse("https://www.bing.com/maps?cp=95.0~13.4")
         assertTrue(bingOutOfBounds is ParsedLocation.WebFallback)
+    }
+
+    @Test
+    fun `resolve returns location serviceName and analyticsId in single pass`() {
+        val appleResolved = UniversalMapParser.resolve("Treffpunkt: https://maps.apple.com/?q=Berlin bis gleich")
+        assertTrue(appleResolved.isSupported)
+        assertEquals("Apple Maps", appleResolved.serviceName)
+        assertEquals("apple", appleResolved.analyticsId)
+        assertEquals(ParsedLocation.SearchQuery("Berlin"), appleResolved.location)
+        assertEquals("https://maps.apple.com/?q=Berlin", appleResolved.extractedUrl)
+
+        val fallbackResolved = UniversalMapParser.resolve("https://example.com/map")
+        assertTrue(!fallbackResolved.isSupported)
+        assertNull(fallbackResolved.serviceName)
+        assertEquals("other", fallbackResolved.analyticsId)
+        assertTrue(fallbackResolved.location is ParsedLocation.WebFallback)
+        assertNull(fallbackResolved.extractedUrl)
+
+        val blankResolved = UniversalMapParser.resolve("   ")
+        assertTrue(!blankResolved.isSupported)
+        assertNull(blankResolved.serviceName)
+        assertEquals("unknown", blankResolved.analyticsId)
+        assertEquals(ParsedLocation.Home, blankResolved.location)
+        assertNull(blankResolved.extractedUrl)
     }
 }

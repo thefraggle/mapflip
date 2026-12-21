@@ -7,6 +7,7 @@ import java.util.regex.Pattern
 object BingMapsParser : MapUrlParser {
 
     override val serviceName: String = "Bing Maps"
+    override val analyticsId: String = "bing"
     override val supportedHosts: List<String> = listOf("bing.com", "www.bing.com", "maps.bing.com")
 
     private val URL_PATTERN = Pattern.compile(

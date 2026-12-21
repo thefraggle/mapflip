@@ -7,6 +7,7 @@ import java.util.regex.Pattern
 object DuckDuckGoParser : MapUrlParser {
 
     override val serviceName: String = "DuckDuckGo Maps"
+    override val analyticsId: String = "duckduckgo"
     override val supportedHosts: List<String> = listOf("duckduckgo.com", "www.duckduckgo.com")
 
     private val URL_PATTERN = Pattern.compile(

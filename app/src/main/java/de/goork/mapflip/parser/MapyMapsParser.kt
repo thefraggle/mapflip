@@ -10,6 +10,7 @@ import java.net.URI
  */
 object MapyMapsParser : MapUrlParser {
     override val serviceName = "Mapy.com"
+    override val analyticsId = "mapy"
     override val supportedHosts = listOf("mapy.com", "www.mapy.com", "mapy.cz", "www.mapy.cz")
     private val urlPattern = Regex("""https?://(?:www\.)?mapy\.(?:com|cz)(?=[/\s?#]|$)[^\s<>"']*""", RegexOption.IGNORE_CASE)
 
