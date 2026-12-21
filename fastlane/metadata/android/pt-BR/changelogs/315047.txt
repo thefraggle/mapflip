@@ -1,0 +1,3 @@
+• Análise de links mais rápida em passagem única com resolução unificada
+• Removidos atributos XML obsoletos das barras do sistema para exibição edge-to-edge moderna
+• Segurança de manifesto e rede reforçada no módulo baselineprofile

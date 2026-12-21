@@ -1,0 +1,3 @@
+• Résolution de liens plus rapide en une seule passe via le pipeline unifié
+• Suppression des attributs XML obsolètes des barres système pour un affichage bord à bord moderne
+• Durcissement du manifeste et de la configuration réseau du module baselineprofile

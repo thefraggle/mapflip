@@ -1,0 +1,3 @@
+• Faster single-pass link resolution via unified parser pipeline
+• Removed deprecated XML status bar and navigation bar attributes for modern edge-to-edge display
+• Hardened manifest and network security configuration in the baselineprofile module

@@ -1,0 +1,3 @@
+• Risoluzione dei link più rapida in un solo passaggio tramite pipeline unificata
+• Rimossi attributi XML obsoleti per barre di sistema a favore del moderno edge-to-edge
+• Rafforzamento di manifest e configurazione di sicurezza di rete nel modulo baselineprofile

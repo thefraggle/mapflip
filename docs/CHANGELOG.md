@@ -1,3 +1,8 @@
+## 1.5.5
+- Schnellere & einheitliche Link-Analyse: `UniversalMapParser.resolve()` bündelt URL-Extraktion, Diensterkennung und Parsing in einem einzigen Durchlauf
+- Modernes Edge-to-Edge-Theming: Veraltete XML-Attribute für Status- und Navigationsleiste entfernt (vollständig über `enableEdgeToEdge()` gesteuert)
+- Sicherheits- & Manifest-Härtung: Strengere Network-Security-Konfiguration und deaktiviertes Backup im `:baselineprofile`-Modul sowie dokumentierte Export-Grenzen
+
 ## 1.5.4
 - Zuverlässigere Zwischenablage-Erkennung: Auslesen der Zwischenablage zusätzlich bei Window-Fokus (behebt Android-10+-Timing-Probleme beim App-Wechsel) sowie Fallback auf URI- und HTML-ClipData-Einträge
 - Erweiterte Google-Maps-Erkennung: Akzeptiert kopierte Google-Maps-Links auch ohne vorangestelltes `https://`-Schema

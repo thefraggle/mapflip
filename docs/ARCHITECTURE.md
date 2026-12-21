@@ -100,7 +100,7 @@ The parsing layer implements the **Strategy Pattern**. Each map source is an iso
 * **`GeoCoordinateParser`**: Extracts standard `geo:` URIs (RFC 5870), Degree-Minute-Second (DMS), Degrees-Decimal-Minutes (DM), and decimal coordinate pairs (comma, semicolon, or space-separated, including >10 decimal places) with strict sanity filtering.
 * **`MapyMapsParser`**: Parses `mapy.cz` and `mapy.com` coordinates (longitude first), searches, and routes.
 
-All parsers share consistent URL extraction, punctuation stripping, and balanced parenthesis preservation via `trimExtractedUrl()`, ensuring coordinates or queries embedded inside text or parentheses (e.g. `(https://.../?q=Place+(City))`) remain valid.
+All parsers implement `MapUrlParser` (including `serviceName` and `analyticsId`) and share consistent URL extraction, punctuation stripping, and balanced parenthesis preservation via `trimExtractedUrl()`, ensuring coordinates or queries embedded inside text or parentheses (e.g. `(https://.../?q=Place+(City))`) remain valid. `UniversalMapParser.resolve()` performs URL extraction, service identification, and parsing in a single pass (`ResolvedMapUrl`), eliminating duplicate host checks across `NavigationLauncher` and `MainScreen`.
 
 ### 2.2 Navigation Intent Dispatcher (`NavigationIntentBuilder` & `NavigationLauncher`)
 Translates the normalized `ParsedLocation` into platform-native intents and dispatches them consistently across `RedirectActivity`, `ClipboardBanner`, and `LinkTesterCard`:
@@ -132,12 +132,13 @@ MapFlip is built with a strict separation between open-source distribution and s
 | **Google Play Services** | None | In-App Review API prompt only |
 | **Monetization / Ads** | Zero | Zero |
 
-### Kernel-Level Verification
-In the `foss` flavor, `aapt2 dump permissions` confirms that `android.permission.INTERNET` is completely absent. Because the Linux kernel does not assign GID 3003 (`AID_INET`) to the app's process, it is mathematically and physically impossible for the app to open network sockets.
+### Kernel-Level Verification & Manifest Hardening
+In the `foss` flavor, `aapt2 dump permissions` confirms that `android.permission.INTERNET` is completely absent. Because the Linux kernel does not assign GID 3003 (`AID_INET`) to the app's process, it is mathematically and physically impossible for the app to open network sockets. Both `:app` and `:baselineprofile` enforce `android:allowBackup="false"` and strict HTTPS-only `network_security_config.xml` (`cleartextTrafficPermitted="false"`), while exported components in `:app` (`MainActivity`, `RedirectActivity`, `MapFlipTileService`) are explicitly bounded and validated.
 
 ---
 
 ## 4. Testing & Quality Assurance
 
-* **Unit Test Suite**: 230+ unit, integration, and Compose UI tests covering parsers, timezones, encoding, locales, and domain verification.
+* **Unit Test Suite**: 230+ unit, integration, and Compose UI tests (Robolectric, `VersionConsistencyTest`, 20-locale `StringsTest`) covering parsers, timezones, encoding, locales, and domain verification.
+* **Modern Edge-to-Edge & Baseline Profile**: `MainActivity` uses `enableEdgeToEdge()` without deprecated XML status/navigation bar color attributes, paired with `:baselineprofile` for fast ART cold starts.
 * **Clean Code & Zero External Dependencies**: The core FOSS build relies solely on AndroidX and standard Kotlin/Compose libraries.

@@ -1,0 +1,3 @@
+• Birleştirilmiş ayrıştırıcı ile tek geçişte daha hızlı bağlantı çözümleme
+• Modern uçtan uca görünüm için kullanımdan kaldırılan XML durum çubuğu öznitelikleri kaldırıldı
+• baselineprofile modülünde bildirim ve ağ güvenliği yapılandırması güçlendirildi

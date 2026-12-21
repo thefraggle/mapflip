@@ -1,0 +1,3 @@
+• Raskere lenkeanalyse i én omgang via samlet parser-oppslag
+• Fjernet utdaterte XML-attributter for status- og navigasjonslinje for moderne edge-to-edge
+• Styrket manifest- og nettverkssikkerhetskonfigurasjon i baselineprofile-modulen

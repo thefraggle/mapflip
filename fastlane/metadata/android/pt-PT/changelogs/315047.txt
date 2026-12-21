@@ -1,0 +1,3 @@
+• Análise de ligações mais rápida numa única passagem através de resolução unificada
+• Removidos atributos XML obsoletos das barras do sistema para ecrã integral moderno
+• Segurança de manifesto e rede reforçada no módulo baselineprofile

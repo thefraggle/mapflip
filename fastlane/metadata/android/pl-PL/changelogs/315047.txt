@@ -1,0 +1,3 @@
+• Szybsza analiza linków w jednym przebiegu dzięki ujednoliceniu parsera
+• Usunięto przestarzałe atrybuty XML pasków systemowych dla nowoczesnego trybu edge-to-edge
+• Wzmocniono manifest i konfigurację bezpieczeństwa sieci w module baselineprofile

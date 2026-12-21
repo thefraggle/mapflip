@@ -1,3 +1,8 @@
+## 1.5.5
+- Faster Single-Pass Link Resolution: `UniversalMapParser.resolve()` unifies URL extraction, service identification, and parsing into a single pass
+- Modern Edge-to-Edge Theming: Removed deprecated XML status bar and navigation bar attributes (handled directly via `enableEdgeToEdge()`)
+- Security & Manifest Hardening: Added strict network security config and `allowBackup="false"` to the `:baselineprofile` module and documented component export boundaries
+
 ## 1.5.4
 - More Reliable Clipboard Detection: Re-checks the clipboard once the window gains focus (fixing Android 10+ timing issues on app switch) and falls back to URI and `coerceToText` ClipData items
 - Improved Google Maps Parsing: Accepts copied Google Maps links even without a leading `https://` scheme

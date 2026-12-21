@@ -1,0 +1,3 @@
+• Snellere linkanalyse in één stap via verenigde parser-resolutie
+• Verouderde XML-attributen voor status- en navigatiebalk verwijderd voor modern edge-to-edge
+• Manifest- en netwerkbeveiligingsconfiguratie aangescherpt in de baselineprofile-module

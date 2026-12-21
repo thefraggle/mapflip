@@ -1,0 +1,3 @@
+• Análisis de enlaces más rápido en una sola pasada mediante resolución unificada
+• Eliminados atributos XML obsoletos de la barra de estado y navegación para pantalla completa moderna
+• Endurecimiento de seguridad del manifiesto y red en el módulo baselineprofile

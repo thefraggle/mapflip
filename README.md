@@ -109,9 +109,10 @@ Run unit tests:
 
 ## ⚙️ Tech Stack & Architecture
 
-- **UI & Runtime**: Kotlin & Jetpack Compose (Material 3)
+- **UI & Runtime**: Kotlin & Jetpack Compose (Material 3, `enableEdgeToEdge()`)
 - **SDK Targets**: Min SDK 26 (Android 8.0), Target SDK 36 (Android 16)
-- **Design & Parsing**: Strategy Pattern for multi-service parsing, zero-network local decoding
+- **Design & Parsing**: Strategy Pattern with single-pass `UniversalMapParser.resolve()`, zero-network local decoding
+- **Performance & Security**: Dedicated `:baselineprofile` module, `allowBackup="false"`, strict `network_security_config.xml`
 - **Zero Dependencies**: 100% independent of external analytics/ad SDKs in FOSS flavor
 
 📖 **Deep Dive:** Read the full [Architecture & Technical Design](docs/ARCHITECTURE.md) for sequence flows, parser details, and kernel-level privacy verification.

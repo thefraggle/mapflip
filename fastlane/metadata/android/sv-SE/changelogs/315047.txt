@@ -1,0 +1,3 @@
+• Snabbare länkanalys i ett svep via enhetlig parser-upplösning
+• Tog bort föråldrade XML-attribut för status- och navigeringsfält för modern edge-to-edge
+• Förstärkt manifest- och nätverkssäkerhetskonfiguration i baselineprofile-modulen

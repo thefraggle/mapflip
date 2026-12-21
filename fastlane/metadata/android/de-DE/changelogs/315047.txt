@@ -1,0 +1,3 @@
+• Schnellere Link-Analyse in einem Durchlauf durch vereinheitlichte Parser-Auflösung
+• Veraltete XML-Attribute für Status- und Navigationsleiste für modernes Edge-to-Edge entfernt
+• Sicherheits- und Manifest-Härtung mit strenger Network-Security-Konfiguration

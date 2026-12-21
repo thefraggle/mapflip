@@ -1,0 +1,3 @@
+• Resolusi tautan lebih cepat dalam satu proses melalui parser terpadu
+• Menghapus atribut XML bilah status dan navigasi yang usang untuk tampilan edge-to-edge modern
+• Penguatan keamanan manifes dan konfigurasi jaringan pada modul baselineprofile
