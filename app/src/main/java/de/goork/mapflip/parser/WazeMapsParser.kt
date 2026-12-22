@@ -10,14 +10,30 @@ object WazeMapsParser : MapUrlParser {
     override val analyticsId: String = "waze"
     override val supportedHosts: List<String> = listOf("waze.com", "www.waze.com", "ul.waze.com")
 
+    private val PATH_REGEX = Regex("""^/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:ul|live-map|location)(?:/|$)""", RegexOption.IGNORE_CASE)
+
     private val URL_PATTERN = Pattern.compile(
-        """https?://(?:ul\.waze\.com|(?:(?:www|ul)\.)?waze\.com/(?:ul|live-map|location))[^\s<>"']*""",
+        """https?://(?:ul\.waze\.com(?=[/?#\s),.;!\]>]|$)|(?:(?:www|ul)\.)?waze\.com/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:ul|live-map|location)(?=[/?#\s),.;!\]>]|$))[^\s<>"']*""",
         Pattern.CASE_INSENSITIVE
     )
 
     override fun canParse(url: String): Boolean {
-        val lower = url.lowercase().trim()
-        return lower.contains("ul.waze.com") || lower.contains("waze.com/ul") || lower.contains("waze.com/live-map") || lower.contains("waze.com/location")
+        val trimmed = url.trim()
+        if (trimmed.isBlank()) return false
+        val hasWebScheme = trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)
+        if (!hasWebScheme && trimmed.contains(' ')) return false
+        val normalized = if (!hasWebScheme) "https://$trimmed" else trimmed
+        return try {
+            val uri = URI(normalized.substringBefore('?').substringBefore('#').replace(" ", "%20"))
+            val host = uri.host?.lowercase() ?: return false
+            when (host) {
+                "ul.waze.com" -> true
+                "waze.com", "www.waze.com" -> PATH_REGEX.containsMatchIn(uri.path ?: "")
+                else -> false
+            }
+        } catch (_: Exception) {
+            URL_PATTERN.matcher(trimmed).matches()
+        }
     }
 
     override fun extractUrl(text: String?): String? {

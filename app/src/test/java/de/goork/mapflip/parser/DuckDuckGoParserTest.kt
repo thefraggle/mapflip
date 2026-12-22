@@ -84,4 +84,9 @@ class DuckDuckGoParserTest {
         val parsed = DuckDuckGoParser.parse(url)
         assertTrue(parsed is ParsedLocation.Home)
     }
+
+    @Test
+    fun `canParse rejects query-embedded duckduckgo strings on foreign hosts`() {
+        assertFalse(DuckDuckGoParser.canParse("https://evil.test/?u=duckduckgo.com&ia=maps"))
+    }
 }

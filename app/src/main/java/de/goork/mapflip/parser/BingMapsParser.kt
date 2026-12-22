@@ -16,8 +16,23 @@ object BingMapsParser : MapUrlParser {
     )
 
     override fun canParse(url: String): Boolean {
-        val lower = url.lowercase().trim()
-        return (lower.contains("bing.com/maps") || lower.contains("maps.bing.com"))
+        val trimmed = url.trim()
+        if (trimmed.isBlank()) return false
+        val hasWebScheme = trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)
+        if (!hasWebScheme && trimmed.contains(' ')) return false
+        val normalized = if (!hasWebScheme) "https://$trimmed" else trimmed
+        return try {
+            val uri = URI(normalized.substringBefore('?').substringBefore('#').replace(" ", "%20"))
+            val host = uri.host?.lowercase() ?: return false
+            val path = uri.path ?: ""
+            when (host) {
+                "maps.bing.com" -> true
+                "bing.com", "www.bing.com" -> path == "/maps" || path.startsWith("/maps/")
+                else -> false
+            }
+        } catch (_: Exception) {
+            URL_PATTERN.matcher(trimmed).matches()
+        }
     }
 
     override fun extractUrl(text: String?): String? {

@@ -111,4 +111,20 @@ class WazeMapsParserTest {
         val noParams = WazeMapsParser.parse("https://waze.com/ul")
         assertTrue(noParams is ParsedLocation.WebFallback)
     }
+
+    @Test
+    fun `extracts and parses localized live-map directions URLs`() {
+        val deText = "Siehe https://www.waze.com/de/live-map/directions?to=ll.52.5200,13.4050 bitte"
+        val extractedDe = WazeMapsParser.extractUrl(deText)
+        assertEquals("https://www.waze.com/de/live-map/directions?to=ll.52.5200,13.4050", extractedDe)
+        assertTrue(WazeMapsParser.canParse(extractedDe!!))
+        val parsedDe = WazeMapsParser.parse(extractedDe)
+        assertTrue(parsedDe is ParsedLocation.Coordinates)
+        assertEquals(52.5200, (parsedDe as ParsedLocation.Coordinates).latitude, 0.0001)
+        assertEquals(13.4050, parsedDe.longitude, 0.0001)
+
+        val enUsUrl = "https://waze.com/en-US/live-map/directions?to=place.Brandenburg_Gate"
+        assertTrue(WazeMapsParser.canParse(enUsUrl))
+        assertEquals(ParsedLocation.SearchQuery("Brandenburg Gate"), WazeMapsParser.parse(enUsUrl))
+    }
 }

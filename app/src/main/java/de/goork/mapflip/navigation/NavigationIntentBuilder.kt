@@ -3,8 +3,12 @@ package de.goork.mapflip.navigation
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import de.goork.mapflip.parser.GoogleMapsParser
+import de.goork.mapflip.parser.HereMapsParser
 import de.goork.mapflip.parser.ParsedLocation
 import de.goork.mapflip.parser.TravelMode
+import de.goork.mapflip.parser.WazeMapsParser
+import de.goork.mapflip.parser.YandexMapsParser
 import java.net.URI
 import java.net.URLEncoder
 
@@ -94,7 +98,11 @@ object NavigationIntentBuilder {
                 }
                 "https://www.google.com/maps/dir/?api=1&origin=${encode(location.origin)}&destination=${encode(location.destination)}$mode"
             }
-            is ParsedLocation.WebFallback -> "https://www.google.com/maps/search/?api=1&query=${encode(location.fallbackUrl)}"
+            is ParsedLocation.WebFallback -> if (GoogleMapsParser.canParse(location.fallbackUrl)) {
+                location.fallbackUrl
+            } else {
+                "https://www.google.com/maps/search/?api=1&query=${encode(location.fallbackUrl)}"
+            }
         }
     }
 
@@ -111,7 +119,11 @@ object NavigationIntentBuilder {
             is ParsedLocation.SearchQuery -> "waze://?q=${encode(location.query)}&navigate=yes"
             is ParsedLocation.Navigation -> "waze://?q=${encode(location.destination)}&navigate=yes"
             is ParsedLocation.Directions -> "waze://?q=${encode(location.destination)}&navigate=yes"
-            is ParsedLocation.WebFallback -> "https://www.waze.com/ul?q=${encode(location.fallbackUrl)}"
+            is ParsedLocation.WebFallback -> if (WazeMapsParser.canParse(location.fallbackUrl)) {
+                location.fallbackUrl
+            } else {
+                "https://www.waze.com/ul?q=${encode(location.fallbackUrl)}"
+            }
         }
     }
 
@@ -122,7 +134,11 @@ object NavigationIntentBuilder {
             is ParsedLocation.SearchQuery -> "https://www.waze.com/ul?q=${encode(location.query)}&navigate=yes"
             is ParsedLocation.Navigation -> "https://www.waze.com/ul?q=${encode(location.destination)}&navigate=yes"
             is ParsedLocation.Directions -> "https://www.waze.com/ul?q=${encode(location.destination)}&navigate=yes"
-            is ParsedLocation.WebFallback -> "https://www.waze.com/ul?q=${encode(location.fallbackUrl)}"
+            is ParsedLocation.WebFallback -> if (WazeMapsParser.canParse(location.fallbackUrl)) {
+                location.fallbackUrl
+            } else {
+                "https://www.waze.com/ul?q=${encode(location.fallbackUrl)}"
+            }
         }
     }
 
@@ -264,7 +280,11 @@ object NavigationIntentBuilder {
                 }
                 "https://wego.here.com/directions/$modePart/${encode(location.origin)}/${encode(location.destination)}"
             }
-            is ParsedLocation.WebFallback -> "https://wego.here.com/search/${encode(location.fallbackUrl)}"
+            is ParsedLocation.WebFallback -> if (HereMapsParser.canParse(location.fallbackUrl)) {
+                location.fallbackUrl
+            } else {
+                "https://wego.here.com/search/${encode(location.fallbackUrl)}"
+            }
         }
     }
 
@@ -307,7 +327,11 @@ object NavigationIntentBuilder {
                 }
                 "yandexmaps://maps.yandex.ru/?rtext=${encode(location.origin)}~${encode(location.destination)}&rtt=$rtt"
             }
-            is ParsedLocation.WebFallback -> "https://yandex.com/maps/?text=${encode(location.fallbackUrl)}"
+            is ParsedLocation.WebFallback -> if (YandexMapsParser.canParse(location.fallbackUrl)) {
+                location.fallbackUrl
+            } else {
+                "https://yandex.com/maps/?text=${encode(location.fallbackUrl)}"
+            }
         }
     }
 
@@ -514,7 +538,11 @@ object NavigationIntentBuilder {
             }
             is ParsedLocation.Navigation -> "geo:0,0?q=${encode(location.destination)}"
             is ParsedLocation.Directions -> "geo:0,0?q=${encode(location.destination)}"
-            is ParsedLocation.WebFallback -> "https://www.google.com/maps/search/?api=1&query=${encode(location.fallbackUrl)}"
+            is ParsedLocation.WebFallback -> if (GoogleMapsParser.canParse(location.fallbackUrl)) {
+                location.fallbackUrl
+            } else {
+                "https://www.google.com/maps/search/?api=1&query=${encode(location.fallbackUrl)}"
+            }
         }
     }
 
@@ -524,6 +552,20 @@ object NavigationIntentBuilder {
             Intent.createChooser(baseIntent, null)
         } else {
             baseIntent
+        }
+    }
+
+    internal fun canTargetResolveWebFallbackNatively(
+        targetApp: TargetNavigationApp,
+        fallbackUrl: String
+    ): Boolean {
+        return when (targetApp) {
+            TargetNavigationApp.GOOGLE_MAPS, TargetNavigationApp.VELA -> GoogleMapsParser.canParse(fallbackUrl)
+            TargetNavigationApp.WAZE -> WazeMapsParser.canParse(fallbackUrl)
+            TargetNavigationApp.HERE_WEGO -> HereMapsParser.canParse(fallbackUrl)
+            TargetNavigationApp.YANDEX_MAPS -> YandexMapsParser.canParse(fallbackUrl)
+            TargetNavigationApp.MAPY_CZ -> true
+            else -> false
         }
     }
 

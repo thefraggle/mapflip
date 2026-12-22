@@ -284,4 +284,146 @@ class NavigationLauncherTest {
         assertEquals(1, system.toasts.size)
         assertFalse(system.toasts.single().second)
     }
+
+    @Test
+    fun `redirect forwards opaque WebFallback short links to default browser when target app cannot resolve them natively`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.ORGANIC_MAPS)
+        }
+        val system = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.ORGANIC_MAPS),
+            defaultBrowserPackage = "org.mozilla.firefox"
+        )
+        val events = mutableListOf<Pair<String, Map<String, Any>>>()
+        val launcher = NavigationLauncher(repo, system) { name, props -> events.add(name to props) }
+
+        val result = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            isShareSheet = false
+        )
+
+        assertTrue(result.launched)
+        assertEquals(1, system.startedIntents.size)
+        val launched = system.startedIntents.single()
+        assertEquals("https://maps.app.goo.gl/xyz123", launched.dataString)
+        assertEquals("org.mozilla.firefox", launched.`package`)
+        assertTrue(events.any { it.first == "redirect_fallback" && it.second["reason"] == "web_fallback_browser" })
+        assertTrue(events.any { it.first == "redirect_performed" })
+    }
+
+    @Test
+    fun `redirect passes native Google short link directly to Google Maps and foreign short link to browser`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.GOOGLE_MAPS)
+        }
+        val systemGoogle = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.GOOGLE_MAPS),
+            defaultBrowserPackage = "org.mozilla.firefox"
+        )
+        val launcherGoogle = NavigationLauncher(repo, systemGoogle) { _, _ -> }
+
+        val nativeResult = launcherGoogle.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            isShareSheet = false
+        )
+        assertTrue(nativeResult.launched)
+        assertEquals("https://maps.app.goo.gl/xyz123", systemGoogle.startedIntents.single().dataString)
+        assertEquals(TargetNavigationApp.GOOGLE_MAPS.packageName, systemGoogle.startedIntents.single().`package`)
+
+        val systemApple = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.GOOGLE_MAPS),
+            defaultBrowserPackage = "org.mozilla.firefox"
+        )
+        val launcherApple = NavigationLauncher(repo, systemApple) { _, _ -> }
+        val foreignResult = launcherApple.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.apple/p/dtcGHQZ--4bUSh"),
+            isShareSheet = false
+        )
+        assertTrue(foreignResult.launched)
+        assertEquals("https://maps.apple/p/dtcGHQZ--4bUSh", systemApple.startedIntents.single().dataString)
+        assertEquals("org.mozilla.firefox", systemApple.startedIntents.single().`package`)
+    }
+
+    @Test
+    fun `redirect fallback for Mapy Cz on foreign short link skips geo chooser and opens browser`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.MAPY_CZ)
+        }
+        val system = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.MAPY_CZ),
+            hasExternalGeoHandlers = true,
+            defaultBrowserPackage = "org.mozilla.firefox",
+            throwOnFirstStart = ActivityNotFoundException()
+        )
+        val launcher = NavigationLauncher(repo, system) { _, _ -> }
+
+        val result = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            isShareSheet = false
+        )
+
+        assertTrue(result.launched)
+        assertEquals(1, system.startedIntents.size)
+        val launched = system.startedIntents.single()
+        assertEquals("https://maps.app.goo.gl/xyz123", launched.dataString)
+        assertEquals("org.mozilla.firefox", launched.`package`)
+    }
+
+    @Test
+    fun `redirect normalizes scheme-less shared URL when paused so browser forwarding succeeds`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            pauseIndefinitely()
+        }
+        val system = FakeSystemLauncherPort(defaultBrowserPackage = "org.mozilla.firefox")
+        val launcher = NavigationLauncher(repo, system) { _, _ -> }
+
+        val result = launcher.redirect(
+            rawInput = "maps.app.goo.gl/xyz123",
+            incomingUri = null,
+            isShareSheet = true
+        )
+
+        assertTrue(result.launched)
+        assertEquals("https://maps.app.goo.gl/xyz123", system.startedIntents.single().dataString)
+    }
+
+    @Test
+    fun `redirect tracks redirect_failed with target_launch_failed and omits redirect_performed when target and fallbacks all fail`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.GOOGLE_MAPS)
+        }
+        val alwaysFailingSystem = object : SystemLauncherPort {
+            val toasts = mutableListOf<Pair<String, Boolean>>()
+            override fun isAppInstalled(app: TargetNavigationApp): Boolean = app == TargetNavigationApp.GOOGLE_MAPS
+            override fun buildTargetIntent(location: ParsedLocation, targetApp: TargetNavigationApp): Intent =
+                NavigationIntentBuilder.buildIntent(location, targetApp, context = null)
+            override fun buildChooserIntent(location: ParsedLocation): Intent =
+                NavigationIntentBuilder.buildGenericGeoIntent(location, createChooser = true)
+            override fun startActivity(intent: Intent) {
+                throw ActivityNotFoundException("no handler")
+            }
+            override fun hasExternalGeoHandlers(geoUriString: String): Boolean = false
+            override fun resolveDefaultBrowserPackage(): String? = null
+            override fun showToast(message: String, longDuration: Boolean) {
+                toasts.add(message to longDuration)
+            }
+        }
+        val events = mutableListOf<Pair<String, Map<String, Any>>>()
+        val launcher = NavigationLauncher(repo, alwaysFailingSystem) { name, props -> events.add(name to props) }
+
+        val result = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("geo:52.52,13.405"),
+            isShareSheet = false
+        )
+
+        assertFalse(result.launched)
+        assertEquals(0, repo.successfulFlipCount)
+        assertTrue(events.none { it.first == "redirect_performed" })
+        assertTrue(events.any { it.first == "redirect_failed" && it.second["reason"] == "target_launch_failed" })
+    }
 }

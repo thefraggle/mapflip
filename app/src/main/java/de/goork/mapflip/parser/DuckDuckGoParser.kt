@@ -20,11 +20,21 @@ object DuckDuckGoParser : MapUrlParser {
     )
 
     override fun canParse(url: String): Boolean {
-        val lower = url.lowercase().trim()
-        val isDdg = lower.contains("duckduckgo.com")
-        if (!isDdg) return false
+        val trimmed = url.trim()
+        if (trimmed.isBlank()) return false
+        val hasWebScheme = trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)
+        if (!hasWebScheme && trimmed.contains(' ')) return false
+        val normalized = if (!hasWebScheme) "https://$trimmed" else trimmed
+        val isDdgHost = try {
+            val host = URI(normalized.substringBefore('?').substringBefore('#').replace(" ", "%20")).host?.lowercase()
+            host in supportedHosts
+        } catch (_: Exception) {
+            false
+        }
+        if (!isDdgHost) return false
 
         // Only intercept when it's explicitly a maps, places or directions query
+        val lower = trimmed.lowercase()
         return lower.contains("iaxm=maps") ||
             lower.contains("ia=maps") ||
             lower.contains("iaxm=places") ||

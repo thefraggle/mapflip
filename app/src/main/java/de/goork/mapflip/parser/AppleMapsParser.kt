@@ -8,16 +8,30 @@ object AppleMapsParser : MapUrlParser {
 
     override val serviceName: String = "Apple Maps"
     override val analyticsId: String = "apple"
-    override val supportedHosts: List<String> = listOf("maps.apple.com")
+    override val supportedHosts: List<String> = listOf("maps.apple.com", "beta.maps.apple.com", "maps.apple")
+
+    private val ALLOWED_HOSTS = setOf("maps.apple.com", "www.maps.apple.com", "beta.maps.apple.com", "maps.apple")
 
     private val URL_PATTERN = Pattern.compile(
-        """(?:https?://(?:www\.)?maps\.apple\.com|applemaps://|maps\.apple\.com)[^\s<>"']*""",
+        """(?:https?://(?:(?:www|beta)\.)?maps\.apple(?:\.com)?(?=[/?#\s),.;!\]>]|$)|applemaps://|(?:(?:www|beta)\.)?maps\.apple\.com(?=[/?#\s),.;!\]>]|$)|maps\.apple/)[^\s<>"']*""",
         Pattern.CASE_INSENSITIVE
     )
 
     override fun canParse(url: String): Boolean {
-        val lower = url.lowercase().trim()
-        return lower.contains("maps.apple.com") || lower.startsWith("applemaps://")
+        val trimmed = url.trim()
+        if (trimmed.isBlank()) return false
+        if (trimmed.startsWith("applemaps://", ignoreCase = true)) return true
+        val hasWebScheme = trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)
+        if (!hasWebScheme && trimmed.contains(' ')) return false
+        return try {
+            val normalized = normalizeUrl(trimmed).substringBefore('?').substringBefore('#')
+            val uri = URI(normalized)
+            val scheme = uri.scheme?.lowercase()
+            val host = uri.host?.lowercase()
+            (scheme == "http" || scheme == "https") && host in ALLOWED_HOSTS
+        } catch (_: Exception) {
+            URL_PATTERN.matcher(trimmed).matches()
+        }
     }
 
     override fun extractUrl(text: String?): String? {
@@ -92,9 +106,9 @@ object AppleMapsParser : MapUrlParser {
                 return ParsedLocation.SearchQuery(searchQuery)
             }
 
-            // 6. Short links or Place paths (e.g. /p/slug or /place)
+            // 6. Short links, Place paths, Guides, or any non-root path
             val path = uri.path ?: ""
-            if (path.contains("/p/") || path.contains("/place") || path.contains("/directions")) {
+            if (path.isNotBlank() && path != "/") {
                 return ParsedLocation.WebFallback(normalizedUrl)
             }
 
@@ -112,7 +126,12 @@ object AppleMapsParser : MapUrlParser {
     private fun normalizeUrl(url: String): String {
         var trimmed = url.trim()
         if (trimmed.startsWith("applemaps://", ignoreCase = true)) {
-            trimmed = "https://" + trimmed.substring("applemaps://".length)
+            val rest = trimmed.substring("applemaps://".length)
+            trimmed = if (rest.isEmpty() || rest.startsWith("/") || rest.startsWith("?")) {
+                "https://maps.apple.com/" + rest.trimStart('/')
+            } else {
+                "https://$rest"
+            }
         }
         if (!trimmed.startsWith("http://", ignoreCase = true) && !trimmed.startsWith("https://", ignoreCase = true)) {
             trimmed = "https://$trimmed"

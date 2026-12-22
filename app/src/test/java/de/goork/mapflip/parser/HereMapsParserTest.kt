@@ -111,4 +111,17 @@ class HereMapsParserTest {
         val incomplete = HereMapsParser.parse("https://wego.here.com/")
         assertTrue(incomplete is ParsedLocation.WebFallback)
     }
+
+    @Test
+    fun `extracts and resolves www here com URLs from surrounding text`() {
+        val text = "Route: https://www.here.com/directions/drive/Berlin/Munich!"
+        val extracted = HereMapsParser.extractUrl(text)
+        assertEquals("https://www.here.com/directions/drive/Berlin/Munich", extracted)
+        val resolved = UniversalMapParser.resolve(text)
+        assertTrue(resolved.isSupported)
+        assertEquals(
+            ParsedLocation.Directions(origin = "Berlin", destination = "Munich", mode = TravelMode.DRIVING),
+            resolved.location
+        )
+    }
 }

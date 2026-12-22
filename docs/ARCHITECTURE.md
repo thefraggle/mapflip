@@ -88,7 +88,7 @@ flowchart TD
 ### 2.1 Parser Pipeline (`UniversalMapParser`)
 The parsing layer implements the **Strategy Pattern**. Each map source is an isolated, independently unit-tested implementation of `MapUrlParser`:
 
-* **`AppleMapsParser`**: Parses `maps.apple.com` and `applemaps://` queries (`?q=`, `?ll=`, `?address=`, `?saddr=&daddr=`, place slugs `/p/...`).
+* **`AppleMapsParser`**: Parses `maps.apple.com`, `beta.maps.apple.com`, `maps.apple`, and `applemaps://` queries (`?q=`, `?ll=`, `?address=`, `?saddr=&daddr=`, place slugs `/p/...`).
 * **`GoogleMapsParser`**: Handles `maps.google.com`, `google.com/maps`, `goo.gl/maps`, and international ccTLD domains (`google.es`, `google.co.uk`, `google.fr`, etc.).
 * **`OpenStreetMapParser`**: Extracts nodes, ways, relations, bounding-box coordinates from `openstreetmap.org` / `osm.org`, and decodes `osm.org/go/` shortlinks completely offline via bit-interleaving.
 * **`BingMapsParser`**: Parses `bing.com/maps` coordinates (`cp=`) and search queries.
@@ -111,7 +111,7 @@ Translates the normalized `ParsedLocation` into platform-native intents and disp
 ### 2.3 Android 12+ Deep Link Verification (`DomainVerificationHelper`)
 Android 12 (API 31+) restricts unverified HTTP/HTTPS link handling:
 * MapFlip provides a visual **`SetupGuideBottomSheet`** that guides users through link activation in 3 numbered steps.
-* `DomainVerificationManager` dynamically inspects `hostToStateMap` to determine whether all declared domain hosts (32 hosts across supported map services) are verified or selected (`DOMAIN_STATE_SELECTED` / `DOMAIN_STATE_VERIFIED`).
+* `DomainVerificationManager` dynamically inspects `hostToStateMap` to determine whether all declared domain hosts (36 hosts across supported map services) are verified or selected (`DOMAIN_STATE_SELECTED` / `DOMAIN_STATE_VERIFIED`).
 * Live badge in the main screen reflects real-time link enablement status.
 
 ### 2.4 Pause Subsystem & Quick Settings Tile

@@ -2,6 +2,8 @@ package de.goork.mapflip.parser
 
 import de.goork.mapflip.navigation.NavigationIntentBuilder
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppleMapsParserTest {
@@ -272,5 +274,33 @@ class AppleMapsParserTest {
         assertEquals("A redirecionar para %s...", ptPt.redirectingToApp)
         assertEquals("App de navegação", ptBr.sectionTargetApp)
         assertEquals("Aplicação de navegação", ptPt.sectionTargetApp)
+    }
+
+    @Test
+    fun `parses maps apple short links and beta subdomain`() {
+        val shortMsg = "Schau hier: https://maps.apple/p/dtcGHQZ--4bUSh!"
+        assertEquals("https://maps.apple/p/dtcGHQZ--4bUSh", extractMapUrl(shortMsg))
+        assertTrue(AppleMapsParser.canParse("https://maps.apple/p/dtcGHQZ--4bUSh"))
+        assertEquals(
+            ParsedLocation.WebFallback("https://maps.apple/p/dtcGHQZ--4bUSh"),
+            AppleMapsParser.parse("https://maps.apple/p/dtcGHQZ--4bUSh")
+        )
+
+        val betaMsg = "Treffpunkt: https://beta.maps.apple.com/?ll=52.5200,13.4050&q=Berlin bis gleich"
+        assertEquals("https://beta.maps.apple.com/?ll=52.5200,13.4050&q=Berlin", extractMapUrl(betaMsg))
+        assertEquals(
+            ParsedLocation.Coordinates(52.52, 13.405, label = "Berlin"),
+            UniversalMapParser.parse(betaMsg)
+        )
+    }
+
+    @Test
+    fun `parses applemaps scheme without host and rejects lookalike or multiword non-url`() {
+        assertEquals(
+            ParsedLocation.SearchQuery("Berlin"),
+            AppleMapsParser.parse("applemaps://?q=Berlin")
+        )
+        assertFalse(AppleMapsParser.canParse("https://maps.apple.evil.com/?q=Berlin"))
+        assertFalse(AppleMapsParser.canParse("Meet at maps.apple.com tomorrow"))
     }
 }

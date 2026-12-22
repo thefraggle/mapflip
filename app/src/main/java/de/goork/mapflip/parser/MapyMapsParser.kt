@@ -11,8 +11,8 @@ import java.net.URI
 object MapyMapsParser : MapUrlParser {
     override val serviceName = "Mapy.com"
     override val analyticsId = "mapy"
-    override val supportedHosts = listOf("mapy.com", "www.mapy.com", "mapy.cz", "www.mapy.cz")
-    private val urlPattern = Regex("""https?://(?:www\.)?mapy\.(?:com|cz)(?=[/\s?#]|$)[^\s<>"']*""", RegexOption.IGNORE_CASE)
+    override val supportedHosts = listOf("mapy.com", "www.mapy.com", "mapy.cz", "www.mapy.cz", "en.mapy.cz", "de.mapy.cz")
+    private val urlPattern = Regex("""https?://(?:(?:www|en|de)\.)?mapy\.(?:com|cz)(?=[/\s?#),.;!\]>]|$)[^\s<>"']*""", RegexOption.IGNORE_CASE)
 
     override fun canParse(url: String): Boolean = try {
         val uri = URI(url.trim().replace(" ", "%20"))

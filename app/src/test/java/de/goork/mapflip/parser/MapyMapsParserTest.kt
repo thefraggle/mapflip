@@ -2,6 +2,7 @@ package de.goork.mapflip.parser
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MapyMapsParserTest {
@@ -103,5 +104,16 @@ class MapyMapsParserTest {
     fun `pathless uris do not throw and parse coordinates`() {
         val result = MapyMapsParser.parse("https://mapy.cz?x=14.4&y=50.1")
         assertEquals(ParsedLocation.Coordinates(50.1, 14.4), result)
+    }
+
+    @Test
+    fun `supports localized en and de mapy cz subdomains`() {
+        val enShort = "Check https://en.mapy.cz/s/abcdef."
+        assertEquals("https://en.mapy.cz/s/abcdef", UniversalMapParser.extractMapUrl(enShort))
+        assertTrue(MapyMapsParser.canParse("https://en.mapy.cz/s/abcdef"))
+
+        val deCoords = "https://de.mapy.cz/zakladni?x=14.4&y=50.1"
+        assertTrue(MapyMapsParser.canParse(deCoords))
+        assertEquals(ParsedLocation.Coordinates(50.1, 14.4), UniversalMapParser.parse(deCoords))
     }
 }

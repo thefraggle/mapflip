@@ -11,13 +11,28 @@ object YandexMapsParser : MapUrlParser {
     override val supportedHosts: List<String> = listOf("yandex.com", "www.yandex.com", "yandex.ru", "www.yandex.ru", "maps.yandex.com", "maps.yandex.ru")
 
     private val URL_PATTERN = Pattern.compile(
-        """https?://(?:www\.)?(?:maps\.)?yandex\.(?:com|ru)/maps[^\s<>"']*""",
+        """https?://(?:maps\.yandex\.(?:com|ru)(?=[/?#\s),.;!\]>]|$)|(?:www\.)?yandex\.(?:com|ru)/maps(?=[/?#\s),.;!\]>]|$))[^\s<>"']*""",
         Pattern.CASE_INSENSITIVE
     )
 
     override fun canParse(url: String): Boolean {
-        val lower = url.lowercase().trim()
-        return lower.contains("yandex.com/maps") || lower.contains("yandex.ru/maps") || lower.contains("maps.yandex.com") || lower.contains("maps.yandex.ru")
+        val trimmed = url.trim()
+        if (trimmed.isBlank()) return false
+        val hasWebScheme = trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)
+        if (!hasWebScheme && trimmed.contains(' ')) return false
+        val normalized = if (!hasWebScheme) "https://$trimmed" else trimmed
+        return try {
+            val uri = URI(normalized.substringBefore('?').substringBefore('#').replace(" ", "%20"))
+            val host = uri.host?.lowercase() ?: return false
+            val path = uri.path ?: ""
+            when (host) {
+                "maps.yandex.com", "maps.yandex.ru" -> true
+                "yandex.com", "www.yandex.com", "yandex.ru", "www.yandex.ru" -> path == "/maps" || path.startsWith("/maps/")
+                else -> false
+            }
+        } catch (_: Exception) {
+            URL_PATTERN.matcher(trimmed).matches()
+        }
     }
 
     override fun extractUrl(text: String?): String? {

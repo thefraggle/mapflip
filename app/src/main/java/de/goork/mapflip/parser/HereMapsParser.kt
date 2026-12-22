@@ -8,10 +8,10 @@ object HereMapsParser : MapUrlParser {
 
     override val serviceName: String = "HERE WeGo"
     override val analyticsId: String = "here"
-    override val supportedHosts: List<String> = listOf("wego.here.com", "share.here.com", "maps.here.com", "here.com")
+    override val supportedHosts: List<String> = listOf("wego.here.com", "share.here.com", "maps.here.com", "here.com", "www.here.com")
 
     private val URL_PATTERN = Pattern.compile(
-        """https?://(?:(?:wego|share|maps)\.here\.com|here\.com/[^\s<>"']+)[^\s<>"']*""",
+        """https?://(?:(?:wego|share|maps)\.here\.com(?=[/?#\s),.;!\]>]|$)|(?:www\.)?here\.com/[^\s<>"']+)[^\s<>"']*""",
         Pattern.CASE_INSENSITIVE
     )
 
@@ -23,11 +23,11 @@ object HereMapsParser : MapUrlParser {
     override fun canParse(url: String): Boolean {
         val trimmed = url.trim()
         if (trimmed.isBlank()) return false
-        val normalized = if (!trimmed.startsWith("http://", ignoreCase = true) && !trimmed.startsWith("https://", ignoreCase = true)) {
-            "https://$trimmed"
-        } else trimmed
+        val hasWebScheme = trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)
+        if (!hasWebScheme && trimmed.contains(' ')) return false
+        val normalized = if (!hasWebScheme) "https://$trimmed" else trimmed
         return try {
-            val uri = URI(normalized.replace(" ", "%20"))
+            val uri = URI(normalized.substringBefore('?').substringBefore('#').replace(" ", "%20"))
             val host = uri.host?.lowercase() ?: return false
             when (host) {
                 "wego.here.com", "share.here.com", "maps.here.com" -> true
@@ -35,7 +35,7 @@ object HereMapsParser : MapUrlParser {
                 else -> false
             }
         } catch (_: Exception) {
-            false
+            URL_PATTERN.matcher(trimmed).matches()
         }
     }
 

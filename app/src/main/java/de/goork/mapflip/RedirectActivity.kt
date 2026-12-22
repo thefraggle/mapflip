@@ -2,9 +2,11 @@ package de.goork.mapflip
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import de.goork.mapflip.navigation.NavigationLauncher
+import de.goork.mapflip.parser.UniversalMapParser
 
 /**
  * Transparent activity that silently intercepts and redirects supported map links,
@@ -19,9 +21,7 @@ class RedirectActivity : Activity() {
 
         val incomingUri = intent?.data
         val isShareSheet = intent?.action == Intent.ACTION_SEND
-        val sharedText = if (isShareSheet) {
-            intent?.getStringExtra(Intent.EXTRA_TEXT) ?: intent?.getStringExtra(Intent.EXTRA_SUBJECT)
-        } else null
+        val sharedText = if (isShareSheet) extractSharedText(intent) else null
 
         NavigationLauncher.create(this).redirect(
             rawInput = sharedText,
@@ -33,6 +33,40 @@ class RedirectActivity : Activity() {
         suppressTransitionAnimation()
     }
 
+    /**
+     * Extracts shared text or non-local URIs from ACTION_SEND intents, including SpannableString
+     * CharSequences and ClipData fallbacks used by browsers, mail clients, and messengers.
+     */
+    internal fun extractSharedText(intent: Intent?): String? {
+        if (intent == null) return null
+        val candidates = mutableListOf<String>()
+
+        intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.let { candidates.add(it) }
+
+        intent.clipData?.let { clip ->
+            for (i in 0 until clip.itemCount) {
+                val item = clip.getItemAt(i) ?: continue
+                item.text?.toString()?.let { candidates.add(it) }
+                item.uri?.takeIf { it.scheme?.lowercase() !in LOCAL_URI_SCHEMES }
+                    ?.toString()?.let { candidates.add(it) }
+            }
+        }
+
+        val streamUri: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra(Intent.EXTRA_STREAM)
+        }
+        streamUri?.takeIf { it.scheme?.lowercase() !in LOCAL_URI_SCHEMES }
+            ?.toString()?.let { candidates.add(it) }
+
+        intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT)?.toString()?.let { candidates.add(it) }
+
+        val nonBlank = candidates.map { it.trim() }.filter { it.isNotBlank() }
+        return nonBlank.firstOrNull { UniversalMapParser.canParse(it) } ?: nonBlank.firstOrNull()
+    }
+
     /** Suppress enter/exit animation so the redirect is invisible. */
     private fun suppressTransitionAnimation() {
         if (Build.VERSION.SDK_INT >= 34) {
@@ -42,5 +76,9 @@ class RedirectActivity : Activity() {
             @Suppress("DEPRECATION")
             overridePendingTransition(0, 0)
         }
+    }
+
+    private companion object {
+        val LOCAL_URI_SCHEMES = setOf("content", "file")
     }
 }

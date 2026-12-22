@@ -1,7 +1,9 @@
 package de.goork.mapflip
 
+import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
+import android.text.SpannableString
 import de.goork.mapflip.data.PreferencesRepository
 import de.goork.mapflip.navigation.NavigationIntentBuilder
 import de.goork.mapflip.navigation.TargetNavigationApp
@@ -197,5 +199,45 @@ class RedirectActivityTest {
 
         val wazeFallback = NavigationIntentBuilder.buildWazeWebFallbackUriString(parsed)
         assertEquals("https://www.waze.com/ul?ll=52.52,13.405&navigate=yes", wazeFallback)
+    }
+
+    @Test
+    @Suppress("DEPRECATION")
+    fun testShareSheetWithSpannableCharSequenceRedirects() {
+        val initialFlips = repository.successfulFlipCount
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(
+                Intent.EXTRA_TEXT,
+                SpannableString("Treffpunkt: https://maps.apple.com/?q=Berlin") as CharSequence
+            )
+        }
+
+        val controller = Robolectric.buildActivity(RedirectActivity::class.java, intent)
+        val activity = controller.create().get()
+
+        assertTrue(activity.isFinishing)
+        val startedIntent = shadowOf(activity).nextStartedActivity
+        assertNotNull(startedIntent)
+        assertEquals(Intent.ACTION_CHOOSER, startedIntent.action)
+        assertEquals(initialFlips + 1, repository.successfulFlipCount)
+    }
+
+    @Test
+    @Suppress("DEPRECATION")
+    fun testShareSheetWithClipDataUriRedirectsWhenExtraTextMissing() {
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "Shared place")
+            clipData = ClipData.newRawUri("Map", Uri.parse("https://maps.apple.com/?ll=52.5200,13.4050"))
+        }
+
+        val controller = Robolectric.buildActivity(RedirectActivity::class.java, intent)
+        val activity = controller.create().get()
+
+        assertTrue(activity.isFinishing)
+        val startedIntent = shadowOf(activity).nextStartedActivity
+        assertNotNull(startedIntent)
+        assertEquals(Intent.ACTION_CHOOSER, startedIntent.action)
     }
 }

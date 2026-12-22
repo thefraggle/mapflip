@@ -112,4 +112,17 @@ class YandexMapsParserTest {
         val incomplete = YandexMapsParser.parse("https://yandex.com/maps/")
         assertTrue(incomplete is ParsedLocation.WebFallback)
     }
+
+    @Test
+    fun `extracts root path maps yandex ru URLs and rejects multiword or embedded hosts`() {
+        val text = "Treffpunkt: https://maps.yandex.ru/?ll=37.6173,55.7558&z=16 bis gleich"
+        assertEquals("https://maps.yandex.ru/?ll=37.6173,55.7558&z=16", YandexMapsParser.extractUrl(text))
+        val parsed = UniversalMapParser.parse(text)
+        assertTrue(parsed is ParsedLocation.Coordinates)
+        assertEquals(55.7558, (parsed as ParsedLocation.Coordinates).latitude, 0.0001)
+        assertEquals(37.6173, parsed.longitude, 0.0001)
+
+        assertFalse(YandexMapsParser.canParse("Schau mal auf maps.yandex.ru vorbei"))
+        assertFalse(YandexMapsParser.canParse("https://evil.test/?ref=yandex.com/maps"))
+    }
 }

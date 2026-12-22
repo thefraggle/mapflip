@@ -116,4 +116,10 @@ class BingMapsParserTest {
         val missingParams = BingMapsParser.parse("https://www.bing.com/maps")
         assertTrue(missingParams is ParsedLocation.WebFallback)
     }
+
+    @Test
+    fun `canParse rejects query-embedded or lookalike bing hosts`() {
+        assertFalse(BingMapsParser.canParse("https://evil.test/?u=bing.com/maps"))
+        assertFalse(BingMapsParser.canParse("Look at bing.com/maps later"))
+    }
 }

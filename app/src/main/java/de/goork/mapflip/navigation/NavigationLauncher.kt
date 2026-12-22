@@ -162,12 +162,27 @@ class NavigationLauncher internal constructor(
 
         val resolved = UniversalMapParser.resolve(mapUrl)
         val sourceService = resolved.analyticsId
-        val dataUri = incomingUri ?: Uri.parse(mapUrl)
+        val dataUri = incomingUri ?: run {
+            val normalized = if (
+                resolved.isSupported &&
+                !mapUrl.contains("://") &&
+                !mapUrl.startsWith("geo:", ignoreCase = true)
+            ) {
+                "https://$mapUrl"
+            } else {
+                mapUrl
+            }
+            Uri.parse(normalized)
+        }
 
         if (!resolved.isSupported) {
             return if (incomingUri != null) {
                 val forwarded = forwardOriginalUrl(dataUri)
                 if (!forwarded) {
+                    trackEvent("redirect_failed", mapOf(
+                        "reason" to "unsupported_uri_forward_failed",
+                        "is_share_sheet" to isShareSheet
+                    ))
                     system.showToast(currentStrings().targetAppOpenError, longDuration = false)
                 }
                 LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
@@ -198,13 +213,6 @@ class NavigationLauncher internal constructor(
             showToastOnFallback = true
         )
 
-        trackEvent("redirect_performed", mapOf(
-            "target_app" to effectiveTargetApp.name.lowercase(),
-            "source_service" to sourceService,
-            "location_type" to locationTypeName(parsedLocation),
-            "is_share_sheet" to isShareSheet
-        ))
-
         val result = launchWithFallback(
             parsedLocation = parsedLocation,
             effectiveTargetApp = effectiveTargetApp,
@@ -213,8 +221,21 @@ class NavigationLauncher internal constructor(
             showSuccessToast = true
         )
         if (result.launched) {
+            trackEvent("redirect_performed", mapOf(
+                "target_app" to effectiveTargetApp.name.lowercase(),
+                "source_service" to sourceService,
+                "location_type" to locationTypeName(parsedLocation),
+                "is_share_sheet" to isShareSheet
+            ))
             repository.incrementSuccessfulFlips()
         } else {
+            trackEvent("redirect_failed", mapOf(
+                "reason" to "target_launch_failed",
+                "target_app" to effectiveTargetApp.name.lowercase(),
+                "source_service" to sourceService,
+                "location_type" to locationTypeName(parsedLocation),
+                "is_share_sheet" to isShareSheet
+            ))
             system.showToast(currentStrings().targetAppOpenError, longDuration = false)
         }
         return result
@@ -292,6 +313,21 @@ class NavigationLauncher internal constructor(
         sourceService: String?,
         showSuccessToast: Boolean
     ): LaunchResult {
+        if (parsedLocation is ParsedLocation.WebFallback &&
+            !NavigationIntentBuilder.canTargetResolveWebFallbackNatively(effectiveTargetApp, parsedLocation.fallbackUrl)
+        ) {
+            if (sourceService != null) {
+                trackEvent("redirect_fallback", mapOf(
+                    "target_app" to effectiveTargetApp.name.lowercase(),
+                    "source_service" to sourceService,
+                    "reason" to "web_fallback_browser"
+                ))
+            }
+            val webUri = runCatching { Uri.parse(parsedLocation.fallbackUrl) }.getOrNull() ?: sourceUri
+            val forwarded = if (webUri != null) forwardOriginalUrl(webUri) else false
+            return LaunchResult(launched = forwarded, effectiveTargetApp = effectiveTargetApp)
+        }
+
         val targetIntent = system.buildTargetIntent(parsedLocation, effectiveTargetApp)
 
         return try {
@@ -330,28 +366,33 @@ class NavigationLauncher internal constructor(
         dataUri: Uri?,
         parsedLocation: ParsedLocation
     ): Boolean {
-        try {
-            val geoUriString = NavigationIntentBuilder.buildGenericGeoUriString(parsedLocation)
-            if (system.hasExternalGeoHandlers(geoUriString)) {
-                system.startActivity(system.buildChooserIntent(parsedLocation))
-                return true
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to launch generic chooser intent", e)
-        }
-
-        if (targetApp == TargetNavigationApp.WAZE) {
+        if (parsedLocation !is ParsedLocation.WebFallback) {
             try {
-                val wazeWebUri = Uri.parse(NavigationIntentBuilder.buildWazeWebFallbackUriString(parsedLocation))
-                if (forwardOriginalUrl(wazeWebUri)) {
+                val geoUriString = NavigationIntentBuilder.buildGenericGeoUriString(parsedLocation)
+                if (system.hasExternalGeoHandlers(geoUriString)) {
+                    system.startActivity(system.buildChooserIntent(parsedLocation))
                     return true
                 }
             } catch (e: Exception) {
-                Log.w(TAG, "Failed to launch Waze web fallback", e)
+                Log.w(TAG, "Failed to launch generic chooser intent", e)
+            }
+
+            if (targetApp == TargetNavigationApp.WAZE) {
+                try {
+                    val wazeWebUri = Uri.parse(NavigationIntentBuilder.buildWazeWebFallbackUriString(parsedLocation))
+                    if (forwardOriginalUrl(wazeWebUri)) {
+                        return true
+                    }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed to launch Waze web fallback", e)
+                }
             }
         }
 
-        return if (dataUri != null) forwardOriginalUrl(dataUri) else false
+        val fallbackUri = (parsedLocation as? ParsedLocation.WebFallback)
+            ?.let { runCatching { Uri.parse(it.fallbackUrl) }.getOrNull() }
+            ?: dataUri
+        return if (fallbackUri != null) forwardOriginalUrl(fallbackUri) else false
     }
 
     private fun forwardOriginalUrl(uri: Uri): Boolean {

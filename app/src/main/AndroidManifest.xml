@@ -70,6 +70,9 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="maps.apple.com" />
                 <data android:scheme="http" android:host="maps.apple.com" />
+                <data android:scheme="https" android:host="beta.maps.apple.com" />
+                <data android:scheme="https" android:host="maps.apple" />
+                <data android:scheme="http" android:host="maps.apple" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -148,6 +151,8 @@
                 <data android:scheme="https" android:host="www.waze.com" android:pathPrefix="/ul" />
                 <data android:scheme="https" android:host="waze.com" android:pathPrefix="/live-map" />
                 <data android:scheme="https" android:host="www.waze.com" android:pathPrefix="/live-map" />
+                <data android:scheme="https" android:host="waze.com" android:pathPattern="/.*/live-map.*" />
+                <data android:scheme="https" android:host="www.waze.com" android:pathPattern="/.*/live-map.*" />
                 <data android:scheme="https" android:host="waze.com" android:pathPrefix="/location" />
                 <data android:scheme="https" android:host="www.waze.com" android:pathPrefix="/location" />
             </intent-filter>
@@ -189,6 +194,8 @@
                 <data android:host="www.mapy.com" />
                 <data android:host="mapy.cz" />
                 <data android:host="www.mapy.cz" />
+                <data android:host="en.mapy.cz" />
+                <data android:host="de.mapy.cz" />
             </intent-filter>
 
             <!-- 10. Plus Codes Web Links -->
