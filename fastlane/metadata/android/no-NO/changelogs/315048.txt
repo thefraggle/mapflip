@@ -1,0 +1,3 @@
+• Mer pålitelig deling med støtte for formatert tekst og ClipData-oppføringer
+• Utvidet lenkestøtte for maps.apple, lokaliserte Waze-lenker og mapy.cz
+• Korte lenker som ikke kan løses åpnes direkte i standardnettleseren

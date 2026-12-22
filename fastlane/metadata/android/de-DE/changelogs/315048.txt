@@ -1,0 +1,3 @@
+• Zuverlässigere Share-Sheet-Erkennung für formatierte Texte und ClipData-Einträge
+• Erweiterte Link-Unterstützung für maps.apple, lokalisierte Waze- und mapy.cz-Links
+• Nicht auflösbare Kurzlinks werden direkt im Browser statt als Suchtext geöffnet

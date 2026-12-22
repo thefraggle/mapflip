@@ -1,0 +1,3 @@
+• Mere pålidelig deling: understøtter formateret tekst og ClipData-indhold
+• Udvidet link-understøttelse til maps.apple, lokaliserede Waze-links og mapy.cz
+• Korte links fra andre tjenester åbnes direkte i standardbrowseren

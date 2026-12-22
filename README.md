@@ -28,10 +28,10 @@ Set it up once, and it works invisibly in the background.
 ## ✨ Features
 
 - 🔄 **Multi-Service Interception** – Intercepts map links, coordinates, and codes from:
-  - **Apple Maps** (`maps.apple.com`, `applemaps://`)
+  - **Apple Maps** (`maps.apple.com`, `beta.maps.apple.com`, `maps.apple`, `applemaps://`)
   - **Google Maps** (`maps.google.com`, `google.com/maps`, `goo.gl/maps`, `geo:` URIs across international ccTLDs)
   - **OpenStreetMap** (`openstreetmap.org`, `osm.org`)
-  - **Mapy.cz & Mapy.com** (`mapy.cz`, `mapy.com`)
+  - **Mapy.cz & Mapy.com** (`mapy.cz`, `mapy.com`, `en.mapy.cz`, `de.mapy.cz`)
   - **Bing Maps** (`bing.com/maps`, `maps.bing.com`)
   - **HERE WeGo** (`wego.here.com`, `share.here.com`, `here.com`)
   - **Yandex Maps** (`yandex.com/maps`, `maps.yandex.ru`)

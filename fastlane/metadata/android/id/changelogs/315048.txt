@@ -1,0 +1,3 @@
+• Ekstraksi berbagi lebih andal untuk teks terformat dan item ClipData
+• Dukungan tautan diperluas untuk maps.apple, rute Waze lokal, dan mapy.cz
+• Tautan pendek yang tidak dapat diurai langsung dibuka di browser default

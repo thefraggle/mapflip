@@ -1,0 +1,3 @@
+• Betrouwbaardere extractie bij delen van opgemaakte tekst en ClipData-items
+• Uitgebreide ondersteuning voor maps.apple, gelokaliseerde Waze- en mapy.cz-links
+• Niet-herleidbare korte links openen direct in de standaardbrowser

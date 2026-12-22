@@ -1,0 +1,3 @@
+• Extraction plus fiable lors du partage de texte formaté et d'éléments ClipData
+• Prise en charge étendue pour maps.apple, Waze localisé et sous-domaines mapy.cz
+• Les liens courts non résolubles s'ouvrent directement dans le navigateur par défaut

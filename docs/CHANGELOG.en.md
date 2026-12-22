@@ -1,3 +1,8 @@
+## 1.5.6
+- More Reliable Share Sheet Extraction: Now handles formatted `CharSequence` (`SpannableString`) extras as well as `ClipData` text and URI fallbacks
+- Expanded Link & Domain Support: Added support for `maps.apple` short links, `beta.maps.apple.com`, localized Waze live-map paths (`/<locale>/live-map`), `www.here.com`, root `maps.yandex.*` links, and `en.mapy.cz`/`de.mapy.cz` with stricter host validation
+- Smarter Short-Link Fallback: Unresolvable short links from other providers are forwarded directly to the default browser instead of being passed as literal search queries to target apps; refined launch failure telemetry
+
 ## 1.5.5
 - Faster Single-Pass Link Resolution: `UniversalMapParser.resolve()` unifies URL extraction, service identification, and parsing into a single pass
 - Modern Edge-to-Edge Theming: Removed deprecated XML status bar and navigation bar attributes (handled directly via `enableEdgeToEdge()`)

@@ -1,0 +1,3 @@
+• Paylaşım menüsünde biçimlendirilmiş metin ve ClipData için daha güvenilir algılama
+• maps.apple, yerelleştirilmiş Waze bağlantıları ve mapy.cz alt alanları eklendi
+• Çözülemeyen kısa bağlantılar arama yerine doğrudan varsayılan tarayıcıda açılır

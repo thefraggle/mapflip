@@ -1,0 +1,3 @@
+• Mer tillförlitlig delning med stöd för formaterad text och ClipData-poster
+• Utökat länkstöd för maps.apple, lokaliserade Waze-länkar och mapy.cz
+• Korta länkar som inte kan lösas öppnas direkt i standardwebbläsaren

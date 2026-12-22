@@ -1,3 +1,8 @@
+## 1.5.6
+- Zuverlässigere Share-Sheet-Erkennung: Verarbeitet nun auch formatierte `CharSequence`-Texte (`SpannableString`) sowie URI-/Text-Einträge aus `ClipData`
+- Erweiterte Link- & Domain-Unterstützung: Unterstützt neue Apple-Maps-Kurzlinks (`maps.apple`, `beta.maps.apple.com`), lokalisierte Waze-Live-Map-Links (`/<locale>/live-map`), `www.here.com`, `maps.yandex.*` sowie `en.mapy.cz`/`de.mapy.cz` bei strikter Host-Prüfung
+- Sauberes Short-Link-Fallback: Nicht auflösbare Kurzlinks anderer Dienste werden direkt im Standard-Browser geöffnet statt als URL-Suchtext an Ziel-Apps übergeben; präzisere Fehler- und Erfolgs-Telemetrie
+
 ## 1.5.5
 - Schnellere & einheitliche Link-Analyse: `UniversalMapParser.resolve()` bündelt URL-Extraktion, Diensterkennung und Parsing in einem einzigen Durchlauf
 - Modernes Edge-to-Edge-Theming: Veraltete XML-Attribute für Status- und Navigationsleiste entfernt (vollständig über `enableEdgeToEdge()` gesteuert)

@@ -94,7 +94,7 @@ The parsing layer implements the **Strategy Pattern**. Each map source is an iso
 * **`BingMapsParser`**: Parses `bing.com/maps` coordinates (`cp=`) and search queries.
 * **`HereMapsParser`**: Supports path-based coordinates (`/l/lat,lon,zoom`) and query parameters (`map=lat,lon`).
 * **`YandexMapsParser`**: Handles Yandex inverted coordinate order (`ll=lon,lat`).
-* **`WazeMapsParser`**: Extracts destination coordinates from `waze.com/ul` and `live-map/directions`.
+* **`WazeMapsParser`**: Extracts destination coordinates from `waze.com/ul`, `live-map/directions` (including localized `/<locale>/live-map` paths), and `waze.com/location`.
 * **`DuckDuckGoParser`**: Handles map search and directions links via Share Sheet, Clipboard detection, and interactive Link Tester.
 * **`PlusCodeParser`**: 100% offline mathematical decoding of Open Location Codes (Google Plus Codes, Base20 algorithm) without network lookup.
 * **`GeoCoordinateParser`**: Extracts standard `geo:` URIs (RFC 5870), Degree-Minute-Second (DMS), Degrees-Decimal-Minutes (DM), and decimal coordinate pairs (comma, semicolon, or space-separated, including >10 decimal places) with strict sanity filtering.
@@ -106,7 +106,7 @@ All parsers implement `MapUrlParser` (including `serviceName` and `analyticsId`)
 Translates the normalized `ParsedLocation` into platform-native intents and dispatches them consistently across `RedirectActivity`, `ClipboardBanner`, and `LinkTesterCard`:
 1. **App-Specific Schemes**: Directly targets installed navigation apps via custom URI schemes and package targets (e.g. `geo:`, `google.navigation:`, `waze://`, `om://`, `cm://`, `yandexmaps://`, `citymapper://`, `komoot://`, `amigo://`, `com.sygic.aura://`, `https://wego.here.com/`, `https://mapy.cz/`).
 2. **Travel Mode Preservation**: Carries over driving, walking, cycling, and public transit modes from source links into compatible navigation intents.
-3. **Smart Fallback & Default Browser Resolution**: `NavigationLauncher` verifies app installation before launch and catches `ActivityNotFoundException`, displays a localized toast notice, and gracefully falls back to Google Maps, the system app chooser, or normalized web fallbacks (prioritizing the user's default browser via `MATCH_DEFAULT_ONLY`). When launching the system chooser, MapFlip explicitly excludes itself via `Intent.EXTRA_EXCLUDE_COMPONENTS` to prevent recursive redirection loops. If `forwardOriginalUrl` rejects a non-HTTP(S) URI, only the URI scheme is logged (`Log.w`) to avoid leaking coordinates or query parameters.
+3. **Smart Fallback & Default Browser Resolution**: `NavigationLauncher` verifies app installation before launch and catches `ActivityNotFoundException`, displays a localized toast notice, and gracefully falls back to Google Maps, the system app chooser, or normalized web fallbacks (prioritizing the user's default browser via `MATCH_DEFAULT_ONLY`). Opaque short-link `WebFallback` URLs that a target app cannot resolve natively are routed directly to the default browser instead of being passed as literal search queries. When launching the system chooser, MapFlip explicitly excludes itself via `Intent.EXTRA_EXCLUDE_COMPONENTS` to prevent recursive redirection loops. If `forwardOriginalUrl` rejects a non-HTTP(S) URI, only the URI scheme is logged (`Log.w`) to avoid leaking coordinates or query parameters.
 
 ### 2.3 Android 12+ Deep Link Verification (`DomainVerificationHelper`)
 Android 12 (API 31+) restricts unverified HTTP/HTTPS link handling:

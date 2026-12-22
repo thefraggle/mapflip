@@ -1,0 +1,3 @@
+• Extracción más fiable al compartir texto con formato y entradas de ClipData
+• Compatibilidad ampliada para maps.apple, rutas localizadas de Waze y mapy.cz
+• Los enlaces cortos no resolubles se abren directamente en el navegador

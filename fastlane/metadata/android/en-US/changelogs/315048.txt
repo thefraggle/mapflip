@@ -1,0 +1,3 @@
+• More reliable share sheet extraction for formatted text and ClipData entries
+• Expanded link support for maps.apple, localized Waze paths, and mapy.cz subdomains
+• Unresolvable short links now open directly in your default browser instead of search
