@@ -1,0 +1,33 @@
+Lähettävätkö ystäväsi sinulle Apple Maps -linkkejä, mutta käytät Androidilla Google Mapsia tai muuta navigaattoria?
+
+MapFlip on luotettava Apple Maps -muunnin ja nopea karttalinkkien automaattinen uudelleenohjaaja Androidille. Jokainen jaettu karttalinkki, URL-osoite tai sijainti avautuu välittömästi valitsemassasi navigointisovelluksessa. Ei kopiointia, ei liittämistä, ei manuaalista hakua eikä kiertoteitä selaimen kautta.
+
+Tarvitsetpa Apple Mapsia Androidilla, linkin muuntamista Google Mapsiin tai automaattista reittiohjausta, MapFlip hoitaa kaiken taustalla. Avaa jaetut paikat, käynnistä vaiheittainen navigointi ja käytä offline-karttoja vaivattomasti.
+
+⚡ 3 helppoa tapaa avata linkkejä:
+1. 🚀 Täysin automaattinen: Napauta mitä tahansa jaettua karttalinkkiä – MapFlip nappaa sen ja käynnistää navigointisi heti.
+2. 📲 Androidin Jaa-valikon kautta: Jaa karttalinkki tai viesti suoraan WhatsAppista, Telegramista, Signalista tai tekstiviestistä MapFlipiin.
+3. 📋 Leikepöytä ja linkkitestaaja: Kopioi linkki ja avaa MapFlip yhdellä napautuksella ohjataksesi sen, tai testaa linkkejä sisäänrakennetulla testaajalla.
+
+🧭 Valitse 15 navigointisovelluksesta:
+Avaa kohteet suosikkisovelluksessasi:
+• Autoilu ja liikenne: Google Maps, Waze, HERE WeGo, TomTom AmiGO, Sygic
+• Yksityisyys ja offline-kartat: Organic Maps, OsmAnd (myös Plus), CoMaps, Vela
+• Ulkoilu ja joukkoliikenne: Mapy.cz, Komoot (vaellus ja pyöräily), Citymapper (joukkoliikenne), Magic Earth, Locus Map, Yandex tai Androidin järjestelmävalitsin
+
+🗺️ Tuetut karttapalvelut ja muodot (11 lähdettä):
+• Apple Maps -linkit ja haut (maps.apple.com)
+• Google Maps -linkit (maps.google.com, goo.gl) – täydellinen yksityisiin karttasovelluksiin ohjaamiseen
+• OpenStreetMap (osm.org), Mapy.cz / Mapy.com, HERE WeGo, Waze, Bing ja Yandex
+• DuckDuckGo, GPS-koordinaatit (geo:, DMS, desimaali) ja Google Plus Codes (100 % offline-purku)
+• Paikkamerkit, osoitteet, haut ja navigointireitit
+
+✨ Kohokohdat ja tietosuoja:
+• 🚗 Vaiheittainen navigointi ja Android Auto – välitön reittiopastus, offline-navigointi ja Android Auto -tuki
+• 🔒 100 % offline ja yksityinen – ei internetyhteyslupaa (ei android.permission.INTERNET), ei seurantaa, ei mainoksia
+• 🛡️ Älykäs varajärjestelmä – jos valittua sovellusta ei ole asennettu, MapFlip avaa turvallisesti Google Mapsin tai järjestelmävalitsimen
+• ⏸️ Taukotila ja pika-asetusruutu – keskeytä ohjaus milloin tahansa ilmoituspaneelista (1 t, 8 t, huomisaamuun)
+• 💬 Yhteensopiva kaikkien viestimien kanssa – toimii saumattomasti WhatsAppin, Telegramin, Signalin, tekstiviestien, Slackin ja sähköpostin kanssa
+• 👻 Huomaamaton taustatoiminta – ei ylimääräisiä ikkunoita eikä akun kulutusta
+
+MapFlip on välttämätön apuväline Android-käyttäjille, jotka saavat säännöllisesti karttalinkkejä iPhone-käyttäjiltä ja haluavat avata ne vaivattomasti.

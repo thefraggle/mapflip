@@ -232,10 +232,11 @@ class AppleMapsParserTest {
     @Test
     fun `supports all languages in Strings registry`() {
         val supportedCodes = de.goork.mapflip.ui.Strings.SUPPORTED_LANGUAGES.map { it.code }
-        assertEquals(21, supportedCodes.size)
+        assertEquals(27, supportedCodes.size)
         val expected = listOf(
             "auto", "de", "en", "da", "fr", "it", "ja", "nl", "no", "pl",
-            "pt", "pt-br", "sv", "es", "tr", "ko", "zh", "zh-tw", "ar", "ru", "id"
+            "pt", "pt-br", "sv", "es", "tr", "ko", "zh", "zh-tw", "ar", "ru", "id",
+            "cs", "sk", "fi", "uk", "hu", "el"
         )
         assertEquals(expected, supportedCodes)
         for (code in expected) {

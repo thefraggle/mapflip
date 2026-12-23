@@ -1,0 +1,3 @@
+• Expanded localization to 26 languages: added Czech, Slovak, Finnish, Ukrainian, Hungarian, and Greek
+• Full support across in-app UI and Android per-app language settings (locales_config)
+• Extended language formatting and consistency tests across all supported locales

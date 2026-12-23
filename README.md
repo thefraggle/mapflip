@@ -65,7 +65,7 @@ Set it up once, and it works invisibly in the background.
 - 🔒 **Privacy-First Architecture**:
   - **FOSS Flavor**: 100% offline, zero internet permission in manifest (`android.permission.INTERNET` not declared), zero tracking, zero ads.
   - **Play Flavor**: Minimal anonymous telemetry via self-hosted Aptabase (app version, OS, event names; zero personal data or location coordinates).
-- 🌍 **20 Languages + Auto (RTL supported)** – English, German, Spanish, French, Italian, Japanese, Dutch, Danish, Norwegian, Polish, Portuguese (Brazil & Portugal), Swedish, Turkish, Korean, Simplified Chinese, Traditional Chinese, Arabic (RTL), Russian, and Indonesian.
+- 🌍 **26 Languages + Auto (RTL supported)** – English, German, Spanish, French, Italian, Japanese, Dutch, Danish, Norwegian, Polish, Portuguese (Brazil & Portugal), Swedish, Turkish, Korean, Simplified Chinese, Traditional Chinese, Arabic (RTL), Russian, Indonesian, Czech, Slovak, Finnish, Ukrainian, Hungarian, and Greek.
 
 ---
 

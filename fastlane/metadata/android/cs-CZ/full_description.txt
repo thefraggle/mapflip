@@ -1,0 +1,33 @@
+Posílají vám přátelé odkazy z Apple Maps, ale vy na Androidu používáte Google Maps, Mapy.cz nebo jinou navigaci?
+
+MapFlip je spolehlivý převodník Apple Maps na Google Maps i Mapy.cz a rychlé automatické přesměrování mapových odkazů pro Android. Každý sdílený odkaz na mapu, URL nebo poloha se okamžitě otevře ve vaší preferované navigační aplikaci. Žádné kopírování, žádné vkládání, žádné ruční hledání ani zdržování v prohlížeči.
+
+Ať už potřebujete otevřít Apple Maps na Androidu, převést odkaz do Google Maps nebo Mapy.cz či automaticky přesměrovat trasu, MapFlip vše vyřídí tiše na pozadí. Plánujte trasy, spouštějte hlasovou navigaci krok za krokem a využívejte offline mapy bez námahy.
+
+⚡ 3 snadné způsoby otevření odkazů:
+1. 🚀 Zcela automaticky: Klepněte na jakýkoli sdílený odkaz na mapu – MapFlip jej zachytí a okamžitě spustí vaši navigaci.
+2. 📲 Přes nabídku Sdílet: Sdílejte odkaz na mapu nebo zprávu z WhatsAppu, Telegramu, Signalu či SMS přímo do MapFlip.
+3. 📋 Schránka a Tester odkazů: Zkopírujte odkaz a otevřete MapFlip pro přechod jedním klepnutím, nebo si odkazy otestujte přímo v aplikaci.
+
+🧭 Vyberte si z 15 navigačních aplikací:
+Otevírejte cíle ve své oblíbené aplikaci:
+• Auto a doprava: Google Maps, Waze, HERE WeGo, TomTom AmiGO, Sygic
+• Soukromí a offline mapy: Organic Maps, OsmAnd (včetně Plus), CoMaps, Vela
+• Turistika, kolo a MHD: Mapy.cz, Komoot (turistika a cyklistika), Citymapper (MHD), Magic Earth, Locus Map, Yandex nebo systémový výběr Androidu
+
+🗺️ Podporované formáty a služby (11 zdrojů):
+• Odkazy a vyhledávání Apple Maps (maps.apple.com)
+• Odkazy Google Maps (maps.google.com, goo.gl) – ideální pro přesměrování do soukromých a offline map
+• Mapy.cz / Mapy.com, OpenStreetMap (osm.org), HERE WeGo, Waze, Bing a Yandex
+• DuckDuckGo, převod GPS souřadnic (geo:, DMS, desetinné) a Google Plus Codes (100% offline dekódování)
+• Značky míst, adresy, vyhledávací dotazy a navigační trasy
+
+✨ Hlavní výhody a ochrana soukromí:
+• 🚗 Navigace krok za krokem a Android Auto – plná podpora navigace, offline map a Android Auto
+• 🔒 100% offline a soukromé – nulové oprávnění k internetu (bez android.permission.INTERNET), žádné sledování, žádné reklamy
+• 🛡️ Chytrý fallback – pokud cílová aplikace chybí, MapFlip bezpečně otevře Google Maps nebo systémový výběr
+• ⏸️ Režim pauzy a dlaždice Rychlého nastavení – přesměrování kdykoli pozastavíte z horní lišty (1 hod., 8 hod., do zítřka)
+• 💬 Funguje všude – bezproblémová spolupráce s WhatsApp, Telegram, Signal, SMS, Slack i e-maily
+• 👻 Neviditelný běh na pozadí – žádné zbytečné obrazovky ani vybíjení baterie
+
+MapFlip je nepostradatelný nástroj pro uživatele Androidu, kteří pravidelně dostávají mapové odkazy z iPhonu a chtějí je otevírat okamžitě a bez starostí.

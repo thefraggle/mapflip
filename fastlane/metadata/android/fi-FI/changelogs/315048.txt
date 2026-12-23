@@ -1,0 +1,3 @@
+• Luotettavampi linkkien poiminta jaetusta muotoillusta tekstistä ja ClipData-tiedoista
+• Laajennettu tuki osoitteille maps.apple, lokalisoiduille Waze-poluille ja mapy.cz-aliverkkotunnuksille
+• Lyhyet linkit ilman suoria koordinaatteja avautuvat nyt suoraan selaimessa

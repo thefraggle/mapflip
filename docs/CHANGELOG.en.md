@@ -1,3 +1,7 @@
+## 1.5.7
+- Expanded Localization to 26 Languages: Added Czech, Slovak, Finnish, Ukrainian, Hungarian, and Greek (including native Android per-app language selection)
+- Extended Test Coverage: Added subtitle formatting, placeholder, and registry consistency tests across all 26 supported languages
+
 ## 1.5.6
 - More Reliable Share Sheet Extraction: Now handles formatted `CharSequence` (`SpannableString`) extras as well as `ClipData` text and URI fallbacks
 - Expanded Link & Domain Support: Added support for `maps.apple` short links, `beta.maps.apple.com`, localized Waze live-map paths (`/<locale>/live-map`), `www.here.com`, root `maps.yandex.*` links, and `en.mapy.cz`/`de.mapy.cz` with stricter host validation

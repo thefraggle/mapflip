@@ -1,0 +1,3 @@
+• Spracherweiterung auf 26 Sprachen: Neu hinzugekommen sind Tschechisch, Slowakisch, Finnisch, Ukrainisch, Ungarisch und Griechisch
+• Vollständige Unterstützung in der App sowie in der Android-Systemsprachauswahl (locales_config)
+• Erweiterte Sprachtests und Konsistenzprüfungen für alle unterstützten Sprachen

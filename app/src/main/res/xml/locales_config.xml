@@ -22,4 +22,10 @@
     <locale android:name="ar"/>
     <locale android:name="ru"/>
     <locale android:name="id"/>
+    <locale android:name="cs"/>
+    <locale android:name="sk"/>
+    <locale android:name="fi"/>
+    <locale android:name="uk"/>
+    <locale android:name="hu"/>
+    <locale android:name="el"/>
 </locale-config>

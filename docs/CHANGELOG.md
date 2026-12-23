@@ -1,3 +1,7 @@
+## 1.5.7
+- Spracherweiterung auf 26 Sprachen: Neu unterstützt werden Tschechisch, Slowakisch, Finnisch, Ukrainisch, Ungarisch und Griechisch (inkl. nativer Android-Systemsprachauswahl)
+- Erweiterte Testabdeckung: Zusätzliche Format-String-, Untertitel- und Registry-Tests für alle 26 unterstützten Sprachen
+
 ## 1.5.6
 - Zuverlässigere Share-Sheet-Erkennung: Verarbeitet nun auch formatierte `CharSequence`-Texte (`SpannableString`) sowie URI-/Text-Einträge aus `ClipData`
 - Erweiterte Link- & Domain-Unterstützung: Unterstützt neue Apple-Maps-Kurzlinks (`maps.apple`, `beta.maps.apple.com`), lokalisierte Waze-Live-Map-Links (`/<locale>/live-map`), `www.here.com`, `maps.yandex.*` sowie `en.mapy.cz`/`de.mapy.cz` bei strikter Host-Prüfung

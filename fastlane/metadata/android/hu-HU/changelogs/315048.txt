@@ -1,0 +1,3 @@
+• Megbízhatóbb hivatkozás-kinyerés formázott megosztott szövegből és ClipData-ból
+• Bővített támogatás a maps.apple, lokalizált Waze útvonalak és mapy.cz aldomainek számára
+• A fel nem oldható rövid linkek mostantól keresés helyett közvetlenül a böngészőben nyílnak meg

@@ -1,0 +1,3 @@
+• Spolehlivější extrakce odkazů ze sdíleného formátovaného textu a ClipData
+• Rozšířená podpora pro maps.apple, lokalizované cesty Waze a subdomény mapy.cz
+• Nerozpoznané zkrácené odkazy se nyní otevírají přímo v prohlížeči místo vyhledávání

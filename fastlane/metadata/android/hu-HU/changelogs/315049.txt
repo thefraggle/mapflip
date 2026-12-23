@@ -1,0 +1,3 @@
+• 26 nyelvre bővítve: új nyelvek a cseh, szlovák, finn, ukrán, magyar és görög
+• Teljes támogatás az alkalmazásban és az Android alkalmazásonkénti nyelvi beállításaiban
+• Bővített nyelvi formázási és konzisztenciatesztek minden támogatott nyelvhez

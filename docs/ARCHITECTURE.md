@@ -139,6 +139,6 @@ In the `foss` flavor, `aapt2 dump permissions` confirms that `android.permission
 
 ## 4. Testing & Quality Assurance
 
-* **Unit Test Suite**: 230+ unit, integration, and Compose UI tests (Robolectric, `VersionConsistencyTest`, 20-locale `StringsTest`) covering parsers, timezones, encoding, locales, and domain verification.
+* **Unit Test Suite**: 260+ unit, integration, and Compose UI tests (Robolectric, `VersionConsistencyTest`, 26-locale `StringsTest`) covering parsers, timezones, encoding, locales, and domain verification.
 * **Modern Edge-to-Edge & Baseline Profile**: `MainActivity` uses `enableEdgeToEdge()` without deprecated XML status/navigation bar color attributes, paired with `:baselineprofile` for fast ART cold starts.
 * **Clean Code & Zero External Dependencies**: The core FOSS build relies solely on AndroidX and standard Kotlin/Compose libraries.

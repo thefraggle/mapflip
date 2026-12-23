@@ -8,7 +8,7 @@ class StringsTest {
 
     @Test
     fun testFormatSubtitleReturnsOriginalForGoogleMaps() {
-        val languages = listOf("en", "de", "ja", "ko", "zh-cn", "zh-tw", "ar", "ru")
+        val languages = listOf("en", "de", "ja", "ko", "zh-cn", "zh-tw", "ar", "ru", "cs", "sk", "fi", "uk", "hu", "el")
         for (lang in languages) {
             val strings = Strings.getStrings(lang)
             assertEquals(
@@ -41,9 +41,12 @@ class StringsTest {
         val zhTw = Strings.getStrings("zh-tw")
         assertEquals("Apple Maps → Waze", zhTw.formatSubtitle(TargetNavigationApp.WAZE))
 
-        // Cyrillic (source is localized as 'Apple Карты')
+        // Cyrillic (source is localized as 'Apple Карты' / 'Apple Карти')
         val ru = Strings.getStrings("ru")
         assertEquals("Apple Карты → Waze", ru.formatSubtitle(TargetNavigationApp.WAZE))
+
+        val uk = Strings.getStrings("uk")
+        assertEquals("Apple Карти → Waze", uk.formatSubtitle(TargetNavigationApp.WAZE))
 
         // Arabic RTL (source is localized as 'خرائط Apple', arrow is '←')
         val ar = Strings.getStrings("ar")

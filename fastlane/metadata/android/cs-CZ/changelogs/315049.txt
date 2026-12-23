@@ -1,0 +1,3 @@
+• Rozšíření na 26 jazyků: nově přidána čeština, slovenština, finština, ukrajinština, maďarština a řečtina
+• Plná podpora v aplikaci i v systémovém nastavení jazyka Androidu
+• Rozšířené testy formátování a konzistence pro všechny podporované jazyky

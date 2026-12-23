@@ -1,0 +1,3 @@
+• Laajennettu 26 kieleen: lisätty tšekki, slovakki, suomi, ukraina, unkari ja kreikka
+• Täysi tuki sovelluksessa sekä Androidin sovelluskohtaisissa kieliasetuksissa
+• Laajennetut kielimuotoilu- ja johdonmukaisuustestit kaikille tuetuille kielille

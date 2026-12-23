@@ -1,0 +1,33 @@
+A barátaid Apple Maps linkeket küldenek, te viszont Google Térképet, Waze-t vagy más navigációs appot használsz Androidon?
+
+A MapFlip megbízható Apple Maps átalakító és gyors, automatikus térképlink-átirányító Androidra. Minden megosztott térképhivatkozás, URL vagy hely azonnal a kedvenc navigációs alkalmazásodban nyílik meg. Nincs másolgatás, nincs kézi keresés és nincs felesleges böngészős kitérő.
+
+Akár Apple Maps linket nyitnál meg Androidon, akár Google Térképre vagy adatvédelmi navigációra váltanál, a MapFlip mindent észrevétlenül intéz a háttérben. Tervezz útvonalakat, indíts lépésről lépésre navigációt és használj offline térképeket könnyedén.
+
+⚡ 3 egyszerű mód a linkek megnyitására:
+1. 🚀 Teljesen automatikus: Koppints bármely megosztott térképlinkre – a MapFlip elkapja és azonnal elindítja a navigációdat.
+2. 📲 Az Android Megosztás menün keresztül: Oszd meg a térképhivatkozást vagy üzenetet közvetlenül a WhatsApp, Telegram, Signal vagy SMS felületéről a MapFlip-pel.
+3. 📋 Vágólap és Linktesztelő: Másold ki a linket, nyisd meg a MapFlip-et az egyérintéses átirányításhoz, vagy próbáld ki a beépített linktesztelőt.
+
+🧭 Válassz 15 navigációs alkalmazás közül:
+Nyisd meg a célpontokat a kedvenc appodban:
+• Autós közlekedés és forgalom: Google Térkép, Waze, HERE WeGo, TomTom AmiGO, Sygic
+• Adatvédelem és offline térképek: Organic Maps, OsmAnd (Plus is), CoMaps, Vela
+• Túra, kerékpár és tömegközlekedés: Mapy.cz, Komoot (túrázás és kerékpározás), Citymapper (tömegközlekedés), Magic Earth, Locus Map, Yandex vagy az Android rendszerválasztó
+
+🗺️ Támogatott térképformátumok és szolgáltatások (11 forrás):
+• Apple Maps linkek és keresések (maps.apple.com)
+• Google Térkép linkek (maps.google.com, goo.gl) – ideális privát és offline térképekhez való átirányításhoz
+• OpenStreetMap (osm.org), Mapy.cz / Mapy.com, HERE WeGo, Waze, Bing és Yandex
+• DuckDuckGo, GPS-koordináták (geo:, DMS, decimális) és Google Plus Codes (100% offline dekódolás)
+• Helyjelölők, címek, keresések és navigációs útvonalak
+
+✨ Kiemelt előnyök és adatvédelem:
+• 🚗 Lépésről lépésre navigáció és Android Auto – azonnali útvonaltervezés, offline navigáció és Android Auto támogatás
+• 🔒 100% offline és privát – nincs internet-hozzáférési engedély (nincs android.permission.INTERNET), nincs nyomkövetés, nincsenek hirdetések
+• 🛡️ Okos tartalékmegoldás – ha a választott app nincs telepítve, a MapFlip biztonságosan megnyitja a Google Térképet vagy a rendszerválasztót
+• ⏸️ Szünet mód és gyorsbeállítás-csempe – bármikor szüneteltetheted az átirányítást az értesítési sávból (1 óra, 8 óra, holnap reggelig)
+• 💬 Univerzális kompatibilitás – gond nélkül működik WhatsApp, Telegram, Signal, SMS, Slack és e-mail esetén is
+• 👻 Láthatatlan háttérműködés – nincs felesleges képernyő és nincs akkumulátor-merítés
+
+A MapFlip nélkülözhetetlen eszköz minden Android-felhasználónak, aki rendszeresen kap térképlinkeket iPhone-os ismerőseitől, és kényelmesen szeretné megnyitni őket.
