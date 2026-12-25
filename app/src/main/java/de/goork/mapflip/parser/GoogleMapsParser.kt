@@ -2,6 +2,7 @@ package de.goork.mapflip.parser
 
 import java.net.URI
 import java.net.URLDecoder
+import java.util.Locale
 import java.util.regex.Pattern
 
 /**
@@ -44,6 +45,28 @@ object GoogleMapsParser : MapUrlParser {
     override fun canParse(url: String): Boolean {
         val lower = url.lowercase().trim()
         return CAN_PARSE_PATTERN.matcher(lower).find()
+    }
+
+    /**
+     * Returns true for opaque Google Maps share links (`maps.app.goo.gl/...`, `goo.gl/maps/...`)
+     * whose destination is not encoded in the URL itself and can only be resolved via a redirect.
+     */
+    fun isShortLink(url: String): Boolean {
+        val trimmed = url.trim()
+        if (trimmed.isEmpty()) return false
+        val normalized = if (trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)) {
+            trimmed
+        } else {
+            "https://$trimmed"
+        }
+        return try {
+            val uri = URI(normalized.replace(" ", "%20"))
+            val host = uri.host?.lowercase(Locale.ROOT) ?: return false
+            val path = uri.path ?: ""
+            host == "maps.app.goo.gl" || (host == "goo.gl" && (path == "/maps" || path.startsWith("/maps/")))
+        } catch (_: Exception) {
+            false
+        }
     }
 
     override fun extractUrl(text: String?): String? {

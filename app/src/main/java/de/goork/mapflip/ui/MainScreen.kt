@@ -220,7 +220,7 @@ fun MainScreen(
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     val url = detectedClipboardUrl
                                     if (url != null) {
-                                        NavigationLauncher.create(context).launchFromUi(
+                                        NavigationLauncher.create(context).launchFromUiAsync(
                                             url = url,
                                             configuredApp = userPreferences.targetApp,
                                             eventName = "clipboard_banner_clicked"

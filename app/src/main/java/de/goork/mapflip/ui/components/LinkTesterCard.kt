@@ -290,7 +290,7 @@ fun LinkTesterCard(
                             FilledTonalButton(
                                 onClick = {
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    NavigationLauncher.create(context).launchFromUi(
+                                    NavigationLauncher.create(context).launchFromUiAsync(
                                         url = testInputUrl,
                                         configuredApp = targetApp,
                                         eventName = "link_tester_used"

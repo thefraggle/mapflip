@@ -1,6 +1,7 @@
 package de.goork.mapflip.parser
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -107,6 +108,17 @@ class GoogleMapsParserTest {
         val parsedFr = GoogleMapsParser.parse(frUrl)
         assertTrue(parsedFr is ParsedLocation.SearchQuery)
         assertEquals("Eiffel Tower", (parsedFr as ParsedLocation.SearchQuery).query)
+    }
+
+    @Test
+    fun `detects opaque Google Maps short links`() {
+        assertTrue(GoogleMapsParser.isShortLink("https://maps.app.goo.gl/xyz123"))
+        assertTrue(GoogleMapsParser.isShortLink("https://goo.gl/maps/CC3nQwAdkRTWiFsx8"))
+        assertTrue(GoogleMapsParser.isShortLink("goo.gl/maps/abc"))
+        assertFalse(GoogleMapsParser.isShortLink("https://maps.google.com/?q=52.52,13.40"))
+        assertFalse(GoogleMapsParser.isShortLink("https://www.google.com/maps/place/Brandenburg+Gate/@52.516275,13.377704,17z"))
+        assertFalse(GoogleMapsParser.isShortLink("https://goo.gl/forms/abc"))
+        assertFalse(GoogleMapsParser.isShortLink("https://maps.apple.com/?q=Berlin"))
     }
 
     @Test
