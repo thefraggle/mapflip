@@ -23,14 +23,16 @@ class RedirectActivity : Activity() {
         val isShareSheet = intent?.action == Intent.ACTION_SEND
         val sharedText = if (isShareSheet) extractSharedText(intent) else null
 
-        NavigationLauncher.create(this).redirect(
+        NavigationLauncher.create(this).redirectAsync(
             rawInput = sharedText,
             incomingUri = incomingUri,
             isShareSheet = isShareSheet
-        )
-
-        finish()
-        suppressTransitionAnimation()
+        ) {
+            if (!isFinishing && !isDestroyed) {
+                finish()
+                suppressTransitionAnimation()
+            }
+        }
     }
 
     /**

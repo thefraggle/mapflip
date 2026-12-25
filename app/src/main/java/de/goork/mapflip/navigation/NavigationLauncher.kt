@@ -7,6 +7,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.widget.Toast
 import de.goork.mapflip.RedirectActivity
@@ -135,6 +137,10 @@ class NavigationLauncher internal constructor(
     private val repository: PreferencesRepository,
     private val system: SystemLauncherPort,
     private val resolveShortLink: (String) -> String? = { null },
+    private val isShortLinkResolutionSupported: Boolean = true,
+    private val dispatchAsync: (work: () -> String?, onResult: (String?) -> Unit) -> Unit = { work, onResult ->
+        onResult(work())
+    },
     private val trackEvent: (String, Map<String, Any>) -> Unit = Analytics::trackEvent
 ) {
 
@@ -148,6 +154,38 @@ class NavigationLauncher internal constructor(
         incomingUri: Uri?,
         isShareSheet: Boolean
     ): LaunchResult {
+        var syncResult: LaunchResult? = null
+        redirectInternal(
+            rawInput = rawInput,
+            incomingUri = incomingUri,
+            isShareSheet = isShareSheet,
+            allowAsync = false
+        ) { syncResult = it }
+        return syncResult ?: LaunchResult(launched = false, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
+    }
+
+    fun redirectAsync(
+        rawInput: String?,
+        incomingUri: Uri?,
+        isShareSheet: Boolean,
+        onComplete: (LaunchResult) -> Unit
+    ) {
+        redirectInternal(
+            rawInput = rawInput,
+            incomingUri = incomingUri,
+            isShareSheet = isShareSheet,
+            allowAsync = true,
+            onComplete = onComplete
+        )
+    }
+
+    private fun redirectInternal(
+        rawInput: String?,
+        incomingUri: Uri?,
+        isShareSheet: Boolean,
+        allowAsync: Boolean,
+        onComplete: (LaunchResult) -> Unit
+    ) {
         val mapUrl = when {
             incomingUri != null -> incomingUri.toString()
             !rawInput.isNullOrBlank() -> UniversalMapParser.extractMapUrl(rawInput) ?: rawInput.trim()
@@ -160,7 +198,8 @@ class NavigationLauncher internal constructor(
                 "is_share_sheet" to isShareSheet
             ))
             system.showToast(currentStrings().targetAppOpenError, longDuration = false)
-            return LaunchResult(launched = false, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
+            onComplete(LaunchResult(launched = false, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER))
+            return
         }
 
         val resolved = UniversalMapParser.resolve(mapUrl)
@@ -179,7 +218,7 @@ class NavigationLauncher internal constructor(
         }
 
         if (!resolved.isSupported) {
-            return if (incomingUri != null) {
+            if (incomingUri != null) {
                 val forwarded = forwardOriginalUrl(dataUri)
                 if (!forwarded) {
                     trackEvent("redirect_failed", mapOf(
@@ -188,15 +227,16 @@ class NavigationLauncher internal constructor(
                     ))
                     system.showToast(currentStrings().targetAppOpenError, longDuration = false)
                 }
-                LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
+                onComplete(LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER))
             } else {
                 trackEvent("redirect_failed", mapOf(
                     "reason" to "unsupported_shared_text",
                     "is_share_sheet" to isShareSheet
                 ))
                 system.showToast(currentStrings().targetAppOpenError, longDuration = false)
-                LaunchResult(launched = false, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
+                onComplete(LaunchResult(launched = false, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER))
             }
+            return
         }
 
         if (repository.isCurrentlyPaused()) {
@@ -205,7 +245,8 @@ class NavigationLauncher internal constructor(
             if (!forwarded) {
                 system.showToast(currentStrings().targetAppOpenError, longDuration = false)
             }
-            return LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
+            onComplete(LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER))
+            return
         }
 
         val resolvedLocation = resolved.location
@@ -215,34 +256,50 @@ class NavigationLauncher internal constructor(
             sourceService = sourceService,
             showToastOnFallback = true
         )
-        val parsedLocation = resolveOpaqueGoogleShortLink(resolvedLocation, effectiveTargetApp)
 
-        val result = launchWithFallback(
-            parsedLocation = parsedLocation,
-            effectiveTargetApp = effectiveTargetApp,
-            sourceUri = dataUri,
-            sourceService = sourceService,
-            showSuccessToast = true
-        )
-        if (result.launched) {
-            trackEvent("redirect_performed", mapOf(
-                "target_app" to effectiveTargetApp.name.lowercase(),
-                "source_service" to sourceService,
-                "location_type" to locationTypeName(parsedLocation),
-                "is_share_sheet" to isShareSheet
-            ))
-            repository.incrementSuccessfulFlips()
-        } else {
-            trackEvent("redirect_failed", mapOf(
-                "reason" to "target_launch_failed",
-                "target_app" to effectiveTargetApp.name.lowercase(),
-                "source_service" to sourceService,
-                "location_type" to locationTypeName(parsedLocation),
-                "is_share_sheet" to isShareSheet
-            ))
-            system.showToast(currentStrings().targetAppOpenError, longDuration = false)
+        fun finishWithLocation(parsedLocation: ParsedLocation) {
+            val result = launchWithFallback(
+                parsedLocation = parsedLocation,
+                effectiveTargetApp = effectiveTargetApp,
+                sourceUri = dataUri,
+                sourceService = sourceService,
+                showSuccessToast = true
+            )
+            if (result.launched) {
+                trackEvent("redirect_performed", mapOf(
+                    "target_app" to effectiveTargetApp.name.lowercase(),
+                    "source_service" to sourceService,
+                    "location_type" to locationTypeName(parsedLocation),
+                    "is_share_sheet" to isShareSheet
+                ))
+                repository.incrementSuccessfulFlips()
+            } else {
+                trackEvent("redirect_failed", mapOf(
+                    "reason" to "target_launch_failed",
+                    "target_app" to effectiveTargetApp.name.lowercase(),
+                    "source_service" to sourceService,
+                    "location_type" to locationTypeName(parsedLocation),
+                    "is_share_sheet" to isShareSheet
+                ))
+                system.showToast(currentStrings().targetAppOpenError, longDuration = false)
+            }
+            onComplete(result)
         }
-        return result
+
+        val shortLinkUrl = shortLinkToResolve(resolvedLocation, effectiveTargetApp)
+        if (shortLinkUrl != null && allowAsync) {
+            dispatchAsync(
+                { resolveShortLink(shortLinkUrl) },
+                { resolvedUrl -> finishWithLocation(applyResolvedShortLink(resolvedLocation, resolvedUrl)) }
+            )
+        } else {
+            val parsedLocation = if (shortLinkUrl != null) {
+                applyResolvedShortLink(resolvedLocation, resolveShortLink(shortLinkUrl))
+            } else {
+                resolvedLocation
+            }
+            finishWithLocation(parsedLocation)
+        }
     }
 
     fun launchFromUi(
@@ -251,6 +308,42 @@ class NavigationLauncher internal constructor(
         eventName: String,
         showErrorToast: Boolean = true
     ): LaunchResult {
+        var syncResult: LaunchResult? = null
+        launchFromUiInternal(
+            url = url,
+            configuredApp = configuredApp,
+            eventName = eventName,
+            showErrorToast = showErrorToast,
+            allowAsync = false
+        ) { syncResult = it }
+        return syncResult ?: LaunchResult(launched = false, effectiveTargetApp = configuredApp)
+    }
+
+    fun launchFromUiAsync(
+        url: String,
+        configuredApp: TargetNavigationApp,
+        eventName: String,
+        showErrorToast: Boolean = true,
+        onComplete: (LaunchResult) -> Unit = {}
+    ) {
+        launchFromUiInternal(
+            url = url,
+            configuredApp = configuredApp,
+            eventName = eventName,
+            showErrorToast = showErrorToast,
+            allowAsync = true,
+            onComplete = onComplete
+        )
+    }
+
+    private fun launchFromUiInternal(
+        url: String,
+        configuredApp: TargetNavigationApp,
+        eventName: String,
+        showErrorToast: Boolean,
+        allowAsync: Boolean,
+        onComplete: (LaunchResult) -> Unit
+    ) {
         val resolved = UniversalMapParser.resolve(url)
         val sourceService = resolved.analyticsId
         val effectiveTarget = resolveEffectiveTargetApp(
@@ -258,54 +351,76 @@ class NavigationLauncher internal constructor(
             sourceService = sourceService,
             showToastOnFallback = true
         )
-        val parsed = resolveOpaqueGoogleShortLink(resolved.location, effectiveTarget)
 
-        trackEvent(eventName, mapOf(
-            "source_service" to sourceService,
-            "target_app" to effectiveTarget.name.lowercase()
-        ))
+        fun finishWithLocation(parsed: ParsedLocation) {
+            trackEvent(eventName, mapOf(
+                "source_service" to sourceService,
+                "target_app" to effectiveTarget.name.lowercase()
+            ))
 
-        val sourceUri = runCatching { Uri.parse(url.trim()) }.getOrNull()
-        val result = launchWithFallback(
-            parsedLocation = parsed,
-            effectiveTargetApp = effectiveTarget,
-            sourceUri = sourceUri,
-            sourceService = sourceService,
-            showSuccessToast = false
-        )
+            val sourceUri = runCatching { Uri.parse(url.trim()) }.getOrNull()
+            val result = launchWithFallback(
+                parsedLocation = parsed,
+                effectiveTargetApp = effectiveTarget,
+                sourceUri = sourceUri,
+                sourceService = sourceService,
+                showSuccessToast = false
+            )
 
-        if (!result.launched && showErrorToast) {
-            system.showToast(currentStrings().targetAppOpenError, longDuration = false)
+            if (!result.launched && showErrorToast) {
+                system.showToast(currentStrings().targetAppOpenError, longDuration = false)
+            }
+            onComplete(result)
         }
-        return result
+
+        val shortLinkUrl = shortLinkToResolve(resolved.location, effectiveTarget)
+        if (shortLinkUrl != null && allowAsync) {
+            dispatchAsync(
+                { resolveShortLink(shortLinkUrl) },
+                { resolvedUrl -> finishWithLocation(applyResolvedShortLink(resolved.location, resolvedUrl)) }
+            )
+        } else {
+            val parsed = if (shortLinkUrl != null) {
+                applyResolvedShortLink(resolved.location, resolveShortLink(shortLinkUrl))
+            } else {
+                resolved.location
+            }
+            finishWithLocation(parsed)
+        }
+    }
+
+    private fun shortLinkToResolve(
+        location: ParsedLocation,
+        effectiveTargetApp: TargetNavigationApp
+    ): String? {
+        if (!isShortLinkResolutionSupported) return null
+        if (location !is ParsedLocation.WebFallback) return null
+        if (!GoogleMapsParser.isShortLink(location.fallbackUrl)) return null
+        if (NavigationIntentBuilder.canTargetResolveWebFallbackNatively(effectiveTargetApp, location.fallbackUrl)) {
+            return null
+        }
+        return location.fallbackUrl
     }
 
     /**
-     * Resolves opaque Google Maps share links (`maps.app.goo.gl/...`, `goo.gl/maps/...`) when the
-     * target navigation app cannot resolve them natively, then re-parses the final URL into
-     * coordinates or a search query. Returns the original location when resolution is skipped,
-     * unsupported (e.g. FOSS flavor), or fails.
+     * Re-parses a resolved short-link destination into coordinates, search query, navigation,
+     * or directions. Falls back to [originalLocation] when resolution failed or yielded no
+     * structured destination.
      */
-    private fun resolveOpaqueGoogleShortLink(
-        location: ParsedLocation,
-        effectiveTargetApp: TargetNavigationApp
+    private fun applyResolvedShortLink(
+        originalLocation: ParsedLocation,
+        resolvedUrl: String?
     ): ParsedLocation {
-        if (location !is ParsedLocation.WebFallback) return location
-        if (!GoogleMapsParser.isShortLink(location.fallbackUrl)) return location
-        if (NavigationIntentBuilder.canTargetResolveWebFallbackNatively(effectiveTargetApp, location.fallbackUrl)) {
-            return location
-        }
-
-        val resolvedUrl = resolveShortLink(location.fallbackUrl) ?: return location
+        if (resolvedUrl == null) return originalLocation
         val reparsed = UniversalMapParser.resolve(resolvedUrl)
-        if (!reparsed.isSupported) return location
+        if (!reparsed.isSupported) return originalLocation
 
         return when (val resolvedLocation = reparsed.location) {
             is ParsedLocation.Coordinates,
             is ParsedLocation.SearchQuery,
             is ParsedLocation.Navigation,
             is ParsedLocation.Directions -> resolvedLocation
-            else -> location
+            else -> originalLocation
         }
     }
 
@@ -501,10 +616,21 @@ class NavigationLauncher internal constructor(
         private const val TAG = "MapFlip"
 
         fun create(context: Context): NavigationLauncher {
+            val mainHandler = Handler(Looper.getMainLooper())
             return NavigationLauncher(
                 repository = PreferencesRepository.getInstance(context),
                 system = AndroidSystemLauncherPort(context),
-                resolveShortLink = GoogleMapsShortLinkResolver::resolve
+                resolveShortLink = GoogleMapsShortLinkResolver::resolve,
+                isShortLinkResolutionSupported = GoogleMapsShortLinkResolver.isSupported,
+                dispatchAsync = { work, onResult ->
+                    Thread({
+                        val result = work()
+                        mainHandler.post { onResult(result) }
+                    }, "MapFlipShortLinkDispatch").apply {
+                        isDaemon = true
+                        start()
+                    }
+                }
             )
         }
     }

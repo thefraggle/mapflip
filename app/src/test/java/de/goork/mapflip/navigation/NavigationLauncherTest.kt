@@ -571,4 +571,69 @@ class NavigationLauncherTest {
         assertEquals("waze://?ll=30.06604,31.523271&navigate=yes", launched.dataString)
         assertEquals(TargetNavigationApp.WAZE.packageName, launched.`package`)
     }
+
+    @Test
+    fun `redirectAsync dispatches short-link resolution asynchronously and completes via callback`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.WAZE)
+        }
+        val system = FakeSystemLauncherPort(installedApps = setOf(TargetNavigationApp.WAZE))
+        var asyncDispatchCalls = 0
+        var callbackResult: NavigationLauncher.LaunchResult? = null
+
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = { "https://maps.google.com/?q=30.066040,31.523271" },
+            isShortLinkResolutionSupported = true,
+            dispatchAsync = { work, onResult ->
+                asyncDispatchCalls++
+                onResult(work())
+            },
+            trackEvent = { _, _ -> }
+        )
+
+        launcher.redirectAsync(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            isShareSheet = false
+        ) { callbackResult = it }
+
+        assertEquals(1, asyncDispatchCalls)
+        assertEquals(true, callbackResult?.launched)
+        assertEquals(TargetNavigationApp.WAZE, callbackResult?.effectiveTargetApp)
+        assertEquals("waze://?ll=30.06604,31.523271&navigate=yes", system.startedIntents.single().dataString)
+    }
+
+    @Test
+    fun `redirectAsync skips async dispatch when short-link resolution is unsupported`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.WAZE)
+        }
+        val system = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.WAZE),
+            defaultBrowserPackage = "org.mozilla.firefox"
+        )
+        var asyncDispatchCalls = 0
+        var callbackResult: NavigationLauncher.LaunchResult? = null
+
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = { error("Should not be called when unsupported") },
+            isShortLinkResolutionSupported = false,
+            dispatchAsync = { _, _ -> asyncDispatchCalls++ },
+            trackEvent = { _, _ -> }
+        )
+
+        launcher.redirectAsync(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            isShareSheet = false
+        ) { callbackResult = it }
+
+        assertEquals(0, asyncDispatchCalls)
+        assertEquals(true, callbackResult?.launched)
+        assertEquals("org.mozilla.firefox", system.startedIntents.single().`package`)
+    }
 }

@@ -9,5 +9,7 @@ package de.goork.mapflip.parser
  * cannot resolve them natively.
  */
 object GoogleMapsShortLinkResolver {
+    const val isSupported: Boolean = false
+
     fun resolve(url: String): String? = null
 }
