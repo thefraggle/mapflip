@@ -64,7 +64,7 @@ Set it up once, and it works invisibly in the background.
 - 🎨 **Android 13+ Integration** – Material You dynamic monochrome themed icon and native per-app language settings.
 - 🔒 **Privacy-First Architecture**:
   - **FOSS Flavor**: 100% offline, zero internet permission in manifest (`android.permission.INTERNET` not declared), zero tracking, zero ads.
-  - **Play Flavor**: Minimal anonymous telemetry via self-hosted Aptabase (app version, OS, event names; zero personal data or location coordinates).
+  - **Play Flavor**: Minimal anonymous telemetry via self-hosted Aptabase (app version, OS, event names; zero personal data or location coordinates) and on-demand resolution of opaque Google Maps share links before handing off to non-Google navigation apps.
 - 🌍 **26 Languages + Auto (RTL supported)** – English, German, Spanish, French, Italian, Japanese, Dutch, Danish, Norwegian, Polish, Portuguese (Brazil & Portugal), Swedish, Turkish, Korean, Simplified Chinese, Traditional Chinese, Arabic (RTL), Russian, Indonesian, Czech, Slovak, Finnish, Ukrainian, Hungarian, and Greek.
 
 ---

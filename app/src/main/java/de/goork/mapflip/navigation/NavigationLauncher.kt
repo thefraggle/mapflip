@@ -12,6 +12,8 @@ import android.widget.Toast
 import de.goork.mapflip.RedirectActivity
 import de.goork.mapflip.analytics.Analytics
 import de.goork.mapflip.data.PreferencesRepository
+import de.goork.mapflip.parser.GoogleMapsParser
+import de.goork.mapflip.parser.GoogleMapsShortLinkResolver
 import de.goork.mapflip.parser.ParsedLocation
 import de.goork.mapflip.parser.UniversalMapParser
 import de.goork.mapflip.ui.Strings
@@ -132,6 +134,7 @@ internal class AndroidSystemLauncherPort(private val context: Context) : SystemL
 class NavigationLauncher internal constructor(
     private val repository: PreferencesRepository,
     private val system: SystemLauncherPort,
+    private val resolveShortLink: (String) -> String? = { null },
     private val trackEvent: (String, Map<String, Any>) -> Unit = Analytics::trackEvent
 ) {
 
@@ -205,13 +208,14 @@ class NavigationLauncher internal constructor(
             return LaunchResult(launched = forwarded, effectiveTargetApp = TargetNavigationApp.SYSTEM_PICKER)
         }
 
-        val parsedLocation = resolved.location
+        val resolvedLocation = resolved.location
         val configuredApp = repository.getTargetApp()
         val effectiveTargetApp = resolveEffectiveTargetApp(
             configuredApp = configuredApp,
             sourceService = sourceService,
             showToastOnFallback = true
         )
+        val parsedLocation = resolveOpaqueGoogleShortLink(resolvedLocation, effectiveTargetApp)
 
         val result = launchWithFallback(
             parsedLocation = parsedLocation,
@@ -249,12 +253,12 @@ class NavigationLauncher internal constructor(
     ): LaunchResult {
         val resolved = UniversalMapParser.resolve(url)
         val sourceService = resolved.analyticsId
-        val parsed = resolved.location
         val effectiveTarget = resolveEffectiveTargetApp(
             configuredApp = configuredApp,
             sourceService = sourceService,
             showToastOnFallback = true
         )
+        val parsed = resolveOpaqueGoogleShortLink(resolved.location, effectiveTarget)
 
         trackEvent(eventName, mapOf(
             "source_service" to sourceService,
@@ -274,6 +278,35 @@ class NavigationLauncher internal constructor(
             system.showToast(currentStrings().targetAppOpenError, longDuration = false)
         }
         return result
+    }
+
+    /**
+     * Resolves opaque Google Maps share links (`maps.app.goo.gl/...`, `goo.gl/maps/...`) when the
+     * target navigation app cannot resolve them natively, then re-parses the final URL into
+     * coordinates or a search query. Returns the original location when resolution is skipped,
+     * unsupported (e.g. FOSS flavor), or fails.
+     */
+    private fun resolveOpaqueGoogleShortLink(
+        location: ParsedLocation,
+        effectiveTargetApp: TargetNavigationApp
+    ): ParsedLocation {
+        if (location !is ParsedLocation.WebFallback) return location
+        if (!GoogleMapsParser.isShortLink(location.fallbackUrl)) return location
+        if (NavigationIntentBuilder.canTargetResolveWebFallbackNatively(effectiveTargetApp, location.fallbackUrl)) {
+            return location
+        }
+
+        val resolvedUrl = resolveShortLink(location.fallbackUrl) ?: return location
+        val reparsed = UniversalMapParser.resolve(resolvedUrl)
+        if (!reparsed.isSupported) return location
+
+        return when (val resolvedLocation = reparsed.location) {
+            is ParsedLocation.Coordinates,
+            is ParsedLocation.SearchQuery,
+            is ParsedLocation.Navigation,
+            is ParsedLocation.Directions -> resolvedLocation
+            else -> location
+        }
     }
 
     private fun resolveEffectiveTargetApp(
@@ -470,7 +503,8 @@ class NavigationLauncher internal constructor(
         fun create(context: Context): NavigationLauncher {
             return NavigationLauncher(
                 repository = PreferencesRepository.getInstance(context),
-                system = AndroidSystemLauncherPort(context)
+                system = AndroidSystemLauncherPort(context),
+                resolveShortLink = GoogleMapsShortLinkResolver::resolve
             )
         }
     }

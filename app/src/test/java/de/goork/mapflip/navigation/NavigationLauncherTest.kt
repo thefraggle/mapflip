@@ -426,4 +426,149 @@ class NavigationLauncherTest {
         assertTrue(events.none { it.first == "redirect_performed" })
         assertTrue(events.any { it.first == "redirect_failed" && it.second["reason"] == "target_launch_failed" })
     }
+
+    @Test
+    fun `redirect resolves opaque Google short link to Waze coordinates`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.WAZE)
+        }
+        val system = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.WAZE),
+            defaultBrowserPackage = "org.mozilla.firefox"
+        )
+        val requestedUrls = mutableListOf<String>()
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = { url ->
+                requestedUrls.add(url)
+                "https://maps.google.com/?q=30.066040,31.523271&entry=gps"
+            }
+        ) { _, _ -> }
+
+        val result = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://goo.gl/maps/CC3nQwAdkRTWiFsx8"),
+            isShareSheet = false
+        )
+
+        assertTrue(result.launched)
+        assertEquals(listOf("https://goo.gl/maps/CC3nQwAdkRTWiFsx8"), requestedUrls)
+        val launched = system.startedIntents.single()
+        assertEquals("waze://?ll=30.06604,31.523271&navigate=yes", launched.dataString)
+        assertEquals(TargetNavigationApp.WAZE.packageName, launched.`package`)
+        assertEquals(TargetNavigationApp.WAZE, result.effectiveTargetApp)
+    }
+
+    @Test
+    fun `redirect resolves Google place short link to Waze search query`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.WAZE)
+        }
+        val system = FakeSystemLauncherPort(installedApps = setOf(TargetNavigationApp.WAZE))
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = {
+                "https://www.google.com/maps/place/Torre+de+El+Cairo,+Kasr+Al+Nile,+Zamalek,+Cairo+Governorate+4270024/data=!4m2!3m1!1s0x1458409aa81d58a5:0x6ce6bf7cd258d6fe!18m1!1e1?entry=gps"
+            }
+        ) { _, _ -> }
+
+        val result = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/zX4xo3h1eRKvRFCh9"),
+            isShareSheet = true
+        )
+
+        assertTrue(result.launched)
+        val launched = system.startedIntents.single()
+        assertEquals(
+            "waze://?q=Torre+de+El+Cairo%2C+Kasr+Al+Nile%2C+Zamalek%2C+Cairo+Governorate+4270024&navigate=yes",
+            launched.dataString
+        )
+        assertEquals(TargetNavigationApp.WAZE.packageName, launched.`package`)
+    }
+
+    @Test
+    fun `redirect passes opaque Google short link natively to Google Maps without resolving`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.GOOGLE_MAPS)
+        }
+        val system = FakeSystemLauncherPort(installedApps = setOf(TargetNavigationApp.GOOGLE_MAPS))
+        var resolverCalls = 0
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = {
+                resolverCalls++
+                "https://maps.google.com/?q=30.066040,31.523271"
+            }
+        ) { _, _ -> }
+
+        val result = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            isShareSheet = false
+        )
+
+        assertTrue(result.launched)
+        assertEquals(0, resolverCalls)
+        val launched = system.startedIntents.single()
+        assertEquals("https://maps.app.goo.gl/xyz123", launched.dataString)
+        assertEquals(TargetNavigationApp.GOOGLE_MAPS.packageName, launched.`package`)
+    }
+
+    @Test
+    fun `redirect falls back to browser when opaque Google short link cannot be resolved`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.WAZE)
+        }
+        val system = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.WAZE),
+            defaultBrowserPackage = "org.mozilla.firefox"
+        )
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = { null }
+        ) { _, _ -> }
+
+        val result = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            isShareSheet = false
+        )
+
+        assertTrue(result.launched)
+        val launched = system.startedIntents.single()
+        assertEquals("https://maps.app.goo.gl/xyz123", launched.dataString)
+        assertEquals("org.mozilla.firefox", launched.`package`)
+    }
+
+    @Test
+    fun `launchFromUi resolves opaque Google short link before launching Waze`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences())
+        val system = FakeSystemLauncherPort(installedApps = setOf(TargetNavigationApp.WAZE))
+        var resolverCalls = 0
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = {
+                resolverCalls++
+                "https://maps.google.com/?q=30.066040,31.523271"
+            }
+        ) { _, _ -> }
+
+        val result = launcher.launchFromUi(
+            url = "https://goo.gl/maps/CC3nQwAdkRTWiFsx8",
+            configuredApp = TargetNavigationApp.WAZE,
+            eventName = "link_tester_used"
+        )
+
+        assertTrue(result.launched)
+        assertEquals(1, resolverCalls)
+        val launched = system.startedIntents.single()
+        assertEquals("waze://?ll=30.06604,31.523271&navigate=yes", launched.dataString)
+        assertEquals(TargetNavigationApp.WAZE.packageName, launched.`package`)
+    }
 }
