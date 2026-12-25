@@ -1,0 +1,3 @@
+• Play-Flavor: Opake Google-Maps-Share-Links (maps.app.goo.gl, goo.gl/maps) werden jetzt asynchron in Koordinaten oder Ortsnamen für Waze, Organic Maps & Co. aufgelöst
+• Sicherheit & Performance: Nur HTTPS-Redirects auf Google-Domains mit Early-Exit bei parsbarem Location-Header ohne Blockieren des Main-Threads
+• FOSS-Flavor: Bleibt 100 % offline mit No-Op-Stub ohne INTERNET-Berechtigung

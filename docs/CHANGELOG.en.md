@@ -1,3 +1,7 @@
+## 1.5.8
+- Google Maps Short-Link Resolution for Non-Google Apps (Play Flavor): Opaque share links (`maps.app.goo.gl/...`, `goo.gl/maps/...`) are now resolved asynchronously on demand in the `play` build via HTTPS-only Google redirects so Waze, Organic Maps, OsmAnd, and other apps receive exact coordinates or place queries (thanks to @wewark, PR #29)
+- Strict FOSS Isolation & Performance: The `foss` flavor remains 100% offline with a no-op stub and zero `INTERNET` permission; `play` resolution runs off the main thread (`redirectAsync` / `launchFromUiAsync`) with early exit as soon as a `3xx` `Location` header parses into a destination
+
 ## 1.5.7
 - Expanded Localization to 26 Languages: Added Czech, Slovak, Finnish, Ukrainian, Hungarian, and Greek (including native Android per-app language selection)
 - Extended Test Coverage: Added subtitle formatting, placeholder, and registry consistency tests across all 26 supported languages

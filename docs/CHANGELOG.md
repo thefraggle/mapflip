@@ -1,3 +1,7 @@
+## 1.5.8
+- Google-Maps-Kurzlinks für Drittanbieter-Apps (Play-Flavor): Opake Share-Links (`maps.app.goo.gl/...`, `goo.gl/maps/...`) werden im `play`-Build bei Bedarf asynchron über HTTPS-Redirects aufgelöst, sodass Waze, Organic Maps, OsmAnd & Co. direkt Koordinaten oder Ortsnamen erhalten (Danke an @wewark, PR #29)
+- Strikte FOSS-Trennung & Performance: Im `foss`-Flavor bleibt der Resolver ein Offline-Stub ohne `INTERNET`-Berechtigung; im `play`-Flavor blockiert die Auflösung nicht den Main-Thread und bricht per Early-Exit ab, sobald der `Location`-Header ein Ziel enthält
+
 ## 1.5.7
 - Spracherweiterung auf 26 Sprachen: Neu unterstützt werden Tschechisch, Slowakisch, Finnisch, Ukrainisch, Ungarisch und Griechisch (inkl. nativer Android-Systemsprachauswahl)
 - Erweiterte Testabdeckung: Zusätzliche Format-String-, Untertitel- und Registry-Tests für alle 26 unterstützten Sprachen

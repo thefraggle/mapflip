@@ -1,0 +1,3 @@
+• Play Flavor: Opaque Google Maps share links (maps.app.goo.gl, goo.gl/maps) are now resolved asynchronously into coordinates or place queries for non-Google navigation apps like Waze and Organic Maps
+• Security & Performance: Enforces HTTPS-only redirects to Google domains with early exit on parseable Location headers and non-blocking main-thread handling
+• FOSS Flavor: Remains 100% offline with a no-op stub and zero INTERNET permission
