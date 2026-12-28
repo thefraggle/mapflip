@@ -1,3 +1,8 @@
+## 1.5.9
+- Erweiterte Kurzlink-Auflösung: Opake Teilen-Links von Apple Maps (`maps.apple/p/...`, `/place`) und Mapy (`mapy.cz/s/...`, `mapy.com/s/...`) werden nun analog zu Google-Kurzlinks asynchron und strikt ökosystem-isoliert per HTTPS in Koordinaten oder Ortsziele aufgelöst
+- OpenStreetMap- & Apple-Maps-Parser: Unterstützt `#map=...&layers=...`-Fragmente, klassische `?lat=&lon=`- und `?marker=`-Links von OpenStreetMap sowie `?sll=`-Koordinaten von Apple Maps
+- Strikte Offline-Variante: Im FOSS-Build bleibt der Kurzlink-Resolver ein reiner Offline-Stub ohne `INTERNET`-Berechtigung
+
 ## 1.5.8
 - Google-Maps-Kurzlinks für Drittanbieter-Apps (Play-Flavor): Opake Share-Links (`maps.app.goo.gl/...`, `goo.gl/maps/...`) werden im `play`-Build bei Bedarf asynchron über HTTPS-Redirects aufgelöst, sodass Waze, Organic Maps, OsmAnd & Co. direkt Koordinaten oder Ortsnamen erhalten (Danke an @wewark, PR #29)
 - Strikte FOSS-Trennung & Performance: Im `foss`-Flavor bleibt der Resolver ein Offline-Stub ohne `INTERNET`-Berechtigung; im `play`-Flavor blockiert die Auflösung nicht den Main-Thread und bricht per Early-Exit ab, sobald der `Location`-Header ein Ziel enthält

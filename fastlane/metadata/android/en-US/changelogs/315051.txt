@@ -1,0 +1,2 @@
+• Expanded Short-Link Resolution: Opaque Apple Maps (maps.apple/p/...) and Mapy (mapy.cz/s/...) share links are resolved asynchronously via HTTPS with strict per-ecosystem domain isolation
+• OpenStreetMap & Apple Maps: Added support for #map=...&layers=... fragments, ?lat=&lon= and ?marker= query parameters, and Apple Maps ?sll= coordinates

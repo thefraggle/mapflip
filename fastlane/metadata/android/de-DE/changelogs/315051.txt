@@ -1,0 +1,2 @@
+• Kurzlink-Auflösung erweitert: Opake Teilen-Links von Apple Maps (maps.apple/p/...) und Mapy (mapy.cz/s/...) werden asynchron per HTTPS mit strikter Domain-Trennung in Koordinaten aufgelöst
+• OpenStreetMap & Apple Maps: Unterstützt #map=...&layers=...-Fragmente, ?lat=&lon=- und ?marker=-Parameter sowie Apple-Maps-?sll=-Koordinaten

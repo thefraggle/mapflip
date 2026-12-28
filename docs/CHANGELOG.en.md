@@ -1,3 +1,8 @@
+## 1.5.9
+- Expanded Short-Link Resolution: Opaque Apple Maps (`maps.apple/p/...`, `/place`) and Mapy (`mapy.cz/s/...`, `mapy.com/s/...`) share links are now resolved asynchronously via HTTPS with strict per-ecosystem host isolation alongside Google Maps short links
+- OpenStreetMap & Apple Maps Parsing: Added support for `#map=...&layers=...` hash fragments, `?lat=&lon=` and `?marker=` parameters on OpenStreetMap, and `?sll=` coordinates on Apple Maps
+- Strict Offline Build Isolation: The FOSS flavor retains a pure offline no-op stub with zero `INTERNET` permission
+
 ## 1.5.8
 - Google Maps Short-Link Resolution for Non-Google Apps (Play Flavor): Opaque share links (`maps.app.goo.gl/...`, `goo.gl/maps/...`) are now resolved asynchronously on demand in the `play` build via HTTPS-only Google redirects so Waze, Organic Maps, OsmAnd, and other apps receive exact coordinates or place queries (thanks to @wewark, PR #29)
 - Strict FOSS Isolation & Performance: The `foss` flavor remains 100% offline with a no-op stub and zero `INTERNET` permission; `play` resolution runs off the main thread (`redirectAsync` / `launchFromUiAsync`) with early exit as soon as a `3xx` `Location` header parses into a destination
