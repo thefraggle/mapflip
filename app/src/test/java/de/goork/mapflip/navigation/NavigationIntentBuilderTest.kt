@@ -427,4 +427,56 @@ class NavigationIntentBuilderTest {
         val uri = NavigationIntentBuilder.buildGenericGeoUriString(negZero)
         assertEquals("geo:0.000000,0.000000?q=0.000000,0.000000", uri)
     }
+
+    @Test
+    fun `preserves intermediate waypoints across multistop target apps`() {
+        val dirs = ParsedLocation.Directions(
+            origin = "50.1,14.4",
+            destination = "49.5,16.6",
+            mode = TravelMode.WALKING,
+            waypoints = listOf("49.8,15.0", "49.7,15.5")
+        )
+        assertEquals(
+            "https://www.google.com/maps/dir/?api=1&origin=50.1%2C14.4&destination=49.5%2C16.6&waypoints=49.8%2C15.0%7C49.7%2C15.5&travelmode=walking",
+            NavigationIntentBuilder.buildGoogleMapsUriString(dirs)
+        )
+        assertEquals(
+            "https://maps.google.com/maps/dir/?api=1&destination=49.5%2C16.6&origin=50.1%2C14.4&waypoints=49.8%2C15.0%7C49.7%2C15.5&travelmode=walking",
+            NavigationIntentBuilder.buildVelaUriString(dirs)
+        )
+        assertEquals(
+            "https://wego.here.com/directions/walk/50.1%2C14.4/49.8%2C15.0/49.7%2C15.5/49.5%2C16.6",
+            NavigationIntentBuilder.buildHereWeGoUriString(dirs)
+        )
+        assertEquals(
+            "yandexmaps://maps.yandex.ru/?rtext=50.1%2C14.4~49.8%2C15.0~49.7%2C15.5~49.5%2C16.6&rtt=pd",
+            NavigationIntentBuilder.buildYandexMapsUriString(dirs)
+        )
+        assertEquals(
+            "https://mapy.com/fnc/v1/route?start=14.4%2C50.1&end=16.6%2C49.5&waypoints=15%2C49.8%3B15.5%2C49.7&routeType=foot_hiking",
+            NavigationIntentBuilder.buildMapyCzUriString(dirs)
+        )
+
+        val nav = ParsedLocation.Navigation(
+            destination = "49.5,16.6",
+            mode = TravelMode.DRIVING,
+            waypoints = listOf("49.8,15.0")
+        )
+        assertEquals(
+            "https://www.google.com/maps/dir/?api=1&destination=49.5%2C16.6&waypoints=49.8%2C15.0&travelmode=driving",
+            NavigationIntentBuilder.buildGoogleMapsUriString(nav)
+        )
+        assertEquals(
+            "https://wego.here.com/directions/drive//49.8%2C15.0/49.5%2C16.6",
+            NavigationIntentBuilder.buildHereWeGoUriString(nav)
+        )
+        assertEquals(
+            "yandexmaps://maps.yandex.ru/?rtext=~49.8%2C15.0~49.5%2C16.6&rtt=auto",
+            NavigationIntentBuilder.buildYandexMapsUriString(nav)
+        )
+        assertEquals(
+            "https://mapy.com/fnc/v1/route?end=16.6%2C49.5&waypoints=15%2C49.8&routeType=car_fast",
+            NavigationIntentBuilder.buildMapyCzUriString(nav)
+        )
+    }
 }

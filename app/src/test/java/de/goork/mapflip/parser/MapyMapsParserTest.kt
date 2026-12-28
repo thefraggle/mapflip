@@ -55,10 +55,11 @@ class MapyMapsParserTest {
         for (suffix in listOf(
             "?source=base&id=123&x=14&y=50",
             "?rc=encoded&x=14&y=50",
+            "?planovani-trasy&rc=9mR.HxU17l&rt=%7B%22t%22%3A132%7D&x=14&y=50",
             "?vlastni-body&dim=694995a9243bd284f44cbdf9&x=16.0359366&y=49.7071642&z=19",
             "?planovani-trasy&x=14&y=50",
             "?vlastni-body&x=14&y=50",
-            "/fnc/v1/route?end=14,50&waypoints=15,49",
+            "/fnc/v1/route?end=14,50&waypoints=invalid&x=14&y=50",
             "/s/abcdef?x=14&y=50"
         )) {
             val url = "https://mapy.com$suffix"
@@ -115,5 +116,79 @@ class MapyMapsParserTest {
         val deCoords = "https://de.mapy.cz/zakladni?x=14.4&y=50.1"
         assertTrue(MapyMapsParser.canParse(deCoords))
         assertEquals(ParsedLocation.Coordinates(50.1, 14.4), UniversalMapParser.parse(deCoords))
+    }
+
+    @Test
+    fun `documented routes preserve intermediate waypoints`() {
+        assertEquals(
+            ParsedLocation.Directions(
+                "50.1,14.4",
+                "49.5,16.6",
+                TravelMode.WALKING,
+                listOf("49.8,15.0", "49.7,15.5")
+            ),
+            MapyMapsParser.parse(
+                "https://mapy.com/fnc/v1/route?start=14.4,50.1&end=16.6,49.5&waypoints=15.0,49.8;%2015.5,49.7&routeType=foot_hiking"
+            )
+        )
+        assertEquals(
+            ParsedLocation.Navigation(
+                "50.0,14.0",
+                TravelMode.DRIVING,
+                listOf("49.0,15.0")
+            ),
+            MapyMapsParser.parse("https://mapy.com/fnc/v1/route?end=14,50&waypoints=15,49")
+        )
+    }
+
+    @Test
+    fun `decodes encoded rc routes with travel mode and waypoints`() {
+        assertEquals(
+            ParsedLocation.Directions(
+                "49.484556,16.644213",
+                "49.349952,16.852954",
+                TravelMode.WALKING
+            ),
+            MapyMapsParser.parse(
+                "https://mapy.com/en/turisticka?planovani-trasy&rc=9mR.HxU17l9mw.Hx8m7L&rs=regi&rs=regi&ri=14&ri=14&mrp=%7B%22c%22%3A132%2C%22dt%22%3A%22%22%2C%22d%22%3Atrue%7D&x=11.38&y=48.55&z=7"
+            )
+        )
+        assertEquals(
+            ParsedLocation.Directions(
+                "49.484556,16.644213",
+                "50.08804,14.42076",
+                TravelMode.BICYCLING,
+                listOf("49.349952,16.852954")
+            ),
+            MapyMapsParser.parse(
+                "https://mapy.cz/cyklisticka?planovani-trasy&rc=9mR.HxU17l9mw.Hx8m7L&rc=9hALBxXx-w&mrp=%7B%22c%22%3A121%7D"
+            )
+        )
+        assertEquals(
+            ParsedLocation.Directions(
+                "49.484556,16.644213",
+                "49.349952,16.852954",
+                TravelMode.WALKING
+            ),
+            MapyMapsParser.parse("https://mapy.cz/?rc=9mR.HxU17l9mw.Hx8m7L&rp_c=22")
+        )
+        assertEquals(
+            ParsedLocation.Directions(
+                "49.484556,16.644213",
+                "49.349952,16.852954",
+                TravelMode.TRANSIT
+            ),
+            MapyMapsParser.parse(
+                "https://mapy.com/?planovani-trasy&rc=9mR.HxU17l9mw.Hx8m7L&mrp=%7B%22c%22%3A191%7D"
+            )
+        )
+    }
+
+    @Test
+    fun `coor source preserves optional title label`() {
+        assertEquals(
+            ParsedLocation.Coordinates(50.0347469, 15.7709867, label = "Xella CZ"),
+            MapyMapsParser.parse("https://mapy.com/zakladni?source=coor&id=15.7709867,50.0347469&title=Xella+CZ")
+        )
     }
 }

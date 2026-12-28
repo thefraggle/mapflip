@@ -9,6 +9,7 @@ import de.goork.mapflip.parser.ParsedLocation
 import de.goork.mapflip.parser.TravelMode
 import de.goork.mapflip.parser.WazeMapsParser
 import de.goork.mapflip.parser.YandexMapsParser
+import de.goork.mapflip.parser.isValidLatLon
 import java.net.URI
 import java.net.URLEncoder
 
@@ -79,14 +80,25 @@ object NavigationIntentBuilder {
                 }
             }
             is ParsedLocation.Navigation -> {
-                val mode = when (location.mode) {
-                    TravelMode.WALKING -> "&mode=w"
-                    TravelMode.BICYCLING -> "&mode=b"
-                    TravelMode.TRANSIT -> "&mode=transit"
-                    TravelMode.DRIVING -> "&mode=d"
-                    null -> ""
+                if (location.waypoints.isNotEmpty()) {
+                    val travelModeParam = when (location.mode) {
+                        TravelMode.WALKING -> "&travelmode=walking"
+                        TravelMode.BICYCLING -> "&travelmode=bicycling"
+                        TravelMode.TRANSIT -> "&travelmode=transit"
+                        TravelMode.DRIVING -> "&travelmode=driving"
+                        null -> ""
+                    }
+                    "https://www.google.com/maps/dir/?api=1&destination=${encode(location.destination)}&waypoints=${encode(location.waypoints.joinToString("|"))}$travelModeParam"
+                } else {
+                    val mode = when (location.mode) {
+                        TravelMode.WALKING -> "&mode=w"
+                        TravelMode.BICYCLING -> "&mode=b"
+                        TravelMode.TRANSIT -> "&mode=transit"
+                        TravelMode.DRIVING -> "&mode=d"
+                        null -> ""
+                    }
+                    "google.navigation:q=${encode(location.destination)}$mode"
                 }
-                "google.navigation:q=${encode(location.destination)}$mode"
             }
             is ParsedLocation.Directions -> {
                 val mode = when (location.mode) {
@@ -96,7 +108,12 @@ object NavigationIntentBuilder {
                     TravelMode.DRIVING -> "&travelmode=driving"
                     null -> ""
                 }
-                "https://www.google.com/maps/dir/?api=1&origin=${encode(location.origin)}&destination=${encode(location.destination)}$mode"
+                val waypointsParam = if (location.waypoints.isNotEmpty()) {
+                    "&waypoints=${encode(location.waypoints.joinToString("|"))}"
+                } else {
+                    ""
+                }
+                "https://www.google.com/maps/dir/?api=1&origin=${encode(location.origin)}&destination=${encode(location.destination)}$waypointsParam$mode"
             }
             is ParsedLocation.WebFallback -> if (GoogleMapsParser.canParse(location.fallbackUrl)) {
                 location.fallbackUrl
@@ -205,10 +222,20 @@ object NavigationIntentBuilder {
 
     internal fun buildVelaUriString(location: ParsedLocation): String {
         val baseUrl = "https://maps.google.com"
-        fun directions(destination: String, origin: String? = null, mode: TravelMode? = null): String {
+        fun directions(
+            destination: String,
+            origin: String? = null,
+            mode: TravelMode? = null,
+            waypoints: List<String> = emptyList()
+        ): String {
             val originParam = origin?.let { "&origin=${encode(it)}" } ?: ""
+            val waypointsParam = if (waypoints.isNotEmpty()) {
+                "&waypoints=${encode(waypoints.joinToString("|"))}"
+            } else {
+                ""
+            }
             val modeParam = mode?.let { "&travelmode=${it.name.lowercase(java.util.Locale.ROOT)}" } ?: ""
-            return "$baseUrl/maps/dir/?api=1&destination=${encode(destination)}$originParam$modeParam"
+            return "$baseUrl/maps/dir/?api=1&destination=${encode(destination)}$originParam$waypointsParam$modeParam"
         }
         return when (location) {
             is ParsedLocation.Home -> baseUrl
@@ -221,8 +248,8 @@ object NavigationIntentBuilder {
                     "$baseUrl/?q=$coordinates"
                 }
             }
-            is ParsedLocation.Navigation -> directions(location.destination, mode = location.mode)
-            is ParsedLocation.Directions -> directions(location.destination, location.origin, location.mode)
+            is ParsedLocation.Navigation -> directions(location.destination, mode = location.mode, waypoints = location.waypoints)
+            is ParsedLocation.Directions -> directions(location.destination, location.origin, location.mode, location.waypoints)
             is ParsedLocation.WebFallback -> {
                 // Vela can resolve these URLs itself, including opaque Google short links.
                 val uri = runCatching { URI(location.fallbackUrl) }.getOrNull()
@@ -269,7 +296,8 @@ object NavigationIntentBuilder {
                     TravelMode.TRANSIT -> "public-transport"
                     TravelMode.DRIVING, null -> "drive"
                 }
-                "https://wego.here.com/directions/$modePart//${encode(location.destination)}"
+                val stopsPath = (location.waypoints + location.destination).joinToString("/") { encode(it) }
+                "https://wego.here.com/directions/$modePart//$stopsPath"
             }
             is ParsedLocation.Directions -> {
                 val modePart = when (location.mode) {
@@ -278,7 +306,9 @@ object NavigationIntentBuilder {
                     TravelMode.TRANSIT -> "public-transport"
                     TravelMode.DRIVING, null -> "drive"
                 }
-                "https://wego.here.com/directions/$modePart/${encode(location.origin)}/${encode(location.destination)}"
+                val stopsPath = (listOf(location.origin) + location.waypoints + location.destination)
+                    .joinToString("/") { encode(it) }
+                "https://wego.here.com/directions/$modePart/$stopsPath"
             }
             is ParsedLocation.WebFallback -> if (HereMapsParser.canParse(location.fallbackUrl)) {
                 location.fallbackUrl
@@ -316,7 +346,9 @@ object NavigationIntentBuilder {
                     TravelMode.TRANSIT -> "mt"
                     TravelMode.DRIVING, null -> "auto"
                 }
-                "yandexmaps://maps.yandex.ru/?rtext=~${encode(location.destination)}&rtt=$rtt"
+                val stops = (listOf("") + location.waypoints.map { encode(it) } + encode(location.destination))
+                    .joinToString("~")
+                "yandexmaps://maps.yandex.ru/?rtext=$stops&rtt=$rtt"
             }
             is ParsedLocation.Directions -> {
                 val rtt = when (location.mode) {
@@ -325,7 +357,9 @@ object NavigationIntentBuilder {
                     TravelMode.TRANSIT -> "mt"
                     TravelMode.DRIVING, null -> "auto"
                 }
-                "yandexmaps://maps.yandex.ru/?rtext=${encode(location.origin)}~${encode(location.destination)}&rtt=$rtt"
+                val stops = (listOf(encode(location.origin)) + location.waypoints.map { encode(it) } + encode(location.destination))
+                    .joinToString("~")
+                "yandexmaps://maps.yandex.ru/?rtext=$stops&rtt=$rtt"
             }
             is ParsedLocation.WebFallback -> if (YandexMapsParser.canParse(location.fallbackUrl)) {
                 location.fallbackUrl
@@ -501,14 +535,34 @@ object NavigationIntentBuilder {
                 }
             }
             is ParsedLocation.SearchQuery -> "geo:0,0?q=${encode(location.query)}"
-            is ParsedLocation.Navigation -> "geo:0,0?q=${encode(location.destination)}"
-            is ParsedLocation.Directions -> {
-                val origin = location.origin
-                val dest = location.destination
-                if (origin.isNotBlank()) {
-                    "https://mapy.cz/route?start=${encode(origin)}&end=${encode(dest)}"
+            is ParsedLocation.Navigation -> {
+                if (location.waypoints.isNotEmpty()) {
+                    buildMapyMultiStopRouteUrl(
+                        origin = null,
+                        destination = location.destination,
+                        waypoints = location.waypoints,
+                        mode = location.mode
+                    )
                 } else {
-                    "geo:0,0?q=${encode(dest)}"
+                    "geo:0,0?q=${encode(location.destination)}"
+                }
+            }
+            is ParsedLocation.Directions -> {
+                if (location.waypoints.isNotEmpty()) {
+                    buildMapyMultiStopRouteUrl(
+                        origin = location.origin.takeIf { it.isNotBlank() },
+                        destination = location.destination,
+                        waypoints = location.waypoints,
+                        mode = location.mode
+                    )
+                } else {
+                    val origin = location.origin
+                    val dest = location.destination
+                    if (origin.isNotBlank()) {
+                        "https://mapy.cz/route?start=${encode(origin)}&end=${encode(dest)}"
+                    } else {
+                        "geo:0,0?q=${encode(dest)}"
+                    }
                 }
             }
             is ParsedLocation.WebFallback -> location.fallbackUrl
@@ -567,6 +621,36 @@ object NavigationIntentBuilder {
             TargetNavigationApp.MAPY_CZ -> true
             else -> false
         }
+    }
+
+    private fun buildMapyMultiStopRouteUrl(
+        origin: String?,
+        destination: String,
+        waypoints: List<String>,
+        mode: TravelMode?
+    ): String {
+        val startPart = origin?.let { "start=${encode(toMapyLonLat(it))}&" } ?: ""
+        val endPart = "end=${encode(toMapyLonLat(destination))}"
+        val waypointsPart = "&waypoints=${encode(waypoints.joinToString(";") { toMapyLonLat(it) })}"
+        val routeTypePart = when (mode) {
+            TravelMode.WALKING -> "&routeType=foot_hiking"
+            TravelMode.BICYCLING -> "&routeType=bike_road"
+            TravelMode.DRIVING, TravelMode.TRANSIT -> "&routeType=car_fast"
+            null -> ""
+        }
+        return "https://mapy.com/fnc/v1/route?$startPart$endPart$waypointsPart$routeTypePart"
+    }
+
+    private fun toMapyLonLat(point: String): String {
+        val parts = point.split(',')
+        if (parts.size == 2) {
+            val lat = parts[0].trim().toDoubleOrNull()
+            val lon = parts[1].trim().toDoubleOrNull()
+            if (lat != null && lon != null && isValidLatLon(lat, lon)) {
+                return "${formatCoordCompact(lon)},${formatCoordCompact(lat)}"
+            }
+        }
+        return point.trim()
     }
 
     private fun formatCoord(value: Double): String {

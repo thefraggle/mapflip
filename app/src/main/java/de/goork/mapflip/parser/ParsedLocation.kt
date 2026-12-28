@@ -25,13 +25,15 @@ sealed class ParsedLocation {
 
     data class Navigation(
         val destination: String,
-        val mode: TravelMode? = null
+        val mode: TravelMode? = null,
+        val waypoints: List<String> = emptyList()
     ) : ParsedLocation()
 
     data class Directions(
         val origin: String,
         val destination: String,
-        val mode: TravelMode? = null
+        val mode: TravelMode? = null,
+        val waypoints: List<String> = emptyList()
     ) : ParsedLocation()
 
     data class WebFallback(
