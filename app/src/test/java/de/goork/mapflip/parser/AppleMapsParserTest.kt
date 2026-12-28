@@ -304,4 +304,16 @@ class AppleMapsParserTest {
         assertFalse(AppleMapsParser.canParse("https://maps.apple.evil.com/?q=Berlin"))
         assertFalse(AppleMapsParser.canParse("Meet at maps.apple.com tomorrow"))
     }
+
+    @Test
+    fun `parses sll coordinate parameter and detects shortlinks`() {
+        assertEquals(
+            "geo:48.858400,2.294500?q=48.858400,2.294500",
+            convert("https://maps.apple.com/?sll=48.8584,2.2945")
+        )
+        assertTrue(AppleMapsParser.isShortLink("https://maps.apple/p/abc123"))
+        assertTrue(AppleMapsParser.isShortLink("https://maps.apple.com/place?place-id=I63F028"))
+        assertFalse(AppleMapsParser.isShortLink("https://maps.apple.com/?ll=48.85,2.29"))
+        assertFalse(AppleMapsParser.isShortLink("https://maps.google.com/?q=Berlin"))
+    }
 }

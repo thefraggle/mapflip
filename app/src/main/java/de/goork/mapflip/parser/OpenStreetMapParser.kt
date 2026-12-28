@@ -70,12 +70,24 @@ object OpenStreetMapParser : MapUrlParser {
                 }
             }
 
-            // 1. Direct Marker coordinates (mlat=lat&mlon=lon)
-            val mlat = params["mlat"]?.toDoubleOrNull()
-            val mlon = params["mlon"]?.toDoubleOrNull()
+            // 1. Direct Marker coordinates (mlat=lat&mlon=lon, lat=lat&lon=lon, or marker=lat,lon)
+            val mlat = (params["mlat"] ?: params["lat"])?.toDoubleOrNull()
+            val mlon = (params["mlon"] ?: params["lon"])?.toDoubleOrNull()
             if (mlat != null && mlon != null && isValidLatLon(mlat, mlon)) {
                 val query = params["query"]
                 return ParsedLocation.Coordinates(mlat, mlon, label = query)
+            }
+
+            val marker = params["marker"]
+            if (!marker.isNullOrBlank()) {
+                val markerParts = marker.split(",")
+                if (markerParts.size == 2) {
+                    val lat = markerParts[0].trim().toDoubleOrNull()
+                    val lon = markerParts[1].trim().toDoubleOrNull()
+                    if (lat != null && lon != null && isValidLatLon(lat, lon)) {
+                        return ParsedLocation.Coordinates(lat, lon, label = params["query"])
+                    }
+                }
             }
 
             // 2. Query parameter
@@ -84,14 +96,17 @@ object OpenStreetMapParser : MapUrlParser {
                 return ParsedLocation.SearchQuery(query)
             }
 
-            // 3. Map fragment or parameter: #map=zoom/lat/lon or ?map=zoom/lat/lon
-            val fragment = uri.fragment ?: ""
-            val mapStr = if (fragment.startsWith("map=")) fragment.substring(4) else params["map"]
+            // 3. Map fragment or parameter: #map=zoom/lat/lon&layers=N or #layers=C&map=zoom/lat/lon
+            val rawFragment = uri.rawFragment ?: ""
+            val fragmentParams = parseQueryParams(rawFragment)
+            val mapStr = fragmentParams["map"]
+                ?: if (rawFragment.startsWith("map=", ignoreCase = true)) rawFragment.substring(4).substringBefore("&")
+                else params["map"]?.substringBefore("&")
             if (!mapStr.isNullOrBlank()) {
                 val parts = mapStr.split("/")
                 if (parts.size >= 3) {
                     val lat = parts[1].toDoubleOrNull()
-                    val lon = parts[2].toDoubleOrNull()
+                    val lon = parts[2].substringBefore("&").toDoubleOrNull()
                     if (lat != null && lon != null && isValidLatLon(lat, lon)) {
                         return ParsedLocation.Coordinates(lat, lon, label = null)
                     }

@@ -85,8 +85,8 @@ object AppleMapsParser : MapUrlParser {
                 return ParsedLocation.SearchQuery(saddr)
             }
 
-            // 4. Coordinates (ll, pt, coordinate, center)
-            val rawCoords = params["ll"] ?: params["pt"] ?: params["coordinate"] ?: params["center"]
+            // 4. Coordinates (ll, pt, coordinate, center, sll)
+            val rawCoords = params["ll"] ?: params["pt"] ?: params["coordinate"] ?: params["center"] ?: params["sll"]
             val coords = rawCoords?.replace(" ", "")
             if (!coords.isNullOrBlank()) {
                 val parts = coords.split(",")
@@ -121,6 +121,12 @@ object AppleMapsParser : MapUrlParser {
         } catch (_: Exception) {
             ParsedLocation.WebFallback(normalizedUrl)
         }
+    }
+
+    fun isShortLink(url: String): Boolean {
+        val extracted = extractUrl(url) ?: url.trim()
+        if (!canParse(extracted)) return false
+        return parse(extracted) is ParsedLocation.WebFallback
     }
 
     private fun normalizeUrl(url: String): String {

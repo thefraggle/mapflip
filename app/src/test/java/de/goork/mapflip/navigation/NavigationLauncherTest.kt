@@ -636,4 +636,38 @@ class NavigationLauncherTest {
         assertEquals(true, callbackResult?.launched)
         assertEquals("org.mozilla.firefox", system.startedIntents.single().`package`)
     }
+
+    @Test
+    fun `redirectAsync resolves Apple Maps shortlinks before browser fallback`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.GOOGLE_MAPS)
+        }
+        val system = FakeSystemLauncherPort(installedApps = setOf(TargetNavigationApp.GOOGLE_MAPS))
+        var resolverCalls = 0
+        var callbackResult: NavigationLauncher.LaunchResult? = null
+
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = {
+                resolverCalls++
+                "https://maps.apple.com/?ll=48.8584,2.2945&q=Eiffel+Tower"
+            },
+            isShortLinkResolutionSupported = true,
+            dispatchAsync = { work, onResult -> onResult(work()) },
+            trackEvent = { _, _ -> }
+        )
+
+        launcher.redirectAsync(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.apple/p/abc123"),
+            isShareSheet = false
+        ) { callbackResult = it }
+
+        assertEquals(1, resolverCalls)
+        assertEquals(true, callbackResult?.launched)
+        val launched = system.startedIntents.single()
+        assertEquals("geo:48.858400,2.294500?q=Eiffel+Tower", launched.dataString)
+        assertEquals(TargetNavigationApp.GOOGLE_MAPS.packageName, launched.`package`)
+    }
 }

@@ -3,10 +3,12 @@ package de.goork.mapflip.parser
 import java.net.HttpURLConnection
 import java.net.URI
 import java.net.URL
+import java.net.URLEncoder
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
+import java.util.regex.Pattern
 
 /**
  * Play Store flavor short-link resolver.
@@ -31,8 +33,30 @@ object GoogleMapsShortLinkResolver {
     private const val USER_AGENT =
         "Mozilla/5.0 (Linux; Android 16; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
 
+    private const val MAX_HTML_BYTES = 32 * 1024
+    private val META_LAT_PATTERN = Pattern.compile(
+        """<meta[^>]+(?:property|name)=["']place:location:latitude["'][^>]+content=["']([^"']+)["']""",
+        Pattern.CASE_INSENSITIVE
+    )
+    private val META_LON_PATTERN = Pattern.compile(
+        """<meta[^>]+(?:property|name)=["']place:location:longitude["'][^>]+content=["']([^"']+)["']""",
+        Pattern.CASE_INSENSITIVE
+    )
+    private val META_OG_TITLE_PATTERN = Pattern.compile(
+        """<meta[^>]+(?:property|name)=["']og:title["'][^>]+content=["']([^"']+)["']""",
+        Pattern.CASE_INSENSITIVE
+    )
+
+    private enum class Ecosystem { GOOGLE, APPLE, MAPY }
+
+    fun isResolvableShortLink(url: String): Boolean {
+        return GoogleMapsParser.isShortLink(url) ||
+            AppleMapsParser.isShortLink(url) ||
+            MapyMapsParser.isShortLink(url)
+    }
+
     fun resolve(url: String): String? {
-        if (!GoogleMapsParser.isShortLink(url)) return null
+        if (!isResolvableShortLink(url)) return null
         val startUrl = normalizeShortLinkUrl(url) ?: return null
 
         val latch = CountDownLatch(1)
@@ -67,6 +91,16 @@ object GoogleMapsShortLinkResolver {
         return withHttps.replace(" ", "%20")
     }
 
+    private fun detectEcosystem(host: String?): Ecosystem? {
+        val lower = host?.lowercase(Locale.ROOT) ?: return null
+        return when {
+            isAllowedRedirectHost(lower) -> Ecosystem.GOOGLE
+            isAllowedAppleHost(lower) -> Ecosystem.APPLE
+            isAllowedMapyHost(lower) -> Ecosystem.MAPY
+            else -> null
+        }
+    }
+
     internal fun isAllowedRedirectHost(host: String?): Boolean {
         val lower = host?.lowercase(Locale.ROOT) ?: return false
         return lower == "goo.gl" ||
@@ -75,17 +109,42 @@ object GoogleMapsShortLinkResolver {
             lower.endsWith(".google.com")
     }
 
+    private fun isAllowedAppleHost(host: String): Boolean {
+        return host == "maps.apple" ||
+            host == "maps.apple.com" ||
+            host == "www.maps.apple.com" ||
+            host == "beta.maps.apple.com"
+    }
+
+    private fun isAllowedMapyHost(host: String): Boolean {
+        return host == "mapy.cz" ||
+            host.endsWith(".mapy.cz") ||
+            host == "mapy.com" ||
+            host.endsWith(".mapy.com")
+    }
+
+    private fun isHostAllowedForEcosystem(host: String?, ecosystem: Ecosystem): Boolean {
+        val lower = host?.lowercase(Locale.ROOT) ?: return false
+        return when (ecosystem) {
+            Ecosystem.GOOGLE -> isAllowedRedirectHost(lower)
+            Ecosystem.APPLE -> isAllowedAppleHost(lower)
+            Ecosystem.MAPY -> isAllowedMapyHost(lower)
+        }
+    }
+
     internal fun followRedirects(
         startUrl: String,
         openConnection: (String) -> HttpURLConnection? = { target ->
             URL(target).openConnection() as? HttpURLConnection
         }
     ): String? {
+        val startUri = runCatching { URI(startUrl) }.getOrNull() ?: return null
+        val ecosystem = detectEcosystem(startUri.host) ?: return null
         var currentUrl = startUrl
         repeat(MAX_REDIRECTS) {
             val currentUri = runCatching { URI(currentUrl) }.getOrNull() ?: return null
             if (currentUri.scheme?.lowercase(Locale.ROOT) != "https") return null
-            if (!isAllowedRedirectHost(currentUri.host)) return null
+            if (!isHostAllowedForEcosystem(currentUri.host, ecosystem)) return null
 
             val connection = try {
                 openConnection(currentUrl) ?: return null
@@ -105,11 +164,11 @@ object GoogleMapsShortLinkResolver {
                 if (responseCode in 300..399 && !location.isNullOrBlank()) {
                     val nextUrl = URL(URL(currentUrl), location)
                     if (nextUrl.protocol.lowercase(Locale.ROOT) != "https") return null
-                    if (!isAllowedRedirectHost(nextUrl.host)) return null
+                    if (!isHostAllowedForEcosystem(nextUrl.host, ecosystem)) return null
                     val nextUrlString = nextUrl.toString()
 
                     // Early exit: Location header already contains a parseable map destination,
-                    // so we do not need to fetch the heavy Google Maps HTML page.
+                    // so we do not need to fetch the heavy Maps HTML page.
                     val reparsed = UniversalMapParser.resolve(nextUrlString)
                     if (reparsed.isSupported && reparsed.location !is ParsedLocation.WebFallback) {
                         return nextUrlString
@@ -119,7 +178,18 @@ object GoogleMapsShortLinkResolver {
                     return@repeat
                 }
                 val finalUrl = connection.url.toString()
-                return if (responseCode in 200..299 && finalUrl != startUrl) finalUrl else null
+                if (responseCode in 200..299) {
+                    if (ecosystem == Ecosystem.APPLE) {
+                        val reparsedFinal = UniversalMapParser.resolve(finalUrl)
+                        if (reparsedFinal.isSupported && reparsedFinal.location !is ParsedLocation.WebFallback) {
+                            return finalUrl
+                        }
+                        val extractedAppleUrl = extractAppleMetaUrl(connection)
+                        if (extractedAppleUrl != null) return extractedAppleUrl
+                    }
+                    return if (finalUrl != startUrl) finalUrl else null
+                }
+                return null
             } catch (_: Exception) {
                 return null
             } finally {
@@ -127,5 +197,42 @@ object GoogleMapsShortLinkResolver {
             }
         }
         return null
+    }
+
+    private fun extractAppleMetaUrl(connection: HttpURLConnection): String? {
+        val html = try {
+            val buf = ByteArray(MAX_HTML_BYTES)
+            val stream = connection.inputStream
+            var total = 0
+            while (total < MAX_HTML_BYTES) {
+                val n = stream.read(buf, total, MAX_HTML_BYTES - total)
+                if (n <= 0) break
+                total += n
+            }
+            String(buf, 0, total, Charsets.UTF_8)
+        } catch (_: Exception) {
+            return null
+        }
+        if (html.isBlank()) return null
+
+        val latMatch = META_LAT_PATTERN.matcher(html)
+        val lonMatch = META_LON_PATTERN.matcher(html)
+        if (!latMatch.find() || !lonMatch.find()) return null
+
+        val latStr = latMatch.group(1)?.trim() ?: return null
+        val lonStr = lonMatch.group(1)?.trim() ?: return null
+        val lat = latStr.toDoubleOrNull() ?: return null
+        val lon = lonStr.toDoubleOrNull() ?: return null
+        if (!isValidLatLon(lat, lon)) return null
+
+        val rawTitle = META_OG_TITLE_PATTERN.matcher(html).let {
+            if (it.find()) it.group(1)?.trim() else null
+        }?.takeIf { it.isNotEmpty() && !it.equals("Apple Maps", ignoreCase = true) }
+
+        return if (rawTitle != null) {
+            "https://maps.apple.com/?ll=$latStr,$lonStr&q=${URLEncoder.encode(rawTitle, "UTF-8")}"
+        } else {
+            "https://maps.apple.com/?ll=$latStr,$lonStr"
+        }
     }
 }

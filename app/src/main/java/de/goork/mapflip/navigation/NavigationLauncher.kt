@@ -14,8 +14,10 @@ import android.widget.Toast
 import de.goork.mapflip.RedirectActivity
 import de.goork.mapflip.analytics.Analytics
 import de.goork.mapflip.data.PreferencesRepository
+import de.goork.mapflip.parser.AppleMapsParser
 import de.goork.mapflip.parser.GoogleMapsParser
 import de.goork.mapflip.parser.GoogleMapsShortLinkResolver
+import de.goork.mapflip.parser.MapyMapsParser
 import de.goork.mapflip.parser.ParsedLocation
 import de.goork.mapflip.parser.UniversalMapParser
 import de.goork.mapflip.ui.Strings
@@ -395,7 +397,10 @@ class NavigationLauncher internal constructor(
     ): String? {
         if (!isShortLinkResolutionSupported) return null
         if (location !is ParsedLocation.WebFallback) return null
-        if (!GoogleMapsParser.isShortLink(location.fallbackUrl)) return null
+        val isResolvableShortLink = GoogleMapsParser.isShortLink(location.fallbackUrl) ||
+            AppleMapsParser.isShortLink(location.fallbackUrl) ||
+            MapyMapsParser.isShortLink(location.fallbackUrl)
+        if (!isResolvableShortLink) return null
         if (NavigationIntentBuilder.canTargetResolveWebFallbackNatively(effectiveTargetApp, location.fallbackUrl)) {
             return null
         }

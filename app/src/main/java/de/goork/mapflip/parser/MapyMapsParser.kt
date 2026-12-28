@@ -64,6 +64,12 @@ object MapyMapsParser : MapUrlParser {
         } catch (_: Exception) { fallback }
     }
 
+    fun isShortLink(url: String): Boolean {
+        val extracted = extractUrl(url) ?: url.trim()
+        if (!canParse(extracted)) return false
+        return parse(extracted) is ParsedLocation.WebFallback
+    }
+
     private fun coordinates(value: String?): ParsedLocation.Coordinates? {
         val parts = value?.split(',') ?: return null
         if (parts.size != 2) return null

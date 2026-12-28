@@ -126,4 +126,34 @@ class OsmMapsParserTest {
         assertEquals(52.52, coords.latitude, 0.001)
         assertEquals(13.405, coords.longitude, 0.001)
     }
+
+    @Test
+    fun `parse converts map fragment with layers suffix or leading layers param`() {
+        val trailingLayers = OpenStreetMapParser.parse("https://www.openstreetmap.org/#map=17/52.51627/13.37770&layers=N")
+        assertTrue(trailingLayers is ParsedLocation.Coordinates)
+        val c1 = trailingLayers as ParsedLocation.Coordinates
+        assertEquals(52.51627, c1.latitude, 0.0001)
+        assertEquals(13.37770, c1.longitude, 0.0001)
+
+        val leadingLayers = OpenStreetMapParser.parse("https://www.openstreetmap.org/#layers=C&map=16/48.8584/2.2945")
+        assertTrue(leadingLayers is ParsedLocation.Coordinates)
+        val c2 = leadingLayers as ParsedLocation.Coordinates
+        assertEquals(48.8584, c2.latitude, 0.0001)
+        assertEquals(2.2945, c2.longitude, 0.0001)
+    }
+
+    @Test
+    fun `parse converts lat lon query parameters and embed marker parameter`() {
+        val latLon = OpenStreetMapParser.parse("https://www.openstreetmap.org/?lat=52.5200&lon=13.4050&zoom=15")
+        assertTrue(latLon is ParsedLocation.Coordinates)
+        val c1 = latLon as ParsedLocation.Coordinates
+        assertEquals(52.5200, c1.latitude, 0.0001)
+        assertEquals(13.4050, c1.longitude, 0.0001)
+
+        val marker = OpenStreetMapParser.parse("https://www.openstreetmap.org/export/embed.html?bbox=13.37,52.51,13.38,52.52&layer=mapnik&marker=52.51627,13.37770")
+        assertTrue(marker is ParsedLocation.Coordinates)
+        val c2 = marker as ParsedLocation.Coordinates
+        assertEquals(52.51627, c2.latitude, 0.0001)
+        assertEquals(13.37770, c2.longitude, 0.0001)
+    }
 }

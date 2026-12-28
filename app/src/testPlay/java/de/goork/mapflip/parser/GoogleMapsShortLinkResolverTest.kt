@@ -89,10 +89,76 @@ class GoogleMapsShortLinkResolverTest {
         assertNull(foreignTarget)
     }
 
+    @Test
+    fun `resolves Apple Maps shortlinks via 302 Location or 200 OK HTML metadata`() {
+        val applePlaceTarget = "https://maps.apple.com/place?coordinate=48.8584,2.2945&name=Eiffel+Tower"
+        val resolved302 = GoogleMapsShortLinkResolver.followRedirects(
+            startUrl = "https://maps.apple/p/abc123",
+            openConnection = { url ->
+                FakeHttpURLConnection(
+                    url = URL(url),
+                    statusCode = 302,
+                    locationHeader = applePlaceTarget
+                )
+            }
+        )
+        assertEquals(applePlaceTarget, resolved302)
+
+        val html200 = """
+            <html><head>
+            <meta property="place:location:latitude" content="52.51627">
+            <meta property="place:location:longitude" content="13.37770">
+            <meta property="og:title" content="Brandenburger Tor">
+            </head></html>
+        """.trimIndent()
+        val resolved200 = GoogleMapsShortLinkResolver.followRedirects(
+            startUrl = "https://maps.apple/p/abc123",
+            openConnection = { url ->
+                FakeHttpURLConnection(
+                    url = URL(url),
+                    statusCode = 200,
+                    locationHeader = null,
+                    body = html200
+                )
+            }
+        )
+        assertEquals("https://maps.apple.com/?ll=52.51627,13.37770&q=Brandenburger+Tor", resolved200)
+    }
+
+    @Test
+    fun `resolves Mapy shortlinks via 302 and enforces strict per-ecosystem host isolation`() {
+        val mapyTarget = "https://mapy.com/zakladni?x=14.42076&y=50.08804&z=15"
+        val resolvedMapy = GoogleMapsShortLinkResolver.followRedirects(
+            startUrl = "https://mapy.cz/s/fuzebakova",
+            openConnection = { url ->
+                FakeHttpURLConnection(
+                    url = URL(url),
+                    statusCode = 302,
+                    locationHeader = mapyTarget
+                )
+            }
+        )
+        assertEquals(mapyTarget, resolvedMapy)
+
+        // Cross-ecosystem redirect (Apple -> Google) must be rejected
+        val crossEcosystem = GoogleMapsShortLinkResolver.followRedirects(
+            startUrl = "https://maps.apple/p/abc",
+            openConnection = { url ->
+                FakeHttpURLConnection(
+                    url = URL(url),
+                    statusCode = 302,
+                    locationHeader = "https://www.google.com/maps?q=48.8584,2.2945"
+                )
+            }
+        )
+        assertNull(crossEcosystem)
+    }
+
     private class FakeHttpURLConnection(
         url: URL,
         private val statusCode: Int,
-        private val locationHeader: String?
+        private val locationHeader: String?,
+        private val body: String = ""
     ) : HttpURLConnection(url) {
         override fun connect() {}
         override fun disconnect() {}
@@ -100,6 +166,6 @@ class GoogleMapsShortLinkResolverTest {
         override fun getResponseCode(): Int = statusCode
         override fun getHeaderField(name: String?): String? =
             if (name.equals("Location", ignoreCase = true)) locationHeader else null
-        override fun getInputStream(): InputStream = ByteArrayInputStream(ByteArray(0))
+        override fun getInputStream(): InputStream = ByteArrayInputStream(body.toByteArray(Charsets.UTF_8))
     }
 }
