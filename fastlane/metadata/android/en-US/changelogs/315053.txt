@@ -1,0 +1,2 @@
+• Mapy Short-Link & Fallback Routing: Foreign short links (Google Maps, Apple Maps) now resolve properly or fall back cleanly to the default browser when Mapy.cz is selected as target app
+• Mapy 2-Point Routes: Origin and destination coordinates without intermediate waypoints are now properly converted to lon,lat order for mapy.cz/route

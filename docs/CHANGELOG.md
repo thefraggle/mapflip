@@ -1,3 +1,7 @@
+## 1.5.11
+- Mapy-Kurzlink- & Fallback-Schutz: Fremde Kurzlinks (Google Maps, Apple Maps) werden bei Ziel-App Mapy.cz nun zuverlässig vorab aufgelöst bzw. sauber im Standard-Browser geöffnet statt ungeprüft an Mapy übergeben
+- Mapy-2-Punkt-Routen: Start- und Zielkoordinaten ohne Zwischenstopps werden für `mapy.cz/route` nun korrekt in `lon,lat`-Reihenfolge konvertiert
+
 ## 1.5.10
 - Mapy-Routen & Zwischenstopps: Dekodiert kodierte Mapy-Routen (`rc=`) samt Fortbewegungsart (`mrp`/`rp_c`) und übergibt Zwischenstopps an Google Maps, Vela, HERE WeGo, Yandex Maps und Mapy.cz
 - Mapy-Place-ID-Auflösung: Löst `mapy.com`-/`mapy.cz`-Ortslinks (`?source=...&id=...`) und POI-Kurzlinks per HTTPS in exakte Koordinaten und Ortsnamen auf

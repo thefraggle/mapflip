@@ -1,3 +1,7 @@
+## 1.5.11
+- Mapy Short-Link & Fallback Routing: Foreign short links (Google Maps, Apple Maps) now resolve properly or fall back cleanly to the default browser when Mapy.cz is selected as target app
+- Mapy 2-Point Routes: Origin and destination coordinates without intermediate waypoints are now properly converted to `lon,lat` order for `mapy.cz/route`
+
 ## 1.5.10
 - Mapy Routes & Multistop Waypoints: Decodes Mapy `rc=` planner routes and travel modes (`mrp`/`rp_c`), preserving intermediate waypoints for Google Maps, Vela, HERE WeGo, Yandex Maps, and Mapy.cz
 - Mapy Place-ID Resolution: Resolves `mapy.com`/`mapy.cz` place-ID links (`?source=...&id=...`) and POI short links via HTTPS into exact coordinates and place names

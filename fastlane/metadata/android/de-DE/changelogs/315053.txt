@@ -1,0 +1,2 @@
+• Mapy-Kurzlink- & Fallback-Schutz: Fremde Kurzlinks (Google Maps, Apple Maps) werden bei Ziel-App Mapy.cz nun zuverlässig aufgelöst bzw. sauber im Standard-Browser geöffnet
+• Mapy-2-Punkt-Routen: Start- und Zielkoordinaten ohne Zwischenstopps werden für mapy.cz/route nun korrekt in lon,lat-Reihenfolge übergeben
