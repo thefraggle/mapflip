@@ -4,6 +4,7 @@ import de.goork.mapflip.parser.ParsedLocation
 import de.goork.mapflip.parser.TravelMode
 import de.goork.mapflip.ui.Strings
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -417,8 +418,67 @@ class NavigationIntentBuilderTest {
         val dirs = ParsedLocation.Directions(origin = "Prague", destination = "Brno")
         assertEquals("https://mapy.cz/route?start=Prague&end=Brno", NavigationIntentBuilder.buildMapyCzUriString(dirs))
 
+        val coordDirs = ParsedLocation.Directions(origin = "50.0878,14.4205", destination = "49.1951,16.6068")
+        assertEquals(
+            "https://mapy.cz/route?start=14.4205%2C50.0878&end=16.6068%2C49.1951",
+            NavigationIntentBuilder.buildMapyCzUriString(coordDirs)
+        )
+
+        val mixedDirs = ParsedLocation.Directions(origin = "50.0878,14.4205", destination = "Brno")
+        assertEquals(
+            "https://mapy.cz/route?start=14.4205%2C50.0878&end=Brno",
+            NavigationIntentBuilder.buildMapyCzUriString(mixedDirs)
+        )
+
+        val emptyOriginDirs = ParsedLocation.Directions(origin = "", destination = "50.0878,14.4205")
+        assertEquals(
+            "geo:0,0?q=50.0878%2C14.4205",
+            NavigationIntentBuilder.buildMapyCzUriString(emptyOriginDirs)
+        )
+
         val home = ParsedLocation.Home
         assertEquals("https://mapy.cz", NavigationIntentBuilder.buildMapyCzUriString(home))
+    }
+
+    @Test
+    fun `canTargetResolveWebFallbackNatively checks Mapy host ownership for MAPY_CZ`() {
+        assertTrue(
+            NavigationIntentBuilder.canTargetResolveWebFallbackNatively(
+                TargetNavigationApp.MAPY_CZ,
+                "https://mapy.com/s/abc123"
+            )
+        )
+        assertTrue(
+            NavigationIntentBuilder.canTargetResolveWebFallbackNatively(
+                TargetNavigationApp.MAPY_CZ,
+                "https://mapy.cz/s/abc123"
+            )
+        )
+        assertTrue(
+            NavigationIntentBuilder.canTargetResolveWebFallbackNatively(
+                TargetNavigationApp.MAPY_CZ,
+                "https://en.mapy.cz/?source=firm&id=123"
+            )
+        )
+
+        assertFalse(
+            NavigationIntentBuilder.canTargetResolveWebFallbackNatively(
+                TargetNavigationApp.MAPY_CZ,
+                "https://maps.app.goo.gl/xyz123"
+            )
+        )
+        assertFalse(
+            NavigationIntentBuilder.canTargetResolveWebFallbackNatively(
+                TargetNavigationApp.MAPY_CZ,
+                "https://maps.apple/p/abc123"
+            )
+        )
+        assertFalse(
+            NavigationIntentBuilder.canTargetResolveWebFallbackNatively(
+                TargetNavigationApp.MAPY_CZ,
+                "https://example.com/map"
+            )
+        )
     }
 
     @Test

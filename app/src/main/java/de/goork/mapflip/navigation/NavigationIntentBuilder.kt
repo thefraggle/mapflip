@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import de.goork.mapflip.parser.GoogleMapsParser
 import de.goork.mapflip.parser.HereMapsParser
+import de.goork.mapflip.parser.MapyMapsParser
 import de.goork.mapflip.parser.ParsedLocation
 import de.goork.mapflip.parser.TravelMode
 import de.goork.mapflip.parser.WazeMapsParser
@@ -559,7 +560,7 @@ object NavigationIntentBuilder {
                     val origin = location.origin
                     val dest = location.destination
                     if (origin.isNotBlank()) {
-                        "https://mapy.cz/route?start=${encode(origin)}&end=${encode(dest)}"
+                        "https://mapy.cz/route?start=${encode(toMapyLonLat(origin))}&end=${encode(toMapyLonLat(dest))}"
                     } else {
                         "geo:0,0?q=${encode(dest)}"
                     }
@@ -618,7 +619,7 @@ object NavigationIntentBuilder {
             TargetNavigationApp.WAZE -> WazeMapsParser.canParse(fallbackUrl)
             TargetNavigationApp.HERE_WEGO -> HereMapsParser.canParse(fallbackUrl)
             TargetNavigationApp.YANDEX_MAPS -> YandexMapsParser.canParse(fallbackUrl)
-            TargetNavigationApp.MAPY_CZ -> true
+            TargetNavigationApp.MAPY_CZ -> MapyMapsParser.canParse(fallbackUrl)
             else -> false
         }
     }

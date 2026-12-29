@@ -160,12 +160,24 @@ class NavigationLauncherTest {
     }
 
     @Test
-    fun `redirect to Mapy Cz pins package even for mapy com and Google short WebFallback URLs`() {
+    fun `redirect passes native Mapy short links directly to Mapy Cz and unresolved foreign short links to browser`() {
         val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
             setTargetApp(TargetNavigationApp.MAPY_CZ)
         }
-        val system = FakeSystemLauncherPort(installedApps = setOf(TargetNavigationApp.MAPY_CZ))
-        val launcher = NavigationLauncher(repo, system) { _, _ -> }
+        val system = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.MAPY_CZ),
+            defaultBrowserPackage = "org.mozilla.firefox"
+        )
+        var resolverCalls = 0
+        val events = mutableListOf<Pair<String, Map<String, Any>>>()
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = {
+                resolverCalls++
+                null
+            }
+        ) { name, props -> events.add(name to props) }
 
         val mapyComShort = launcher.redirect(
             rawInput = null,
@@ -174,6 +186,17 @@ class NavigationLauncherTest {
         )
         assertTrue(mapyComShort.launched)
         assertEquals(TargetNavigationApp.MAPY_CZ.packageName, system.startedIntents.last().`package`)
+        assertEquals("https://mapy.com/s/abc123", system.startedIntents.last().dataString)
+
+        val mapyCzShort = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://mapy.cz/s/abc123"),
+            isShareSheet = false
+        )
+        assertTrue(mapyCzShort.launched)
+        assertEquals(TargetNavigationApp.MAPY_CZ.packageName, system.startedIntents.last().`package`)
+        assertEquals("https://mapy.cz/s/abc123", system.startedIntents.last().dataString)
+        assertEquals(0, resolverCalls)
 
         val gooGlShort = launcher.redirect(
             rawInput = null,
@@ -181,7 +204,10 @@ class NavigationLauncherTest {
             isShareSheet = false
         )
         assertTrue(gooGlShort.launched)
-        assertEquals(TargetNavigationApp.MAPY_CZ.packageName, system.startedIntents.last().`package`)
+        assertEquals(1, resolverCalls)
+        assertEquals("org.mozilla.firefox", system.startedIntents.last().`package`)
+        assertEquals("https://maps.app.goo.gl/xyz", system.startedIntents.last().dataString)
+        assertTrue(events.any { it.first == "redirect_fallback" && it.second["reason"] == "web_fallback_browser" })
     }
 
     @Test
@@ -348,7 +374,7 @@ class NavigationLauncherTest {
     }
 
     @Test
-    fun `redirect fallback for Mapy Cz on foreign short link skips geo chooser and opens browser`() {
+    fun `redirect fallback for Mapy Cz on native WebFallback ActivityNotFoundException skips geo chooser and opens browser`() {
         val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
             setTargetApp(TargetNavigationApp.MAPY_CZ)
         }
@@ -362,15 +388,59 @@ class NavigationLauncherTest {
 
         val result = launcher.redirect(
             rawInput = null,
-            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            incomingUri = Uri.parse("https://mapy.com/s/abc123"),
             isShareSheet = false
         )
 
         assertTrue(result.launched)
         assertEquals(1, system.startedIntents.size)
         val launched = system.startedIntents.single()
-        assertEquals("https://maps.app.goo.gl/xyz123", launched.dataString)
+        assertEquals("https://mapy.com/s/abc123", launched.dataString)
         assertEquals("org.mozilla.firefox", launched.`package`)
+    }
+
+    @Test
+    fun `redirect resolves foreign Google and Apple short links when target is Mapy Cz`() {
+        val repo = PreferencesRepository.createForTesting(InMemorySharedPreferences()).apply {
+            setTargetApp(TargetNavigationApp.MAPY_CZ)
+        }
+        val system = FakeSystemLauncherPort(
+            installedApps = setOf(TargetNavigationApp.MAPY_CZ),
+            defaultBrowserPackage = "org.mozilla.firefox"
+        )
+        var resolverCalls = 0
+        val launcher = NavigationLauncher(
+            repository = repo,
+            system = system,
+            resolveShortLink = { url ->
+                resolverCalls++
+                when (url) {
+                    "https://maps.app.goo.gl/xyz123" -> "https://maps.google.com/?q=50.0878,14.4205"
+                    "https://maps.apple/p/abc123" -> "https://maps.apple.com/?ll=50.0878,14.4205&q=Prague"
+                    else -> null
+                }
+            }
+        ) { _, _ -> }
+
+        val googleResult = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.app.goo.gl/xyz123"),
+            isShareSheet = false
+        )
+        assertTrue(googleResult.launched)
+        assertEquals(1, resolverCalls)
+        assertEquals(TargetNavigationApp.MAPY_CZ.packageName, system.startedIntents.last().`package`)
+        assertEquals("geo:50.087800,14.420500?q=50.087800,14.420500", system.startedIntents.last().dataString)
+
+        val appleResult = launcher.redirect(
+            rawInput = null,
+            incomingUri = Uri.parse("https://maps.apple/p/abc123"),
+            isShareSheet = false
+        )
+        assertTrue(appleResult.launched)
+        assertEquals(2, resolverCalls)
+        assertEquals(TargetNavigationApp.MAPY_CZ.packageName, system.startedIntents.last().`package`)
+        assertEquals("geo:50.087800,14.420500?q=Prague", system.startedIntents.last().dataString)
     }
 
     @Test

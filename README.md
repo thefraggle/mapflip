@@ -56,7 +56,7 @@ Set it up once, and it works invisibly in the background.
   - **Sygic**
   - **Locus Map / Locus Map Pro**
   - **System App Picker** (Always ask)
-- 🚗 **Travel Mode & Waypoint Preservation** – Preserves driving, walking, cycling, and public transit modes as well as intermediate route waypoints into compatible destination intents.
+- 🚗 **Travel Mode & Waypoint Preservation** – Preserves driving, walking, cycling, and public transit modes as well as 2-point and multistop route coordinates into compatible destination intents.
 - 📲 **Android 12+ Setup Guide** – Interactive step-by-step guide (`SetupGuideBottomSheet`) with real-time link verification status.
 - 📋 **Smart Clipboard Banner** – Detects map links copied to your clipboard on app open for quick 1-tap launching.
 - 🧪 **Interactive Link Tester** – Test map URLs, convert target URIs, copy, or share without leaving the app.
@@ -64,7 +64,7 @@ Set it up once, and it works invisibly in the background.
 - 🎨 **Android 13+ Integration** – Material You dynamic monochrome themed icon and native per-app language settings.
 - 🔒 **Privacy-First Architecture**:
   - **FOSS Flavor**: 100% offline, zero internet permission in manifest (`android.permission.INTERNET` not declared), zero tracking, zero ads.
-  - **Play Flavor**: Minimal anonymous telemetry via self-hosted Aptabase (app version, OS, event names; zero personal data or location coordinates) and on-demand resolution of opaque Google Maps, Apple Maps (`maps.apple/p/...`), and Mapy (`mapy.cz/s/...`, place IDs) share links before handing off to non-Google navigation apps.
+  - **Play Flavor**: Minimal anonymous telemetry via self-hosted Aptabase (app version, OS, event names; zero personal data or location coordinates) and on-demand resolution of opaque Google Maps, Apple Maps (`maps.apple/p/...`), and Mapy (`mapy.cz/s/...`, `mapy.com/s/...`, place IDs) share links whenever the selected target app cannot resolve them natively.
 - 🌍 **26 Languages + Auto (RTL supported)** – English, German, Spanish, French, Italian, Japanese, Dutch, Danish, Norwegian, Polish, Portuguese (Brazil & Portugal), Swedish, Turkish, Korean, Simplified Chinese, Traditional Chinese, Arabic (RTL), Russian, Indonesian, Czech, Slovak, Finnish, Ukrainian, Hungarian, and Greek.
 
 ---
