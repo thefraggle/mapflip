@@ -1,3 +1,8 @@
+## 1.5.10
+- Mapy Routes & Multistop Waypoints: Decodes Mapy `rc=` planner routes and travel modes (`mrp`/`rp_c`), preserving intermediate waypoints for Google Maps, Vela, HERE WeGo, Yandex Maps, and Mapy.cz
+- Mapy Place-ID Resolution: Resolves `mapy.com`/`mapy.cz` place-ID links (`?source=...&id=...`) and POI short links via HTTPS into exact coordinates and place names
+- Strict Offline Build Isolation: `rc=` route and waypoint decoding runs 100% offline in the FOSS flavor without `INTERNET` permission (inspired by @brozkeff)
+
 ## 1.5.9
 - Expanded Short-Link Resolution: Opaque Apple Maps (`maps.apple/p/...`, `/place`) and Mapy (`mapy.cz/s/...`, `mapy.com/s/...`) share links are now resolved asynchronously via HTTPS with strict per-ecosystem host isolation alongside Google Maps short links
 - OpenStreetMap & Apple Maps Parsing: Added support for `#map=...&layers=...` hash fragments, `?lat=&lon=` and `?marker=` parameters on OpenStreetMap, and `?sll=` coordinates on Apple Maps

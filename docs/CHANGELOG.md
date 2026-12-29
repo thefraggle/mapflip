@@ -1,3 +1,8 @@
+## 1.5.10
+- Mapy-Routen & Zwischenstopps: Dekodiert kodierte Mapy-Routen (`rc=`) samt Fortbewegungsart (`mrp`/`rp_c`) und übergibt Zwischenstopps an Google Maps, Vela, HERE WeGo, Yandex Maps und Mapy.cz
+- Mapy-Place-ID-Auflösung: Löst `mapy.com`-/`mapy.cz`-Ortslinks (`?source=...&id=...`) und POI-Kurzlinks per HTTPS in exakte Koordinaten und Ortsnamen auf
+- Strikte Offline-Variante: Die `rc=`-Routen- und Zwischenstopp-Dekodierung läuft im FOSS-Build zu 100 % offline ohne `INTERNET`-Berechtigung (inspiriert von @brozkeff)
+
 ## 1.5.9
 - Erweiterte Kurzlink-Auflösung: Opake Teilen-Links von Apple Maps (`maps.apple/p/...`, `/place`) und Mapy (`mapy.cz/s/...`, `mapy.com/s/...`) werden nun analog zu Google-Kurzlinks asynchron und strikt ökosystem-isoliert per HTTPS in Koordinaten oder Ortsziele aufgelöst
 - OpenStreetMap- & Apple-Maps-Parser: Unterstützt `#map=...&layers=...`-Fragmente, klassische `?lat=&lon=`- und `?marker=`-Links von OpenStreetMap sowie `?sll=`-Koordinaten von Apple Maps

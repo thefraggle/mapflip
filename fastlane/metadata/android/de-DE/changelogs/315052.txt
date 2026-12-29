@@ -1,0 +1,2 @@
+• Mapy-Routen & Zwischenstopps: Dekodiert kodierte Mapy-Routen (rc=) samt Fortbewegungsart (mrp/rp_c) offline und übergibt Zwischenstopps an Google Maps, Vela, HERE WeGo, Yandex Maps und Mapy.cz
+• Mapy-Ortslinks: Löst mapy.com-/mapy.cz-Place-IDs (?source=...&id=...) und POI-Kurzlinks im Play-Build per HTTPS in exakte Koordinaten und Ortsnamen auf

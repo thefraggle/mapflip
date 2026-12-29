@@ -1,0 +1,2 @@
+• Mapy Routes & Waypoints: Offline decoding for Mapy rc= planner routes and travel modes (mrp/rp_c), preserving intermediate waypoints for Google Maps, Vela, HERE WeGo, Yandex Maps, and Mapy.cz
+• Mapy Place-IDs: Resolves mapy.com/mapy.cz place-ID links (?source=...&id=...) and POI short links via HTTPS into exact coordinates and place names in the Play flavor
