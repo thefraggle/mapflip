@@ -3,7 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Google Play](https://img.shields.io/badge/Google_Play-Available-green.svg)](https://play.google.com/store/apps/details?id=de.goork.mapflip)
 [![F-Droid](https://img.shields.io/badge/F--Droid-Available-blue.svg)](https://f-droid.org/packages/de.goork.mapflip/)
-[![Build Status](https://github.com/thefraggle/mapflip/actions/workflows/android-release.yml/badge.svg)](https://github.com/thefraggle/mapflip/actions/workflows/android-release.yml)
+[![CI](https://github.com/thefraggle/mapflip/actions/workflows/ci.yml/badge.svg)](https://github.com/thefraggle/mapflip/actions/workflows/ci.yml)
+[![Release](https://github.com/thefraggle/mapflip/actions/workflows/android-release.yml/badge.svg)](https://github.com/thefraggle/mapflip/actions/workflows/android-release.yml)
 
 > **No more clunky web previews or broken map links on Android.**  
 > MapFlip is a lightweight Android utility that intercepts map links and seamlessly redirects them directly into your favorite navigation app.
@@ -29,7 +30,7 @@ Set it up once, and it works invisibly in the background.
 
 - 🔄 **Multi-Service Interception** – Intercepts map links, coordinates, and codes from:
   - **Apple Maps** (`maps.apple.com`, `beta.maps.apple.com`, `maps.apple`, `applemaps://`)
-  - **Google Maps** (`maps.google.com`, `google.com/maps`, `goo.gl/maps`, `geo:` URIs across international ccTLDs)
+  - **Google Maps** (`maps.google.com`, `google.com/maps`, `maps.app.goo.gl`, `goo.gl/maps`, `geo:` URIs across international ccTLDs)
   - **OpenStreetMap** (`openstreetmap.org`, `osm.org`)
   - **Mapy.cz & Mapy.com** (`mapy.cz`, `mapy.com`, `en.mapy.cz`, `de.mapy.cz`)
   - **Bing Maps** (`bing.com/maps`, `maps.bing.com`)
@@ -116,6 +117,8 @@ Run unit tests:
 - **Zero Dependencies**: 100% independent of external analytics/ad SDKs in FOSS flavor
 
 📖 **Deep Dive:** Read the full [Architecture & Technical Design](docs/ARCHITECTURE.md) for sequence flows, parser details, and kernel-level privacy verification.
+
+📋 **Project Docs:** [Changelog (EN)](docs/CHANGELOG.en.md) · [Changelog (DE)](docs/CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
 
 ---
 

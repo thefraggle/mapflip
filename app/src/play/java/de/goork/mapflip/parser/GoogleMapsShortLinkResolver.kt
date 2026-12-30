@@ -11,16 +11,16 @@ import java.util.concurrent.atomic.AtomicReference
 import java.util.regex.Pattern
 
 /**
- * Play Store flavor short-link resolver.
+ * Play Store flavor short-link and place-ID resolver.
  *
- * Google Maps share links (`maps.app.goo.gl/...`, `goo.gl/maps/...`) are opaque: the place
- * coordinates or name only appear after following the HTTP redirect. Navigation apps like
- * Waze cannot resolve them on their own, so this helper follows the redirect chain and
- * returns the final URL for [de.goork.mapflip.parser.UniversalMapParser] to parse.
+ * Opaque share links from Google Maps (`maps.app.goo.gl/...`, `goo.gl/maps/...`),
+ * Apple Maps (`maps.apple/p/...`, `/place`), and Mapy (`mapy.cz/s/...`, `mapy.com/s/...`,
+ * as well as `source=...&id=...` place-ID URLs via `_escaped_fragment_` SSR metadata)
+ * require network resolution when the selected target app cannot resolve them natively.
  *
- * Only HTTPS requests to Google-owned redirect hosts are permitted, and resolution stops
- * immediately as soon as a `Location` header already parses into coordinates, search query,
- * navigation, or directions—avoiding an unnecessary GET on the final Google Maps page.
+ * Requests are strictly HTTPS-only and isolated per ecosystem, stopping immediately as soon
+ * as a `3xx` `Location` header already parses into coordinates, a search query, navigation,
+ * or directions—avoiding unnecessary page fetches.
  */
 object GoogleMapsShortLinkResolver {
 

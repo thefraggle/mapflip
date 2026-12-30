@@ -1,5 +1,6 @@
 package de.goork.mapflip
 
+import de.goork.mapflip.ui.Strings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -50,5 +51,33 @@ class VersionConsistencyTest {
 
         assertTrue("docs/CHANGELOG.md must contain entry for ${BuildConfig.VERSION_NAME}", deChangelog.readText().contains("## ${BuildConfig.VERSION_NAME}"))
         assertTrue("docs/CHANGELOG.en.md must contain entry for ${BuildConfig.VERSION_NAME}", enChangelog.readText().contains("## ${BuildConfig.VERSION_NAME}"))
+    }
+
+    @Test
+    fun testPublicDocsAndWorkflowsMatchSupportedLocales() {
+        val root = findProjectRoot()
+        val fastlaneBase = File(root, "fastlane/metadata/android")
+        val fastlaneLocales = fastlaneBase.listFiles()
+            ?.filter { it.isDirectory && File(it, "title.txt").exists() }
+            ?.map { it.name }
+            ?.sorted()
+            ?: emptyList()
+
+        assertTrue("Fastlane metadata must contain supported locales", fastlaneLocales.isNotEmpty())
+
+        val releaseWorkflow = File(root, ".github/workflows/android-release.yml").readText()
+        val screengrabFile = File(root, "fastlane/Screengrabfile").readText()
+        val contributing = File(root, "CONTRIBUTING.md").readText()
+
+        fastlaneLocales.forEach { locale ->
+            assertTrue("android-release.yml must include locale $locale", releaseWorkflow.contains("'$locale'"))
+            assertTrue("Screengrabfile must include locale $locale", screengrabFile.contains("\"$locale\""))
+        }
+
+        val regionalCount = Strings.SUPPORTED_LANGUAGES.size - 1 // exclude "auto"
+        assertTrue(
+            "CONTRIBUTING.md must mention $regionalCount regional options",
+            contributing.contains("$regionalCount regional options")
+        )
     }
 }

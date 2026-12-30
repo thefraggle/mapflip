@@ -18,6 +18,8 @@ Thank you for your interest in contributing to MapFlip!
    ./gradlew test
    ```
 
+Debug and unit-test builds work out of the box without any extra signing setup. Only locally signed release builds require copying [keystore.properties.example](keystore.properties.example) to `keystore.properties` (git-ignored). For system design details, see [Architecture & Technical Design](docs/ARCHITECTURE.md).
+
 ## Pull Request Guidelines
 
 - **Branch naming:** `feature/your-feature` or `fix/your-fix`.
@@ -27,4 +29,4 @@ Thank you for your interest in contributing to MapFlip!
 
 ## Translations
 
-MapFlip supports 20 languages across 21 regional options (including Brazilian and European Portuguese). Translations are managed in `app/src/main/java/de/goork/mapflip/ui/Strings.kt`. Corrections and new language additions are always welcome!
+MapFlip supports 25 languages across 26 regional options (including Brazilian and European Portuguese, as well as Simplified and Traditional Chinese). Translations are managed in [Strings.kt](app/src/main/java/de/goork/mapflip/ui/Strings.kt) and registered in [locales_config.xml](app/src/main/res/xml/locales_config.xml). Corrections and new language additions are always welcome!

@@ -20,9 +20,9 @@ Which navigation app is configured in MapFlip (e.g. Google Maps, OsmAnd, Organic
 
 **Device Details:**
 - Device: [e.g. Google Pixel 8, Samsung Galaxy S24]
-- Android Version: [e.g. Android 14, Android 15]
+- Android Version: [e.g. Android 15, Android 16]
 - MapFlip Flavor: [Google Play / F-Droid / GitHub APK]
-- MapFlip Version: [e.g. 1.2.16]
+- MapFlip Version: [e.g. 1.5.11]
 
 **Additional context**
 Add any other context about the problem here.

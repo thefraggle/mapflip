@@ -2,22 +2,34 @@
 app_package_name("de.goork.mapflip")
 use_tests_in_packages(["de.goork.mapflip"])
 
-# Locales to capture screenshots for (all 14 supported languages)
+# Locales to capture screenshots for (all 26 supported regional locales)
 locales([
-  "de-DE",
-  "en-US",
+  "ar",
+  "cs-CZ",
   "da-DK",
+  "de-DE",
+  "el-GR",
+  "en-US",
+  "es-ES",
+  "fi-FI",
   "fr-FR",
+  "hu-HU",
+  "id",
   "it-IT",
   "ja-JP",
+  "ko-KR",
   "nl-NL",
   "no-NO",
   "pl-PL",
   "pt-BR",
   "pt-PT",
+  "ru-RU",
+  "sk",
   "sv-SE",
-  "es-ES",
-  "tr-TR"
+  "tr-TR",
+  "uk",
+  "zh-CN",
+  "zh-TW"
 ])
 
 # Clear screenshots directory before running to replace the old ones
