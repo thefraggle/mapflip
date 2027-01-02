@@ -4,22 +4,23 @@ import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.util.Log
-import de.goork.mapflip.AppConstants
 import de.goork.mapflip.MainActivity
 import de.goork.mapflip.analytics.Analytics
 import de.goork.mapflip.data.PreferencesRepository
 import de.goork.mapflip.ui.Strings
+import de.goork.mapflip.util.DomainVerificationChecker
 import de.goork.mapflip.util.DomainVerificationHelper
 
 class MapFlipTileService : TileService() {
 
     private val repository by lazy { PreferencesRepository.getInstance(applicationContext) }
+    internal var domainCheckerProvider: (Context) -> DomainVerificationChecker = {
+        DomainVerificationHelper.create(it)
+    }
 
     override fun onStartListening() {
         super.onStartListening()
@@ -28,28 +29,16 @@ class MapFlipTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        val linksEnabled = DomainVerificationHelper.checkLinksEnabled(this)
+        val checker = domainCheckerProvider(this)
+        val linksEnabled = checker.checkLinksEnabled(packageName)
 
         if (linksEnabled == false) {
             Analytics.trackEvent("tile_clicked", mapOf("action" to "open_settings_setup"))
-            val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                Intent(
-                    Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS,
-                    Uri.parse("package:$packageName")
-                ).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-            } else {
-                Intent(this, MainActivity::class.java).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-            }
-            val fallbackIntent = Intent(this, MainActivity::class.java).apply {
+            val mainFallback = Intent(this, MainActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-            if (!launchIntent(intent) && intent.action != null) {
-                launchIntent(fallbackIntent)
-            }
+            val candidates = checker.buildLinkSettingsIntents(packageName, newTask = true) + mainFallback
+            candidates.firstOrNull { launchIntent(it) }
             return
         }
 
@@ -96,7 +85,7 @@ class MapFlipTileService : TileService() {
         val langPref = repository.getLanguage()
         val langCode = Strings.resolveLanguage(langPref)
         val s = Strings.getStrings(langCode)
-        val linksEnabled = DomainVerificationHelper.checkLinksEnabled(this)
+        val linksEnabled = domainCheckerProvider(this).checkLinksEnabled(packageName)
 
         tile.label = s.headline
 

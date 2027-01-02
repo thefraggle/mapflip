@@ -2,15 +2,16 @@ package de.goork.mapflip.service
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.content.pm.verify.domain.DomainVerificationUserState
+import android.os.Build
 import android.service.quicksettings.Tile
 import de.goork.mapflip.data.PreferencesRepository
-import de.goork.mapflip.util.DomainVerificationHelper
+import de.goork.mapflip.util.DomainVerificationChecker
+import de.goork.mapflip.util.DomainVerificationPort
+import de.goork.mapflip.util.RawDomainUserState
 import io.mockk.every
-import io.mockk.mockkObject
 import io.mockk.spyk
-import io.mockk.unmockkAll
 import io.mockk.verify
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -33,21 +34,39 @@ class MapFlipTileServiceTest {
         val context = RuntimeEnvironment.getApplication()
         repository = PreferencesRepository.getInstance(context)
         repository.unpause()
-        mockkObject(DomainVerificationHelper)
-        every { DomainVerificationHelper.checkLinksEnabled(any()) } returns true
     }
 
-    @After
-    fun tearDown() {
-        unmockkAll()
+    private fun checkerWithLinksEnabled(enabled: Boolean): DomainVerificationChecker {
+        val state = if (enabled) {
+            DomainVerificationUserState.DOMAIN_STATE_VERIFIED
+        } else {
+            DomainVerificationUserState.DOMAIN_STATE_NONE
+        }
+        return DomainVerificationChecker(
+            sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
+            port = DomainVerificationPort {
+                RawDomainUserState(
+                    isLinkHandlingAllowed = enabled,
+                    hostToStateMap = mapOf("maps.apple.com" to state)
+                )
+            }
+        )
+    }
+
+    private fun createSpiedService(linksEnabled: Boolean): MapFlipTileService {
+        val controller = Robolectric.buildService(MapFlipTileService::class.java)
+        val rawService = controller.create().get().apply {
+            domainCheckerProvider = { checkerWithLinksEnabled(linksEnabled) }
+        }
+        return spyk(rawService) {
+            every { startActivityAndCollapse(any<PendingIntent>()) } returns Unit
+            every { @Suppress("DEPRECATION") startActivityAndCollapse(any<Intent>()) } returns Unit
+        }
     }
 
     @Test
     fun testOnStartListeningUpdatesTileActive() {
-        val controller = Robolectric.buildService(MapFlipTileService::class.java)
-        val rawService = controller.create().get()
-        val service = spyk(rawService)
-
+        val service = createSpiedService(linksEnabled = true)
         val tile = service.qsTile
         if (tile != null) {
             service.onStartListening()
@@ -58,10 +77,7 @@ class MapFlipTileServiceTest {
     @Test
     fun testOnStartListeningUpdatesTilePaused() {
         repository.pauseIndefinitely()
-        val controller = Robolectric.buildService(MapFlipTileService::class.java)
-        val rawService = controller.create().get()
-        val service = spyk(rawService)
-
+        val service = createSpiedService(linksEnabled = true)
         val tile = service.qsTile
         if (tile != null) {
             service.onStartListening()
@@ -71,51 +87,50 @@ class MapFlipTileServiceTest {
 
     @Test
     fun testOnClickWhenPausedAndLinksEnabledUnpauses() {
-        every { DomainVerificationHelper.checkLinksEnabled(any()) } returns true
         repository.pauseIndefinitely()
         assertTrue(repository.isCurrentlyPaused())
 
-        val controller = Robolectric.buildService(MapFlipTileService::class.java)
-        val rawService = controller.create().get()
-        val service = spyk(rawService) {
-            every { startActivityAndCollapse(any<PendingIntent>()) } returns Unit
-            every { @Suppress("DEPRECATION") startActivityAndCollapse(any<Intent>()) } returns Unit
-        }
-
+        val service = createSpiedService(linksEnabled = true)
         service.onClick()
         assertFalse(repository.isCurrentlyPaused())
     }
 
     @Test
     fun testOnClickWhenLinksDisabledOpensSettingsAndKeepsPauseState() {
-        every { DomainVerificationHelper.checkLinksEnabled(any()) } returns false
         repository.pauseIndefinitely()
         assertTrue(repository.isCurrentlyPaused())
 
-        val controller = Robolectric.buildService(MapFlipTileService::class.java)
-        val rawService = controller.create().get()
-        val service = spyk(rawService) {
-            every { startActivityAndCollapse(any<PendingIntent>()) } returns Unit
-            every { @Suppress("DEPRECATION") startActivityAndCollapse(any<Intent>()) } returns Unit
-        }
-
+        val service = createSpiedService(linksEnabled = false)
         service.onClick()
         assertTrue(repository.isCurrentlyPaused())
         verify(exactly = 1) { service.startActivityAndCollapse(any<PendingIntent>()) }
     }
 
     @Test
-    fun testOnClickWhenActiveLaunchesPauseDialog() {
-        every { DomainVerificationHelper.checkLinksEnabled(any()) } returns true
-        repository.unpause()
-
+    fun testOnClickWhenLinksDisabledFallsBackWhenPrimarySettingsIntentFails() {
+        repository.pauseIndefinitely()
         val controller = Robolectric.buildService(MapFlipTileService::class.java)
-        val rawService = controller.create().get()
+        val rawService = controller.create().get().apply {
+            domainCheckerProvider = { checkerWithLinksEnabled(false) }
+        }
         val service = spyk(rawService) {
-            every { startActivityAndCollapse(any<PendingIntent>()) } returns Unit
+            var attempts = 0
+            every { startActivityAndCollapse(any<PendingIntent>()) } answers {
+                attempts++
+                if (attempts == 1) throw RuntimeException("Open-by-default unavailable")
+            }
             every { @Suppress("DEPRECATION") startActivityAndCollapse(any<Intent>()) } returns Unit
         }
 
+        service.onClick()
+        verify(exactly = 2) { service.startActivityAndCollapse(any<PendingIntent>()) }
+    }
+
+    @Test
+    fun testOnClickWhenActiveLaunchesPauseDialog() {
+        repository.unpause()
+
+        val service = createSpiedService(linksEnabled = true)
         service.onClick()
         verify(exactly = 1) { service.startActivityAndCollapse(any<PendingIntent>()) }
     }

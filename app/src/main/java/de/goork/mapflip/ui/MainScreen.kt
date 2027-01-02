@@ -2,9 +2,7 @@ package de.goork.mapflip.ui
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -102,8 +100,7 @@ fun MainScreen(
                 repository.refreshPauseState()
                 val currentDomainStatus = DomainVerificationHelper.getDomainStatus(context)
                 domainStatus = currentDomainStatus
-                val currentStatus = currentDomainStatus?.let { it.enabledHosts > 0 }
-                    ?: DomainVerificationHelper.checkLinksEnabled(context)
+                val currentStatus = currentDomainStatus?.hasEnabledLinks
                 if (linksActive == false && currentStatus == true) {
                     Analytics.trackEvent("links_activated")
                 }
@@ -441,29 +438,7 @@ fun MainScreen(
                 onOpenSystemSettings = {
                     Analytics.trackEvent("setup_guide_settings_clicked")
                     showSetupGuideSheet = false
-                    val openAppDetailsFallback = {
-                        try {
-                            context.startActivity(Intent(
-                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                Uri.parse("package:${context.packageName}")
-                            ))
-                        } catch (e: Exception) {
-                            Log.w("MapFlip", "Failed to open application details settings", e)
-                        }
-                    }
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        try {
-                            context.startActivity(Intent(
-                                Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS,
-                                Uri.parse("package:${context.packageName}")
-                            ))
-                        } catch (e: Exception) {
-                            Log.w("MapFlip", "Failed to open app default link settings, falling back to app details", e)
-                            openAppDetailsFallback()
-                        }
-                    } else {
-                        openAppDetailsFallback()
-                    }
+                    DomainVerificationHelper.openLinkSettings(context)
                 },
                 domainStatus = domainStatus,
                 s = s
