@@ -1,3 +1,8 @@
+## 1.5.12
+- Faster Cold Starts & Direct Redirects: Added precompiled ART Baseline and Startup Profiles covering the main screen and map-link hotpath
+- More Reliable Link Settings Handoff: Unified setup guide and Quick Settings tile domain checks and settings intent fallback chain across OEM Android builds
+- Reproducible Builds & Supply-Chain Hardening: Enabled deterministic Gradle classpath dependency locking and aligned store metadata
+
 ## 1.5.11
 - Mapy Short-Link & Fallback Routing: Foreign short links (Google Maps, Apple Maps) now resolve properly or fall back cleanly to the default browser when Mapy.cz is selected as target app
 - Mapy 2-Point Routes: Origin and destination coordinates without intermediate waypoints are now properly converted to `lon,lat` order for `mapy.cz/route`

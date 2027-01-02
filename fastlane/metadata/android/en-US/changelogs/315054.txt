@@ -1,0 +1,3 @@
+• Faster cold starts and direct map-link redirects via precompiled ART Baseline and Startup Profiles
+• More reliable link settings handoff from the setup guide and Quick Settings tile with OEM fallback
+• Deterministic builds via Gradle dependency locking and updated store documentation

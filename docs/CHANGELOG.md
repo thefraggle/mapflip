@@ -1,3 +1,8 @@
+## 1.5.12
+- Schnellere Kaltstarts & Direkt-Weiterleitungen: Vorkompilierte ART-Baseline- und Startup-Profile für die Hauptansicht sowie den Link-Hotpath eingebunden
+- Zuverlässigere Link-Einstellungen: Einrichtungs-Hilfe und Schnelleinstellungs-Kachel nutzen eine gemeinsame Intent-Kette mit automatischem Fallback auf herstellerspezifischen Android-Oberflächen sowie vereinheitlichte Statusprüfung
+- Reproduzierbare Builds & Lieferkettensicherheit: Deterministisches Gradle-Dependency-Locking aktiviert und Store-Metadaten aktualisiert
+
 ## 1.5.11
 - Mapy-Kurzlink- & Fallback-Schutz: Fremde Kurzlinks (Google Maps, Apple Maps) werden bei Ziel-App Mapy.cz nun zuverlässig vorab aufgelöst bzw. sauber im Standard-Browser geöffnet statt ungeprüft an Mapy übergeben
 - Mapy-2-Punkt-Routen: Start- und Zielkoordinaten ohne Zwischenstopps werden für `mapy.cz/route` nun korrekt in `lon,lat`-Reihenfolge konvertiert

@@ -1,0 +1,3 @@
+• Schnellere Kaltstarts & Direkt-Weiterleitungen durch vorkompilierte ART-Baseline- und Startup-Profile
+• Zuverlässigeres Öffnen der Link-Systemeinstellungen aus Einrichtungs-Hilfe und Schnelleinstellungs-Kachel (inkl. OEM-Fallback)
+• Reproduzierbare Builds durch Gradle-Dependency-Locking und aktualisierte Store-Dokumentation
