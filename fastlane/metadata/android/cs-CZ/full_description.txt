@@ -24,7 +24,7 @@ Otevírejte cíle ve své oblíbené aplikaci:
 
 ✨ Hlavní výhody a ochrana soukromí:
 • 🚗 Navigace krok za krokem a Android Auto – plná podpora navigace, offline map a Android Auto
-• 🔒 100% offline a soukromé – nulové oprávnění k internetu (bez android.permission.INTERNET), žádné sledování, žádné reklamy
+• 🔒 Soukromí a lokálně – Lokální převod v zařízení, žádné sledování polohy, bez účtů, žádné reklamy
 • 🛡️ Chytrý fallback – pokud cílová aplikace chybí, MapFlip bezpečně otevře Google Maps nebo systémový výběr
 • ⏸️ Režim pauzy a dlaždice Rychlého nastavení – přesměrování kdykoli pozastavíte z horní lišty (1 hod., 8 hod., do zítřka)
 • 💬 Funguje všude – bezproblémová spolupráce s WhatsApp, Telegram, Signal, SMS, Slack i e-maily

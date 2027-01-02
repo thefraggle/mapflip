@@ -106,6 +106,16 @@ Run unit tests:
 ./gradlew testPlayDebugUnitTest testFossDebugUnitTest
 ```
 
+Regenerate Gradle dependency lockfiles after updating dependencies in `gradle/libs.versions.toml`:
+```bash
+./gradlew :app:dependencies :baselineprofile:dependencies --write-locks
+```
+
+Regenerate ART Baseline & Startup Profiles (requires Android emulator / Gradle Managed Device):
+```bash
+./gradlew :app:generateFossReleaseBaselineProfile :app:generatePlayReleaseBaselineProfile
+```
+
 ---
 
 ## ⚙️ Tech Stack & Architecture
@@ -113,7 +123,7 @@ Run unit tests:
 - **UI & Runtime**: Kotlin & Jetpack Compose (Material 3, `enableEdgeToEdge()`)
 - **SDK Targets**: Min SDK 26 (Android 8.0), Target SDK 36 (Android 16)
 - **Design & Parsing**: Strategy Pattern with single-pass `UniversalMapParser.resolve()`, zero-network local decoding
-- **Performance & Security**: Dedicated `:baselineprofile` module, `allowBackup="false"`, strict `network_security_config.xml`
+- **Performance & Security**: Precompiled ART Baseline & Startup Profiles (`:baselineprofile` module), cross-platform Gradle classpath dependency locking (`gradle.lockfile`), `allowBackup="false"`, strict `network_security_config.xml`
 - **Zero Dependencies**: 100% independent of external analytics/ad SDKs in FOSS flavor
 
 📖 **Deep Dive:** Read the full [Architecture & Technical Design](docs/ARCHITECTURE.md) for sequence flows, parser details, and kernel-level privacy verification.
@@ -125,4 +135,4 @@ Run unit tests:
 ## 📄 License
 
 Distributed under the [MIT License](LICENSE).  
-© 2026 Daniel Notthoff – [notthoff.org](https://notthoff.org)
+© 2026–2027 Daniel Notthoff – [notthoff.org](https://notthoff.org)

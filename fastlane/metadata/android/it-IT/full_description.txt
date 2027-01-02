@@ -24,7 +24,7 @@ Apri destinazioni e percorsi nella tua applicazione preferita:
 
 ✨ Punti di forza e privacy:
 • 🚗 Navigazione turn-by-turn e Android Auto – Percorsi guidati, navigazione offline e piena integrazione con Android Auto
-• 🔒 100% Offline e Privato – Zero autorizzazioni internet (nessun permesso di rete), zero tracciamento, zero pubblicità
+• 🔒 Privacy e Locale – Conversione locale sul dispositivo, nessun tracciamento della posizione, nessun account, zero pubblicità
 • 🛡️ Fallback intelligente – Se l'app configurata non è installata, apre Google o il menu di sistema in sicurezza
 • ⏸️ Modalità Pausa e Tile Rapido – Sospendi il reindirizzamento quando vuoi dai comandi rapidi (1 ora, 8 ore, fino a domani)
 • 💬 Compatibilità universale – Funziona con WhatsApp, Telegram, Signal, SMS, Slack ed e-mail

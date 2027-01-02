@@ -24,7 +24,7 @@ Buka rute dan tujuan di aplikasi favorit Anda:
 
 ✨ Fitur Unggulan & Privasi:
 • 🚗 Navigasi Belokan demi Belokan & Android Auto – Panduan rute, navigasi offline, dan integrasi penuh Android Auto
-• 🔒 100% Offline & Privat – Nol izin internet (tanpa akses jaringan), tanpa pelacakan, tanpa iklan
+• 🔒 Privasi & Lokal – Konversi lokal di perangkat, tanpa pelacakan lokasi, tanpa akun, tanpa iklan
 • 🛡️ Fallback Pintar – Jika aplikasi pilihan dicopot, MapFlip akan membuka Google atau menu sistem dengan aman
 • ⏸️ Mode Jeda & Tombol Pengaturan Cepat – Jeda pengalihan kapan saja dari bilah notifikasi (1 jam, 8 jam, hingga besok)
 • 💬 Kompatibilitas Universal – Berfungsi lancar dengan WhatsApp, Telegram, Signal, SMS, Slack, dan email

@@ -16,15 +16,15 @@ Open destinations in your favorite app:
 • Outdoor & Transit: Mapy.cz, Komoot (Hiking & Cycling for hikers), Citymapper (Public Transit), Magic Earth, Locus Map, Yandex or flexible Android system picker
 
 🗺️ Supported Map Formats & Services (11 Sources):
-• Apple Map URLs & search queries (maps.apple.com)
-• Google links (maps.google.com, goo.gl) – perfect for de-Googling to private map apps
-• OpenStreetMap (osm.org), Mapy.cz / Mapy.com, HERE WeGo, Waze, Bing & Yandex
+• Apple Map URLs, search queries & short links (maps.apple.com, maps.apple)
+• Google links (maps.google.com, maps.app.goo.gl, goo.gl) – perfect for de-Googling to private map apps
+• OpenStreetMap (osm.org), Mapy.cz / Mapy.com (incl. /s/ short links & routes), HERE WeGo, Waze, Bing & Yandex
 • DuckDuckGo, convert GPS coordinates (geo:, DMS, Decimal) & Google Plus Codes (100% offline decoding)
-• Place markers, addresses, search queries & turn by turn navigation routes
+• Place markers, addresses, multistop waypoints & travel modes (driving, walking, cycling, transit)
 
 ✨ Highlights & Privacy:
 • 🚗 Turn by Turn Navigation & Android Auto – Full turn by turn navigation, route guidance, Android Auto integration, and real-time directions
-• 🔒 100% Offline & Private – Zero internet permissions (no android.permission.INTERNET), zero tracking, zero ads
+• 🔒 Privacy-First & Local – Local on-device link conversion, no location tracking, no accounts, no ads
 • 🛡️ Smart Fallback – If your preferred app is uninstalled, MapFlip safely opens Google or system picker
 • ⏸️ Pause Mode & Quick Settings Tile – Suspend redirect anytime directly from your notification shade (1 hr, 8 hrs, until tomorrow)
 • 💬 Universal App Compatibility – Works seamlessly with WhatsApp, Telegram, Signal, SMS, Slack, and email

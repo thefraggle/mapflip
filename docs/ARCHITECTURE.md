@@ -115,7 +115,8 @@ Translates the normalized `ParsedLocation` into platform-native intents and disp
 ### 2.3 Android 12+ Deep Link Verification (`DomainVerificationHelper`)
 Android 12 (API 31+) restricts unverified HTTP/HTTPS link handling:
 * MapFlip provides a visual **`SetupGuideBottomSheet`** that guides users through link activation in 3 numbered steps.
-* `DomainVerificationManager` dynamically inspects `hostToStateMap` to determine whether all declared domain hosts (36 hosts across supported map services) are verified or selected (`DOMAIN_STATE_SELECTED` / `DOMAIN_STATE_VERIFIED`).
+* **`DomainVerificationChecker` & Port Seam**: `DomainVerificationHelper` delegates to `DomainVerificationChecker` behind an injectable `DomainVerificationPort` (`AndroidDomainVerificationPort` in production). It inspects `hostToStateMap` in a single pass to determine whether declared domain hosts (36 hosts across supported map services) are verified or selected (`DOMAIN_STATE_SELECTED` / `DOMAIN_STATE_VERIFIED`) and exposes `hasEnabledLinks`.
+* **Unified Settings Intent Fallback**: Both `SetupGuideBottomSheet` and `MapFlipTileService` share `buildLinkSettingsIntents` / `openLinkSettings`, opening `ACTION_APP_OPEN_BY_DEFAULT_SETTINGS` on API 31+ with automatic fallback to `ACTION_APPLICATION_DETAILS_SETTINGS` on OEM ROMs where the Open-by-default screen is unavailable.
 * Live badge in the main screen reflects real-time link enablement status.
 
 ### 2.4 Pause Subsystem & Quick Settings Tile
@@ -144,5 +145,6 @@ In the `foss` flavor, `aapt2 dump permissions` confirms that `android.permission
 ## 4. Testing & Quality Assurance
 
 * **Unit Test Suite**: 280+ unit, integration, and Compose UI tests (Robolectric, `VersionConsistencyTest`, 26-locale `StringsTest`) covering parsers, timezones, encoding, locales, and domain verification.
-* **Modern Edge-to-Edge & Baseline Profile**: `MainActivity` uses `enableEdgeToEdge()` without deprecated XML status/navigation bar color attributes, paired with `:baselineprofile` for fast ART cold starts.
+* **Modern Edge-to-Edge & Precompiled Baseline Profiles**: `MainActivity` uses `enableEdgeToEdge()` without deprecated XML status/navigation bar color attributes, paired with checked-in ART Baseline & Startup Profiles (`baseline-prof.txt` / `startup-prof.txt` under `app/src/{fossRelease,playRelease}/generated/baselineProfiles/`) compiled by R8 into obfuscated release builds for fast cold starts.
+* **Deterministic Dependency Locking**: `app/gradle.lockfile` and `baselineprofile/gradle.lockfile` lock all application, unit-test, and instrumentation compile/runtime classpaths across `play` and `foss` flavors for reproducible builds and supply-chain scanning.
 * **Clean Code & Zero External Dependencies**: The core FOSS build relies solely on AndroidX and standard Kotlin/Compose libraries.

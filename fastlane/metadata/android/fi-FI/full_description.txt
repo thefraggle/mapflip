@@ -24,7 +24,7 @@ Avaa kohteet suosikkisovelluksessasi:
 
 ✨ Kohokohdat ja tietosuoja:
 • 🚗 Vaiheittainen navigointi ja Android Auto – välitön reittiopastus, offline-navigointi ja Android Auto -tuki
-• 🔒 100 % offline ja yksityinen – ei internetyhteyslupaa (ei android.permission.INTERNET), ei seurantaa, ei mainoksia
+• 🔒 Yksityisyys & paikallinen – Paikallinen muunnos laitteessa, ei sijainnin seurantaa, ei tilejä, ei mainoksia
 • 🛡️ Älykäs varajärjestelmä – jos valittua sovellusta ei ole asennettu, MapFlip avaa turvallisesti Google Mapsin tai järjestelmävalitsimen
 • ⏸️ Taukotila ja pika-asetusruutu – keskeytä ohjaus milloin tahansa ilmoituspaneelista (1 t, 8 t, huomisaamuun)
 • 💬 Yhteensopiva kaikkien viestimien kanssa – toimii saumattomasti WhatsAppin, Telegramin, Signalin, tekstiviestien, Slackin ja sähköpostin kanssa

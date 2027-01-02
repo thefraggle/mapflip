@@ -24,7 +24,7 @@ Ouvrez vos destinations dans votre appli préférée :
 
 ✨ Points forts et confidentialité :
 • 🚗 Guidage étape par étape & Android Auto – Itinéraire détaillé, navigation hors-ligne et intégration complète Android Auto
-• 🔒 100% Hors-ligne & Respect de la vie privée – Zéro permission internet (aucun accès réseau), aucun pistage, zéro pub
+• 🔒 Confidentialité & Local – Conversion locale sur l'appareil, aucun suivi de position, sans compte, zéro pub
 • 🛡️ Repli intelligent – Si l'appli choisie est désinstallée, MapFlip bascule automatiquement sur Google ou le choix système
 • ⏸️ Mode Pause & Tuile Paramètres Rapides – Mettez la redirection en pause depuis vos notifications (1 h, 8 h, jusqu'à demain)
 • 💬 Compatibilité universelle – Fonctionne avec WhatsApp, Telegram, Signal, SMS, Slack et e-mails

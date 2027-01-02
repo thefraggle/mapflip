@@ -24,7 +24,7 @@ Abra destinos e percursos na sua app de eleição:
 
 ✨ Destaques e privacidade:
 • 🚗 Navegação passo a passo e Android Auto – Orientação de rota, navegação offline e integração com o Android Auto
-• 🔒 100% Offline e Privado – Zero permissões de internet (sem acesso à rede), sem registo de dados, sem publicidade
+• 🔒 Privacidade e Local – Conversão local no dispositivo, sem rastreio de localização, sem contas, sem publicidade
 • 🛡️ Salvaguarda inteligente – Se a app predefinida for desinstalada, abre o Google ou o menu do sistema com segurança
 • ⏸️ Modo Pausa e Mosaico de Definições Rápidas – Suspenda o redirecionamento a partir da barra de notificações (1h, 8h, até amanhã)
 • 💬 Compatibilidade universal – Funciona com WhatsApp, Telegram, Signal, SMS, Slack e e-mail

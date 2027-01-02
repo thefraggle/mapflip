@@ -24,7 +24,7 @@ Otwieraj cele i trasy w swojej ulubionej nawigacji:
 
 ✨ Zalety i prywatność:
 • 🚗 Nawigacja zakręt po zakręcie & Android Auto – Prowadzenie po trasie, nawigacja offline oraz pełna integracja z Android Auto
-• 🔒 100% Offline i prywatnie – Zero uprawnień internetowych (brak dostępu do sieci), zero śledzenia, zero reklam
+• 🔒 Prywatność i Lokalnie – Lokalne przetwarzanie na urządzeniu, brak śledzenia lokalizacji, bez kont, zero reklam
 • 🛡️ Inteligentny fallback – Jeśli wybrana aplikacja nie jest zainstalowana, MapFlip bezpiecznie otwiera Google lub menu wyboru
 • ⏸️ Tryb pauzy i Kafelek Szybkich Ustawień – Wstrzymaj przekierowanie z poziomu paska powiadomień (na 1 godz., 8 godz., do jutra)
 • 💬 Uniwersalna zgodność – Działa z WhatsApp, Telegramem, Signalem, SMS, Slackiem i pocztą e-mail

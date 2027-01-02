@@ -24,7 +24,7 @@ Oavsett om du behöver Apple Maps på Android, en konverterare till Google Maps 
 
 ✨ Höjdpunkter & Integritet:
 • 🚗 Sväng-för-sväng navigation & Android Auto – Ruttvägledning, offline-navigation och full Android Auto-integration
-• 🔒 100% Offline & Privat – Inga internetbehörigheter (0 behörigheter), ingen spårning, ingen reklam
+• 🔒 Integritet & Lokalt – Lokal konvertering på enheten, ingen platsspårning, inga konton, ingen reklam
 • 🛡️ Smart Fallback – Om din valda app avinstalleras öppnar MapFlip tryggt Google eller systemväljaren
 • ⏸️ Pausläge & Snabbinställnings-bricka – Pausa omdirigeringen från aviseringsfältet (1 timme, 8 timmar, till imorgon)
 • 💬 Universell kompatibilitet – Fungerar med WhatsApp, Telegram, Signal, SMS, Slack och e-post

@@ -24,7 +24,7 @@ Open bestemmingen en routes in je favoriete app:
 
 ✨ Hoogtepunten & Privacy:
 • 🚗 Turn-by-Turn navigatie & Android Auto – Routebegeleiding, offline navigatie en volledige Android Auto-integratie
-• 🔒 100% Offline & Veilig – Geen internettoestemming (0 permissies), geen tracking, geen advertenties
+• 🔒 Privacy & Lokaal – Lokale verwerking op het apparaat, geen locatietracking, geen accounts, geen advertenties
 • 🛡️ Slimme fallback – Is je gekozen app niet geïnstalleerd? MapFlip schakelt veilig over naar Google of de systeemselectie
 • ⏸️ Pauzemodus & Snelle instellingen-tegel – Pauzeer de omleiding op elk gewenst moment vanuit je notificatiebalk (1 uur, 8 uur, tot morgenochtend)
 • 💬 Universele compatibiliteit – Werkt naadloos met WhatsApp, Telegram, Signal, sms, Slack en e-mail

@@ -24,7 +24,7 @@ Nyisd meg a célpontokat a kedvenc appodban:
 
 ✨ Kiemelt előnyök és adatvédelem:
 • 🚗 Lépésről lépésre navigáció és Android Auto – azonnali útvonaltervezés, offline navigáció és Android Auto támogatás
-• 🔒 100% offline és privát – nincs internet-hozzáférési engedély (nincs android.permission.INTERNET), nincs nyomkövetés, nincsenek hirdetések
+• 🔒 Adatvédelem és helyi – Helyi átalakítás az eszközön, nincs helykövetés, nincs fiók, nincsenek hirdetések
 • 🛡️ Okos tartalékmegoldás – ha a választott app nincs telepítve, a MapFlip biztonságosan megnyitja a Google Térképet vagy a rendszerválasztót
 • ⏸️ Szünet mód és gyorsbeállítás-csempe – bármikor szüneteltetheted az átirányítást az értesítési sávból (1 óra, 8 óra, holnap reggelig)
 • 💬 Univerzális kompatibilitás – gond nélkül működik WhatsApp, Telegram, Signal, SMS, Slack és e-mail esetén is
