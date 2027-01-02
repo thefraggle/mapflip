@@ -1,7 +1,5 @@
 package de.goork.mapflip.baselineprofile
 
-import android.content.Intent
-import android.net.Uri
 import androidx.benchmark.macro.BaselineProfileMode
 import androidx.benchmark.macro.CompilationMode
 import androidx.benchmark.macro.StartupMode
@@ -48,14 +46,10 @@ class StartupBenchmarks {
                 pressHome()
             }
         ) {
-            val intent = Intent(
-                Intent.ACTION_VIEW,
-                Uri.parse("https://maps.apple.com/?ll=52.5200,13.4050&q=Berlin")
-            ).apply {
-                setPackage(packageName)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            startActivityAndWait(intent)
+            device.executeShellCommand(
+                "am start -W -a android.intent.action.VIEW -d 'https://maps.apple.com/?ll=52.5200,13.4050&q=Berlin' $packageName/.RedirectActivity"
+            )
+            device.waitForIdle()
         }
     }
 

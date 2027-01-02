@@ -1,7 +1,5 @@
 package de.goork.mapflip.baselineprofile
 
-import android.content.Intent
-import android.net.Uri
 import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
@@ -31,6 +29,8 @@ class BaselineProfileGenerator {
     fun generateMainActivityAndUiProfile() {
         rule.collect(
             packageName = packageName,
+            maxIterations = 8,
+            stableIterations = 2,
             includeInStartupProfile = true
         ) {
             pressHome()
@@ -59,18 +59,28 @@ class BaselineProfileGenerator {
     fun generateRedirectHotpathProfile() {
         rule.collect(
             packageName = packageName,
+            maxIterations = 8,
+            stableIterations = 2,
             includeInStartupProfile = true
         ) {
             pressHome()
-            val redirectIntent = Intent(
-                Intent.ACTION_VIEW,
-                Uri.parse("https://maps.apple.com/?ll=52.5200,13.4050&q=Berlin")
-            ).apply {
-                setPackage(packageName)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            // Warm process via MainActivity first; RedirectActivity finishes immediately in onCreate() when no third-party nav app is installed
+            startActivityAndWait()
+            device.wait(Until.hasObject(By.text("MapFlip")), 5_000)
+
+            val sampleUrls = listOf(
+                "https://maps.apple.com/?ll=52.5200,13.4050&q=Berlin&dirflg=w",
+                "https://www.google.com/maps/dir/?api=1&destination=48.137154,11.576124&travelmode=bicycling",
+                "https://www.openstreetmap.org/?mlat=50.9413&mlon=6.9583#map=16/50.9413/6.9583",
+                "https://mapy.com/en/turisticka?planovani-trasy&rc=9g5xXx9g859g4xXx9g95&rs=coor&rs=coor&mrp=%7B%22c%22%3A132%7D",
+                "https://plus.codes/9F4MG972+2V"
+            )
+            for (url in sampleUrls) {
+                device.executeShellCommand(
+                    "am start -W -a android.intent.action.VIEW -d '$url' $packageName/.RedirectActivity"
+                )
+                device.waitForIdle()
             }
-            startActivityAndWait(redirectIntent)
-            device.waitForIdle()
         }
     }
 }

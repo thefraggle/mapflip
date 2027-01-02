@@ -65,12 +65,18 @@ android {
         }
     }
 
+    val isProfileOrBenchmarkTask = gradle.startParameter.taskNames.any {
+        it.contains("BaselineProfile", ignoreCase = true) || it.contains("Benchmark", ignoreCase = true)
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (keystoreProperties.isNotEmpty()) {
+            if (isProfileOrBenchmarkTask) {
+                signingConfig = signingConfigs.getByName("debug")
+            } else if (keystoreProperties.isNotEmpty()) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
