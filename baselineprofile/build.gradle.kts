@@ -63,3 +63,13 @@ androidComponents {
         )
     }
 }
+
+// Lock instrumentation compile/runtime classpaths for deterministic builds & SCA while keeping AGP/GMD internal configurations unlocked.
+configurations.configureEach {
+    if (isCanBeResolved &&
+        (name.endsWith("CompileClasspath") || name.endsWith("RuntimeClasspath")) &&
+        !name.startsWith("_")
+    ) {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}

@@ -154,3 +154,14 @@ androidComponents {
         variantBuilder.enableUnitTest = false
     }
 }
+
+// Lock all application, unit-test, and instrumentation compile/runtime classpaths for deterministic builds & SCA (Aikido),
+// while excluding OS/AGP-internal tool configurations (_internal*, androidJdkImage, kotlin*Compiler*, *BaselineProfile) that break cross-OS / F-Droid builds.
+configurations.configureEach {
+    if (isCanBeResolved &&
+        (name.endsWith("CompileClasspath") || name.endsWith("RuntimeClasspath")) &&
+        !name.startsWith("_")
+    ) {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
